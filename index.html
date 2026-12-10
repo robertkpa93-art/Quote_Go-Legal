@@ -1018,11 +1018,20 @@ catalogEl.addEventListener("click", function(e){
 
 /* ---------- Pozycje wyceny ---------- */
 var linesEl = document.getElementById("quote-lines");
+function defaultQty(unit){
+  var same = null;
+  state.lines.forEach(function(l){ if(l.unit === unit && same === null) same = l.qty; });
+  if(same !== null) return same;
+  if(unit === "m²" || unit === "mb") return 20;
+  if(unit === "m³") return 10;
+  if(unit === "godz.") return 8;
+  return 1;
+}
 function addLine(name, unit, price, industry){
   var existing = null;
   state.lines.forEach(function(l){ if(l.name === name && l.industry === industry) existing = l; });
   if(existing){ existing.qty = Math.round((existing.qty + 1) * 100) / 100; }
-  else state.lines.push({id: state.nextId++, name: name, unit: unit, price: price, qty: 1, industry: industry});
+  else state.lines.push({id: state.nextId++, name: name, unit: unit, price: price, qty: defaultQty(unit), industry: industry});
   if(!state.started){ state.started = true; track("quote_started", industry); }
   track("item_added", industry);
   renderQuote();
