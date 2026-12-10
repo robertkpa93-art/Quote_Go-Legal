@@ -1,89 +1,1222 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Wycena robót budowlanych u klienta w kilka minut. Gotowy cennik, oferta PDF, FotoObmiar i rozliczenie zlecenia. 14 dni PRO za darmo, bez karty.">
-<link rel="canonical" href="https://www.quotegoapp.pl/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pl_PL">
-<meta property="og:title" content="QuoteGo — Wyceny i oferty PDF dla fachowców">
-<meta property="og:description" content="Wycena robót budowlanych u klienta w kilka minut. Gotowy cennik, oferta PDF, FotoObmiar i rozliczenie zlecenia. 14 dni PRO za darmo, bez karty.">
-<meta name="theme-color" content="#12101e">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
 <title>QuoteGo — Wyceny i oferty PDF dla fachowców</title>
+<meta name="description" content="QuoteGo to aplikacja na Androida dla fachowców budowlanych: gotowe cenniki 6 branż, wycena u klienta w 5 minut, oferta PDF od razu, FotoObmiar, rozliczenie zlecenia i protokół odbioru z podpisem. 14 dni PRO za darmo, bez karty." />
+<link rel="canonical" href="https://www.quotegoapp.pl/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="QuoteGo — Wyceny i oferty PDF dla fachowców" />
+<meta property="og:description" content="Wycena u klienta w 5 minut. Oferta PDF od razu. Gotowe cenniki 6 branż i FotoObmiar — pomiar ze zdjęcia. Tylko Android." />
+<meta property="og:url" content="https://www.quotegoapp.pl/" />
+<meta property="og:locale" content="pl_PL" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet" />
 <style>
-:root{color-scheme:dark;--bg:#12101e;--panel:#1c192b;--line:#393247;--text:#f6f4fb;--muted:#c0bbcd;--accent:#b7a0ff;--yellow:#ffd25c}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,sans-serif}a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}a{text-decoration:none}p{margin:.4rem 0 1rem;color:var(--muted)}h1,h2,h3{line-height:1.12;letter-spacing:-.035em;margin:0 0 1rem}h1{font-size:clamp(2.8rem,6.5vw,5.5rem);max-width:820px}h2{font-size:clamp(2rem,4vw,3.25rem)}h3{font-size:1.3rem}small{color:var(--muted)}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;flex-wrap:wrap}.logo{font-size:1.55rem;font-weight:850;letter-spacing:-.05em}.logo b{color:var(--accent)}nav{display:flex;gap:22px;flex-wrap:wrap;font-size:.92rem}nav a:hover,footer a:hover{color:var(--accent)}.hero{padding:74px 0 80px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:48px}.eyebrow{font-size:.78rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase;color:var(--accent);margin-bottom:20px}.hero h1 span{color:var(--accent)}.lead{font-size:1.2rem;max-width:610px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#171126;font-weight:750;border:1px solid transparent;border-radius:12px;padding:13px 20px;min-height:49px}.btn.alt{background:transparent;color:var(--text);border-color:var(--line)}.btn:hover{filter:brightness(1.13)}.visual{background:radial-gradient(ellipse at top right,#433365 0,transparent 72%),var(--panel);border:1px solid var(--line);border-radius:28px;padding:25px;box-shadow:0 28px 80px #0005;overflow:hidden}.flowtitle{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.13em}.step{display:flex;align-items:center;gap:16px;background:#171425;border:1px solid var(--line);border-radius:15px;padding:17px;margin-top:13px}.step b{display:block;font-size:1.06rem}.step small{display:block}.num{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:11px;background:#3b2c5a;color:var(--accent);font-weight:800}.step:nth-of-type(4) .num{background:#493c21;color:var(--yellow)}.strip{border-block:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-weight:650;color:var(--muted)}section{padding:74px 0}.intro{max-width:680px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px}.tile,.price{padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:20px}.tile p{margin-bottom:0}.mark{display:inline-block;color:var(--accent);font-size:.82rem;font-weight:800;letter-spacing:.1em;margin-bottom:18px}.industries{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}.industry{padding:18px;border:1px solid var(--line);border-radius:12px;font-weight:650}.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:830px;margin:30px 0 16px}.price.featured{border-color:var(--accent)}.amount{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.2;font-weight:850;letter-spacing:-.05em;margin:14px 0}.amount small{font-size:.95rem;letter-spacing:0;font-weight:500}.price ul{padding-left:20px;color:var(--muted)}.yellow{color:var(--yellow)}details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:700}details p{margin:12px 0 0}.cta{background:#241c37;border:1px solid #594378;border-radius:24px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}.cta p{margin:0}footer{border-top:1px solid var(--line);padding:30px 0 45px}footer .links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;margin:15px 0}footer p{font-size:.85rem}.skip{position:absolute;left:-1000px}.skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:10px}@media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px;padding:45px 0}.grid{grid-template-columns:1fr 1fr}.industries{grid-template-columns:1fr 1fr}.nav{gap:10px}section{padding:50px 0}}@media(max-width:480px){.wrap{width:calc(100% - 32px)}.grid,.prices{grid-template-columns:1fr}.industries{grid-template-columns:1fr}.cta{padding:25px}nav{gap:13px}.strip{font-size:.88rem}.visual{padding:17px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.pro-benefits{margin:32px 0 20px}.pro-benefits h3{font-size:1.5rem}.benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}.benefit{position:relative;padding:0 0 0 26px}.benefit:before{content:'✓';position:absolute;left:0;top:0;color:var(--accent);font-weight:850}.benefit b{display:block}.benefit p{margin:.25rem 0 .5rem;font-size:.94rem}.trial-note{border-left:3px solid var(--yellow);padding:14px 20px;margin:24px 0 16px;background:var(--panel);border-radius:0 12px 12px 0}.trial-note p{margin:.35rem 0 0}@media(max-width:600px){.benefit-grid{grid-template-columns:1fr;gap:12px}}
-.brand-icon{display:inline-grid;place-items:center;vertical-align:middle;width:36px;height:36px;border-radius:10px;background:#7148d1;color:#fff;margin-right:9px}.brand-icon svg{width:26px;height:26px}.hero .btn:not(.alt){background:var(--yellow);color:#211906}.web-preview{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--panel)}.web-preview p{max-width:680px}.preview-label{display:inline-block;color:var(--yellow);font-weight:750;font-size:.8rem;margin-bottom:12px}.hero .step:last-of-type .num{background:#493c21;color:var(--yellow)}
+  :root{
+    --bg:#F5F4FA;
+    --bg-soft:#ECEAF4;
+    --surface:#FFFFFF;
+    --surface-2:#F0EEF7;
+    --ink:#191231;
+    --ink-2:#463E66;
+    --muted:#6E6590;
+    --line:#DDD9EC;
+    --violet:#6C2BD9;
+    --violet-ink:#2A0A54;
+    --violet-soft:#E9E2FB;
+    --yellow:#FFC531;
+    --yellow-ink:#231900;
+    --green:#12805C;
+    --danger:#C62F3B;
+    --shadow:0 18px 44px -18px rgba(42,10,84,.28);
+    --shadow-sm:0 6px 20px -8px rgba(42,10,84,.22);
+    --radius:20px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D0A1C;
+      --bg-soft:#151029;
+      --surface:#1B1533;
+      --surface-2:#221A42;
+      --ink:#F3F0FF;
+      --ink-2:#CFC8EA;
+      --muted:#9C92C4;
+      --line:#322A58;
+      --violet:#8B5CF6;
+      --violet-ink:#150D2E;
+      --violet-soft:#2A1E55;
+      --shadow:0 18px 44px -18px rgba(0,0,0,.6);
+      --shadow-sm:0 6px 20px -8px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%}
+  a{color:var(--violet)}
+  button{font-family:inherit;cursor:pointer}
+  input,select{font-family:inherit}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  section{scroll-margin-top:84px}
 
-[hidden]{display:none!important}.hero-shots{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px;min-width:0;padding:16px 8px;background:radial-gradient(ellipse at 60% 45%,#3d2c60 0,transparent 70%);}.phone{display:block;margin:0;min-width:0;border:5px solid #2e293b;border-radius:26px;padding:4px;background:#13111b;box-shadow:0 20px 46px #0007;overflow:hidden}.phone img{display:block;width:100%;height:auto;border-radius:18px}.hero-shots .phone:nth-child(2){transform:translateY(25px)}.hero-shots .shots-note{grid-column:1/-1;margin:24px 0 0;text-align:center;font-size:.8rem;color:var(--muted)}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}.product-card{min-width:0;margin:0;display:flex;flex-direction:column;gap:14px}.product-card .phone{width:100%;max-width:290px;margin:auto auto 0}.product-card figcaption{padding:10px 0 0}.product-card h3{margin:0 0 7px;font-size:1.12rem}.product-card p{font-size:.92rem;margin:0}.product-card a{display:block}.product-card a:focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:26px}.gallery-note{margin-top:24px;font-size:.83rem;color:var(--muted)}@media(max-width:800px){.hero-shots{width:min(100%,520px);margin:auto}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}@media(max-width:480px){.hero-shots{gap:9px;padding:10px 0}.phone{border-width:3px;border-radius:18px;padding:3px}.phone img{border-radius:12px}.hero-shots .phone:nth-child(2){transform:translateY(15px)}.product-grid{gap:22px 12px}.product-card h3{font-size:1rem}.product-card p{font-size:.85rem}}
-.menu-toggle{display:none}.hero .actions .btn.alt{display:none}#kontakt~#kontakt{display:none}section#web{display:none}.hero-shots{grid-template-columns:1fr;max-width:420px;margin:24px auto 0;width:100%}.hero-shots .phone:first-child{display:none}.hero-shots .phone:nth-child(2){transform:none}@media(max-width:800px){.menu-toggle{display:inline-flex;align-items:center;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}header.nav{flex-wrap:wrap}header nav{display:flex;align-items:center;gap:10px}header nav a:not([data-play-click]){display:none}header nav.open{width:100%;flex-direction:column;align-items:stretch;gap:4px;padding:12px 0}header nav.open a:not([data-play-click]){display:block}header nav a{padding:10px 4px}header nav .btn{align-self:flex-start}.actions .btn,.cta-row .btn.primary{width:100%;text-align:center;box-sizing:border-box}}</style>
-<link rel="stylesheet" href="dokumenty.css">
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    background:color-mix(in srgb,var(--bg) 86%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:22px;letter-spacing:-.02em;min-height:44px}
+  .brand .mark{
+    width:34px;height:34px;border-radius:10px;background:var(--violet);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;flex:none;
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);
+  }
+  .brand .mark em{font-style:normal;color:var(--yellow);font-size:15px;margin-left:-3px}
+  .nav-links{display:none;margin-left:auto;gap:4px}
+  .nav-links a{
+    color:var(--ink-2);text-decoration:none;font-weight:600;font-size:15px;
+    padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{background:var(--surface-2);color:var(--ink)}
+  .nav-cta{margin-left:auto}
+  @media(min-width:900px){.nav-links{display:flex}.nav-cta{margin-left:8px}}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:52px;padding:13px 24px;border-radius:14px;border:0;
+    font-weight:800;font-size:16px;text-decoration:none;line-height:1.15;text-align:center;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-play{background:var(--yellow);color:var(--yellow-ink);box-shadow:0 10px 24px -10px rgba(255,197,49,.75)}
+  .btn-play:hover{box-shadow:0 14px 30px -10px rgba(255,197,49,.85)}
+  .btn-violet{background:var(--violet);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--violet);color:var(--violet)}
+  .btn-sm{min-height:46px;padding:10px 18px;font-size:15px;border-radius:12px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;
+    background-position:center top;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 90% 62% at 50% 0%,transparent 40%,var(--bg) 96%);
+    pointer-events:none;
+  }
+  .hero-in{position:relative;display:grid;gap:44px;padding:52px 0 64px}
+  @media(min-width:960px){.hero-in{grid-template-columns:1.08fr .92fr;align-items:center;padding:84px 0 96px}}
+  .hero h1{
+    font-size:clamp(38px,7.2vw,64px);line-height:1.02;font-weight:900;letter-spacing:-.025em;margin:0 0 20px;
+  }
+  .hero h1 .hl{
+    background-image:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 94%,transparent 94%);
+    padding:0 .06em;
+  }
+  .hero .lead{font-size:clamp(17px,2.4vw,20px);color:var(--ink-2);margin:0 0 28px;max-width:34em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .hero-note{margin-top:18px;font-weight:700;color:var(--ink-2);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 14px}
+  .hero-note span{display:inline-flex;align-items:center;gap:7px}
+  .hero-note .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+  .hero-stats{display:flex;flex-wrap:wrap;margin-top:38px;border-top:1px solid var(--line);padding-top:22px}
+  .hero-stats div{padding-right:26px;margin-right:26px;border-right:1px solid var(--line)}
+  .hero-stats div:last-child{border-right:0;margin-right:0;padding-right:0}
+  .hero-stats b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em}
+  .hero-stats small{color:var(--muted);font-weight:600;font-size:13px}
+  @media(max-width:560px){
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .hero-stats div{border-right:0;padding-right:0;margin-right:0}
+    .hero-stats b{font-size:23px}
+    .hero-stats small{font-size:12px}
+  }
+
+  /* phone mockup */
+  .phone-stage{display:flex;justify-content:center}
+  .phone{
+    width:min(320px,86vw);border-radius:44px;padding:12px;
+    background:#17102E;box-shadow:var(--shadow),inset 0 0 0 2px #352A5E;
+  }
+  .phone-scr{background:#F6F5FA;border-radius:34px;overflow:hidden;color:#191231}
+  .phone-notch{height:26px;display:flex;justify-content:center;align-items:flex-start}
+  .phone-notch i{width:96px;height:18px;background:#17102E;border-radius:0 0 12px 12px;display:block}
+  .app-head{background:#6C2BD9;color:#fff;padding:14px 18px 16px}
+  .app-head small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+  .app-head b{font-size:19px;font-weight:800}
+  .app-body{padding:14px 14px 18px}
+  .app-row{
+    background:#fff;border:1px solid #E4E0F2;border-radius:14px;padding:11px 13px;margin-bottom:9px;
+    display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+  }
+  .app-row b{font-size:13.5px;font-weight:700;display:block}
+  .app-row small{color:#6E6590;font-size:12px;font-weight:600}
+  .app-row .val{font-weight:800;font-size:13.5px;white-space:nowrap}
+  .app-total{background:#2A0A54;color:#fff;border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+  .app-total small{display:block;color:#C9BFF2;font-size:11.5px;font-weight:700}
+  .app-total b{font-size:19px;font-weight:900}
+  .app-pdf{
+    margin-top:10px;background:#FFC531;color:#231900;font-weight:800;font-size:14.5px;text-align:center;
+    border-radius:14px;padding:13px 10px;
+  }
+  .app-chip{
+    display:inline-flex;align-items:center;gap:7px;background:#E9E2FB;color:#4C1D95;
+    font-size:12px;font-weight:800;border-radius:999px;padding:6px 11px;margin-bottom:11px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  .section{padding:72px 0}
+  @media(min-width:960px){.section{padding:104px 0}}
+  .section h2{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.025em;line-height:1.08;margin:0 0 14px}
+  .section .sub{color:var(--ink-2);font-size:clamp(16px,2.2vw,19px);max-width:44em;margin:0 0 40px}
+  .band{background:var(--bg-soft)}
+  .band-dark{background:var(--violet-ink);color:#F3F0FF}
+  .band-dark .sub{color:#C9BFF2}
+  @media (prefers-color-scheme: dark){
+    .band-dark{background:#150D2E}
+    .band-dark .sub{color:#B9AEE4}
+  }
+
+  /* how it works */
+  .steps{display:grid;gap:16px}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px;box-shadow:var(--shadow-sm);
+  }
+  .step .num{
+    width:52px;height:52px;border-radius:16px;background:var(--violet);color:#fff;
+    font-size:24px;font-weight:900;display:grid;place-items:center;margin-bottom:18px;
+  }
+  .step h3{margin:0 0 8px;font-size:21px;font-weight:800;letter-spacing:-.01em}
+  .step p{margin:0;color:var(--ink-2);font-size:15.5px}
+  .flow{
+    margin-top:34px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:17px;
+  }
+  .flow span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+  .flow .arr{color:var(--violet);font-size:19px;padding:0 1px;background:none;border:0;min-height:0}
+
+  /* fotoobmiar */
+  .foto-grid{display:grid;gap:40px;align-items:center}
+  @media(min-width:960px){.foto-grid{grid-template-columns:1fr 1fr}}
+  .foto-steps{display:grid;gap:14px;margin-top:30px}
+  .foto-step{display:flex;gap:16px;align-items:flex-start}
+  .foto-step .n{
+    flex:none;width:44px;height:44px;border-radius:50%;background:var(--yellow);color:var(--yellow-ink);
+    font-weight:900;font-size:19px;display:grid;place-items:center;
+  }
+  .foto-step b{display:block;font-size:18px;margin-bottom:2px}
+  .foto-step p{margin:0;color:#D9D2F7;font-size:15.5px}
+  .foto-visual{
+    background:#1D1140;border:1px solid #453393;border-radius:26px;padding:18px;box-shadow:var(--shadow);
+  }
+  .foto-frame{
+    position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;
+    background:
+      repeating-linear-gradient(0deg,#4A3A75 0 2px,transparent 2px 34px),
+      repeating-linear-gradient(90deg,#4A3A75 0 2px,transparent 2px 34px),
+      linear-gradient(150deg,#5C4A96,#3A2A6B);
+  }
+  .foto-frame svg{position:absolute;inset:0;width:100%;height:100%}
+  .foto-result{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;
+    background:#FFC531;color:#231900;border-radius:14px;padding:14px 18px;
+  }
+  .foto-result small{font-weight:700;display:block;font-size:12.5px}
+  .foto-result b{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1}
+  .foto-result .tag{font-weight:800;font-size:13px;background:#231900;color:#FFC531;border-radius:999px;padding:7px 12px;white-space:nowrap}
+
+  /* ---------- DEMO ---------- */
+  .demo-shell{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .demo-head{
+    background:var(--violet);color:#fff;padding:22px;
+    display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;
+  }
+  .demo-head h3{margin:0;font-size:23px;font-weight:900;letter-spacing:-.01em}
+  .demo-head p{margin:0;color:#DCD2FF;font-size:14.5px;font-weight:600}
+  .demo-grid{display:grid}
+  @media(min-width:1020px){.demo-grid{grid-template-columns:1.15fr .85fr}}
+  .demo-left{padding:22px}
+  @media(min-width:1020px){.demo-left{border-right:1px solid var(--line)}}
+  .demo-right{background:var(--surface-2);padding:22px;display:flex;flex-direction:column}
+  .lbl{font-weight:800;font-size:14px;letter-spacing:.02em;margin:0 0 12px;color:var(--ink)}
+  .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  @media(min-width:560px){.tiles{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1020px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1180px){.tiles{grid-template-columns:repeat(3,1fr)}}
+  .tile{
+    min-height:64px;border:2px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:15px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1px;
+    transition:border-color .15s,background .15s;
+  }
+  .tile b{font-size:15px;font-weight:800;line-height:1.2}
+  .tile small{color:var(--muted);font-weight:600;font-size:12.5px}
+  .tile:hover{border-color:var(--violet)}
+  .tile[aria-pressed="true"]{border-color:var(--violet);background:var(--violet-soft)}
+  .tile[aria-pressed="true"] small{color:var(--violet)}
+  .search-row{margin-top:20px}
+  .search-row input{
+    width:100%;min-height:50px;border:2px solid var(--line);border-radius:13px;background:var(--surface);
+    color:var(--ink);font-size:16px;padding:11px 15px;
+  }
+  .search-row input:focus{border-color:var(--violet);outline:none}
+  .catalog{margin-top:14px;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+  .catalog-list{max-height:400px;overflow-y:auto}
+  .cat-row{
+    display:flex;align-items:center;gap:12px;padding:10px 12px 10px 15px;
+    border-bottom:1px solid var(--line);background:var(--surface);
+  }
+  .cat-row:last-child{border-bottom:0}
+  .cat-row .info{flex:1;min-width:0}
+  .cat-row .info b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
+  .cat-row .info small{color:var(--muted);font-weight:600;font-size:12.5px}
+  .add-btn{
+    flex:none;min-height:44px;min-width:44px;padding:9px 16px;border-radius:12px;border:0;
+    background:var(--violet);color:#fff;font-weight:800;font-size:14.5px;
+  }
+  .add-btn.added{background:var(--green)}
+  .catalog-empty{padding:26px 18px;text-align:center;color:var(--muted);font-weight:600;font-size:15px}
+
+  .quote-lines{display:flex;flex-direction:column;gap:10px}
+  .q-empty{
+    border:2px dashed var(--line);border-radius:15px;padding:26px 18px;text-align:center;
+    color:var(--muted);font-weight:600;font-size:15px;background:var(--surface);
+  }
+  .q-line{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px 14px}
+  .q-line .top{display:flex;gap:10px;align-items:flex-start}
+  .q-line .nm{flex:1;min-width:0}
+  .q-line .nm b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
+  .q-line .nm small{color:var(--muted);font-weight:600;font-size:12.5px}
+  .rm-btn{
+    flex:none;width:44px;height:44px;border-radius:11px;border:1px solid var(--line);
+    background:var(--surface);color:var(--danger);font-size:17px;font-weight:800;line-height:1;
+  }
+  .q-line .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px;align-items:flex-end}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .field input{
+    width:96px;min-height:44px;border:2px solid var(--line);border-radius:11px;background:var(--surface);
+    color:var(--ink);font-size:15.5px;font-weight:700;padding:8px 10px;
+  }
+  .field input:focus{border-color:var(--violet);outline:none}
+  .stepper{display:flex;align-items:center;gap:5px}
+  .stepper button{
+    width:44px;height:44px;border-radius:11px;border:2px solid var(--line);background:var(--surface);
+    color:var(--ink);font-size:20px;font-weight:800;line-height:1;padding:0;
+  }
+  .stepper input{
+    width:64px;min-height:44px;border:2px solid var(--line);border-radius:11px;background:var(--surface);
+    color:var(--ink);font-size:15.5px;font-weight:700;padding:8px 6px;text-align:center;
+  }
+  .stepper input:focus{border-color:var(--violet);outline:none}
+  .q-line .gross{margin-left:auto;text-align:right}
+  .q-line .gross small{display:block;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .q-line .gross b{font-size:17px;font-weight:900;white-space:nowrap}
+
+  .custom-form{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+  .custom-grid{display:grid;grid-template-columns:1fr 96px;gap:9px}
+  .custom-grid .full{grid-column:1/-1}
+  .custom-grid input,.custom-grid select{
+    width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--surface);
+    color:var(--ink);font-size:15.5px;font-weight:600;padding:9px 12px;
+  }
+  .custom-grid input:focus,.custom-grid select:focus{border-color:var(--violet);outline:none}
+  .custom-grid .btn{min-height:48px;width:100%}
+
+  .totals{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px 18px}
+  .totals .row{display:flex;justify-content:space-between;gap:14px;font-weight:600;color:var(--ink-2);font-size:15px;padding:3px 0}
+  .totals .row.grand{
+    border-top:1px solid var(--line);margin-top:9px;padding-top:11px;
+    color:var(--ink);font-size:19px;font-weight:900;
+  }
+  .demo-actions{display:grid;gap:10px;margin-top:16px}
+  .demo-caption{margin:16px 2px 0;color:var(--muted);font-size:13.5px;font-weight:600;text-align:center}
+  .clear-btn{
+    align-self:flex-start;background:none;border:0;color:var(--muted);font-weight:700;font-size:14px;
+    min-height:44px;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:#2A0A54;color:#F3F0FF;
+    padding:13px 20px;border-radius:13px;font-weight:700;font-size:15px;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* industries */
+  .ind-grid{display:grid;gap:14px}
+  @media(min-width:700px){.ind-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1020px){.ind-grid{grid-template-columns:repeat(3,1fr)}}
+  .ind-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px;
+  }
+  .ind-card h3{margin:0;font-size:20px;font-weight:800}
+  .ind-card p{margin:0;color:var(--ink-2);font-size:14.5px;flex:1}
+  .ind-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+  .ind-card .count{font-weight:900;font-size:15px;color:var(--violet)}
+  .ind-card a{font-weight:800;font-size:14.5px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  .ind-card a:hover{text-decoration:underline}
+
+  /* pricing */
+  .price-grid{display:grid;gap:16px;max-width:880px}
+  @media(min-width:760px){.price-grid{grid-template-columns:1fr 1fr}}
+  .price-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 28px;box-shadow:var(--shadow-sm);
+  }
+  .price-card.hot{border:2px solid var(--violet);position:relative}
+  .price-card .badge{
+    position:absolute;top:-15px;right:22px;background:var(--yellow);color:var(--yellow-ink);
+    font-weight:900;font-size:13px;border-radius:999px;padding:6px 14px;
+  }
+  .price-card h3{margin:0 0 4px;font-size:17px;font-weight:800;color:var(--ink-2)}
+  .price-card .amount{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+  .price-card .amount small{font-size:16px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .price-card .per{color:var(--muted);font-weight:600;font-size:14.5px;margin:2px 0 18px}
+  .price-card ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px}
+  .price-card li{display:flex;gap:10px;font-size:15px;font-weight:600;color:var(--ink-2)}
+  .price-card li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;
+    background:var(--violet-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236C2BD9' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+  .price-card .btn{width:100%}
+  .price-note{
+    margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;max-width:880px;box-shadow:var(--shadow-sm);
+  }
+  .price-note b{display:block;font-size:17px;margin-bottom:5px}
+  .price-note p{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* faq */
+  .faq{max-width:820px;display:grid;gap:11px}
+  .faq details{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);
+  }
+  .faq summary{
+    list-style:none;cursor:pointer;font-weight:800;font-size:16.5px;padding:19px 22px;min-height:44px;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pm{flex:none;font-size:22px;color:var(--violet);font-weight:900;line-height:1;transition:transform .2s}
+  .faq details[open ] summary .pm{transform:rotate(45deg)}
+  .faq .a{padding:0 22px 20px;color:var(--ink-2);font-size:15.5px}
+  .faq .a p{margin:0}
+
+  /* footer */
+  footer{background:#2A0A54;color:#C9BFF2;padding:56px 0 40px}
+  @media (prefers-color-scheme: dark){footer{background:#080514}}
+  footer .f-grid{display:grid;gap:30px}
+  @media(min-width:820px){footer .f-grid{grid-template-columns:1.3fr 1fr 1fr}}
+  footer h3{color:#fff;font-size:19px;margin:0 0 10px}
+  footer p{margin:0;font-size:15px;max-width:36em}
+  footer a{color:#E9E2FB;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  footer a:hover{text-decoration:underline}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer .mail{font-size:19px;color:var(--yellow)}
+  footer .legal{border-top:1px solid #3A2A6B;margin-top:36px;padding-top:20px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 22px}
+
+  /* treść zawsze widoczna — bez animacji ukrywających sekcje */
+
+  /* mobile sticky CTA */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+  }
+  .sticky-cta .btn{width:100%}
+  @media(max-width:899px){
+    .sticky-cta{display:block}
+    body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Przejdź do treści</a>
-<header class="wrap nav"><a class="logo" href="./" aria-label="QuoteGo — strona główna"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="15" cy="14" r="9" stroke="white" stroke-width="5" fill="none"/><path d="M19 19l9 9" stroke="#ffd25c" stroke-width="5" stroke-linecap="round"/></svg></span>Quote<b>Go</b></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-glowny">Menu</button><nav id="menu-glowny" aria-label="Menu główne"><a href="#funkcje">Funkcje</a><a href="#branze">Branże</a><a href="#cennik">Cennik</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a><a href="https://play.google.com/store/apps/details?id=com.quotego.standalone" data-play-click="header" style="color:var(--yellow);font-weight:750">Pobierz</a></nav></header>
-<main id="main" class="wrap">
-<div class="hero">
-<div><div class="eyebrow">Dla fachowców · Android</div><h1>Wycena u klienta w 5 minut. Oferta PDF od razu.</h1><p class="lead">Gotowy cennik, oferta PDF z Twoim logo i rozliczenie zlecenia — przygotujesz je u klienta, w telefonie, w kilka minut.</p><div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.quotego.standalone" data-play-click="hero">Pobierz z Google Play</a><a class="btn alt" href="#funkcje">Zobacz, co zyskujesz</a></div><small>14 dni PRO za darmo · Bez karty · Bez Excela i kartek</small><p style="margin-top:14px"><a class="btn alt" href="/przykladowa-oferta.pdf">Zobacz przykładową ofertę PDF</a></p><p><small>Dokument przykładowy z fikcyjnymi danymi — tak wygląda gotowa oferta PDF z QuoteGo.</small></p></div>
-<div class="visual" id="hero-flow"><div class="flowtitle">Od wyceny do zapłaty</div><div class="step"><span class="num">01</span><div><b>Wyceń</b><small>Wpisz zakres, dobierz stawki i przygotuj ofertę PDF.</small></div></div><div class="step"><span class="num">02</span><div><b>Realizuj</b><small>Miej zakupy, zdjęcia i ustalenia pod ręką.</small></div></div><div class="step"><span class="num">03</span><div><b>Rozlicz</b><small>Zapisz wpłaty i sprawdź, ile pozostało do zapłaty.</small></div></div><p style="margin:16px 0 0;font-size:.8rem">Twój przebieg pracy z QuoteGo.</p></div>
-<div class="hero-shots" id="hero-screens" hidden aria-label="Prawdziwe ekrany QuoteGo"><figure class="phone"><img src="quotego-pulpit.webp" width="620" height="1211" alt="Pulpit QuoteGo z należnościami, Miniwyceną i aktywnym zleceniem" fetchpriority="high"></figure><figure class="phone"><img src="quotego-wycena.webp" width="620" height="1211" alt="Edytor wyceny z usługami, ilościami, cenami i wartościami brutto"></figure><p class="shots-note">Rzeczywiste ekrany aplikacji · dane zanonimizowane</p></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#start" aria-label="QuoteGo — strona główna">
+      <span class="mark">Q<em>›</em></span> QuoteGo
+    </a>
+    <nav class="nav-links" aria-label="Nawigacja główna">
+      <a href="#jak-to-dziala">Jak to działa</a>
+      <a href="#fotoobmiar">FotoObmiar</a>
+      <a href="#demo">Wycena demo</a>
+      <a href="#branze">Branże</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-play btn-sm nav-cta" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener" data-play-click="nav">Pobierz z Google Play</a>
+  </div>
+</header>
+
+<main id="start">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <h1>Wycena u klienta <span class="hl">w 5 minut</span>. Oferta PDF od razu.</h1>
+        <p class="lead">QuoteGo to aplikacja dla fachowców budowlanych: gotowy cennik Twojej branży, wycena na miejscu u klienta i profesjonalna oferta PDF — bez Excela, bez kartek, bez przepisywania w domu.</p>
+        <div class="hero-cta">
+          <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener" data-play-click="hero">
+            <svg class="play-ic" width="18" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#231900" d="M4 2.8v18.4c0 .9 1 1.5 1.8 1L20.4 13a1.15 1.15 0 0 0 0-2L5.8 1.9C5 1.4 4 2 4 2.8Z"/></svg>
+            Pobierz z Google Play
+          </a>
+          <a class="btn btn-ghost" href="/przykladowa-oferta.pdf" target="_blank" rel="noopener">Zobacz przykładową ofertę PDF</a>
+        </div>
+        <div class="hero-note">
+          <span><i class="dot"></i>14 dni PRO za darmo</span>
+          <span><i class="dot"></i>Bez karty</span>
+          <span><i class="dot"></i>Bez Excela i kartek</span>
+          <span><i class="dot"></i>Działa offline</span>
+        </div>
+        <div class="hero-stats">
+          <div><b>287</b><small>pozycji w gotowych cennikach</small></div>
+          <div><b>6</b><small>branż + własna branża</small></div>
+          <div><b>5 min</b><small>od pomiaru do oferty PDF</small></div>
+        </div>
+      </div>
+
+      <div class="phone-stage" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-scr">
+            <div class="phone-notch"><i></i></div>
+            <div class="app-head">
+              <small>Nowa wycena · Brukarstwo</small>
+              <b>Podjazd i taras</b>
+            </div>
+            <div class="app-body">
+              <span class="app-chip">FotoObmiar: 64,0 m² ze zdjęcia</span>
+              <div class="app-row">
+                <div><b>Układanie kostki brukowej</b><small>64 m² × 115,00 zł</small></div>
+                <span class="val">7 360 zł</span>
+              </div>
+              <div class="app-row">
+                <div><b>Wykonanie podbudowy</b><small>64 m² × 45,00 zł</small></div>
+                <span class="val">2 880 zł</span>
+              </div>
+              <div class="app-row">
+                <div><b>Montaż obrzeży</b><small>32 mb × 38,00 zł</small></div>
+                <span class="val">1 216 zł</span>
+              </div>
+              <div class="app-total">
+                <div><small>RAZEM BRUTTO</small><b>14 090,88 zł</b></div>
+                <span style="font-size:22px">→</span>
+              </div>
+              <div class="app-pdf">Generuj ofertę PDF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAK TO DZIAŁA ================= -->
+  <section class="section" id="jak-to-dziala">
+    <div class="wrap">
+      <h2 class="rv">Jak to działa</h2>
+      <p class="sub rv">Stoisz u klienta, mierzysz, wyceniasz i wysyłasz ofertę — zanim zdążysz wrócić do auta. Cała reszta zlecenia też prowadzi się sama.</p>
+      <div class="steps">
+        <div class="step rv">
+          <div class="num">1</div>
+          <h3>Wybierasz pozycje z cennika</h3>
+          <p>Gotowe cenniki 6 branż czekają w aplikacji — 287 usług z cenami startowymi, które dopasowujesz do siebie. Dodajesz też własne pozycje.</p>
+        </div>
+        <div class="step rv">
+          <div class="num">2</div>
+          <h3>Ustawiasz ilości i ceny</h3>
+          <p>Ilość zmierzysz FotoObmiarem albo wpiszesz ręcznie. Ceny edytujesz na miejscu — suma netto i brutto przelicza się na żywo.</p>
+        </div>
+        <div class="step rv">
+          <div class="num">3</div>
+          <h3>Wysyłasz ofertę PDF</h3>
+          <p>Jednym przyciskiem generujesz czytelną ofertę PDF i wysyłasz klientowi. Po akceptacji wycena zamienia się w zlecenie.</p>
+        </div>
+      </div>
+      <div class="flow rv" aria-label="Pełny przebieg pracy w QuoteGo">
+        <span>Wycena</span><span class="arr">→</span>
+        <span>Oferta PDF</span><span class="arr">→</span>
+        <span>Zlecenie</span><span class="arr">→</span>
+        <span>Materiały i zakupy</span><span class="arr">→</span>
+        <span>Zaliczki i rozliczenie</span><span class="arr">→</span>
+        <span>Protokół odbioru z podpisem</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOTOOBMIAR ================= -->
+  <section class="section band-dark" id="fotoobmiar">
+    <div class="wrap foto-grid">
+      <div class="rv">
+        <h2>FotoObmiar — pomiar ze zdjęcia</h2>
+        <p class="sub" style="margin-bottom:0">Koniec z miarką i liczeniem na kolanie. Robisz zdjęcie podjazdu, tarasu albo ściany, a QuoteGo liczy powierzchnię za Ciebie. Wynik trafia prosto do wyceny.</p>
+        <div class="foto-steps">
+          <div class="foto-step">
+            <span class="n">1</span>
+            <div><b>Zrób zdjęcie</b><p>Fotografujesz powierzchnię do zmierzenia — podjazd, posadzkę, ścianę, dach.</p></div>
+          </div>
+          <div class="foto-step">
+            <span class="n">2</span>
+            <div><b>Ustaw skalę</b><p>Zaznaczasz odcinek o znanej długości, np. kostkę, płytkę albo drzwi. To punkt odniesienia.</p></div>
+          </div>
+          <div class="foto-step">
+            <span class="n">3</span>
+            <div><b>Narysuj obrys i policz m²</b><p>Obrysowujesz powierzchnię palcem — aplikacja podaje gotowy wynik w metrach kwadratowych.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="foto-visual rv" aria-hidden="true">
+        <div class="foto-frame">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+            <polygon points="70,215 150,80 320,95 355,225 190,258" fill="rgba(255,197,49,.16)" stroke="#FFC531" stroke-width="3" stroke-linejoin="round"/>
+            <g fill="#FFC531" stroke="#231900" stroke-width="1.5">
+              <circle cx="70" cy="215" r="7"/><circle cx="150" cy="80" r="7"/><circle cx="320" cy="95" r="7"/><circle cx="355" cy="225" r="7"/><circle cx="190" cy="258" r="7"/>
+            </g>
+            <line x1="150" y1="52" x2="320" y2="62" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>
+            <circle cx="150" cy="52" r="4" fill="#fff"/><circle cx="320" cy="62" r="4" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="foto-result">
+          <div><small>WYNIK POMIARU</small><b>64,0 m²</b></div>
+          <span class="tag">Dodaj do wyceny</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WYCENA DEMO ================= -->
+  <section class="section band" id="demo">
+    <div class="wrap">
+      <h2 class="rv">Wypróbuj wycenę — tu, na stronie</h2>
+      <p class="sub rv">To prawdziwe cenniki z aplikacji: 287 pozycji z 6 branż. Wybierz branżę, dodaj pozycje, zmień ceny i pobierz gotową wycenę PDF. Bez rejestracji, bez podawania danych.</p>
+
+      <div class="demo-shell rv">
+        <div class="demo-head">
+          <h3>Wycena demo</h3>
+          <p>Jedna wycena · bez rejestracji · bez danych firmy i klienta</p>
+        </div>
+        <div class="demo-grid">
+          <div class="demo-left">
+            <p class="lbl" id="tiles-lbl">1. Wybierz branżę</p>
+            <div class="tiles" id="tiles" role="group" aria-labelledby="tiles-lbl"></div>
+
+            <div class="search-row">
+              <label class="lbl" for="search" style="display:block">2. Znajdź usługę i dodaj ją do wyceny</label>
+              <input type="search" id="search" placeholder="Szukaj usługi, np. kostka, montaż, malowanie…" autocomplete="off" />
+            </div>
+            <div class="catalog">
+              <div class="catalog-list" id="catalog-list"></div>
+            </div>
+
+            <div class="custom-form">
+              <p class="lbl">Własna pozycja</p>
+              <div class="custom-grid">
+                <input type="text" id="c-name" class="full" placeholder="Nazwa usługi, np. Dojazd do klienta" maxlength="80" />
+                <input type="number" id="c-price" placeholder="Cena netto" min="0" step="any" inputmode="decimal" aria-label="Cena netto własnej pozycji" />
+                <select id="c-unit" aria-label="Jednostka własnej pozycji">
+                  <option value="szt.">szt.</option>
+                  <option value="m²">m²</option>
+                  <option value="mb">mb</option>
+                  <option value="m³">m³</option>
+                  <option value="godz.">godz.</option>
+                  <option value="usł.">usł.</option>
+                  <option value="komplet">komplet</option>
+                </select>
+                <button class="btn btn-violet full" id="c-add" type="button">Dodaj własną pozycję</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-right">
+            <p class="lbl">3. Twoja wycena <span id="q-industry" style="color:var(--violet)"></span></p>
+            <div class="quote-lines" id="quote-lines"></div>
+            <button class="clear-btn" id="q-clear" type="button" hidden>Wyczyść wycenę</button>
+
+            <div class="totals" aria-live="polite">
+              <div class="row"><span>Razem netto</span><span id="t-net">0,00 zł</span></div>
+              <div class="row"><span>VAT 23%</span><span id="t-vat">0,00 zł</span></div>
+              <div class="row grand"><span>Razem brutto</span><span id="t-gross">0,00 zł</span></div>
+            </div>
+
+            <div class="demo-actions">
+              <button class="btn btn-violet" id="btn-pdf" type="button">Pobierz PDF z wyceną</button>
+              <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener" data-play-click="demo-quote">Pobierz QuoteGo — rób to w aplikacji</a>
+            </div>
+            <p class="demo-caption">Demo na stronie — pełna wycena w aplikacji QuoteGo. Ceny orientacyjne, robocizna netto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BRANŻE ================= -->
+  <section class="section" id="branze">
+    <div class="wrap">
+      <h2 class="rv">Gotowy cennik dla Twojej branży</h2>
+      <p class="sub rv">Nie zaczynasz od pustej kartki. Każda branża ma kompletny cennik usług z cenami startowymi — edytujesz je pod siebie i wyceniasz od pierwszej minuty.</p>
+      <div class="ind-grid">
+        <article class="ind-card rv">
+          <h3>Brukarstwo</h3>
+          <p>Kostka brukowa, podbudowa, korytowanie, obrzeża i krawężniki, odwodnienia i schody terenowe.</p>
+          <div class="meta"><span class="count">56 pozycji</span><a href="#demo" data-goto-industry="Brukarstwo">Wypróbuj w demo →</a></div>
+        </article>
+        <article class="ind-card rv">
+          <h3>Stolarstwo</h3>
+          <p>Szafy i zabudowy na wymiar, kuchnie, drzwi, schody drewniane, montaż i renowacje.</p>
+          <div class="meta"><span class="count">51 pozycji</span><a href="#demo" data-goto-industry="Stolarstwo">Wypróbuj w demo →</a></div>
+        </article>
+        <article class="ind-card rv">
+          <h3>Ogrodzenia</h3>
+          <p>Panele, siatka, przęsła metalowe i drewniane, bramy, furtki, podmurówki i automatyka.</p>
+          <div class="meta"><span class="count">47 pozycji</span><a href="#demo" data-goto-industry="Ogrodzenia">Wypróbuj w demo →</a></div>
+        </article>
+        <article class="ind-card rv">
+          <h3>Glazurnictwo</h3>
+          <p>Płytki ścienne i podłogowe, hydroizolacja, silikony i fugi, mozaiki, ogrzewanie podłogowe.</p>
+          <div class="meta"><span class="count">42 pozycje</span><a href="#demo" data-goto-industry="Glazurnictwo">Wypróbuj w demo →</a></div>
+        </article>
+        <article class="ind-card rv">
+          <h3>Remonty i wykończenia</h3>
+          <p>Gładzie, malowanie, panele i podłogi, sufity podwieszane, ścianki działowe, drobne naprawy.</p>
+          <div class="meta"><span class="count">46 pozycji</span><a href="#demo" data-goto-industry="Remonty i wykończenia">Wypróbuj w demo →</a></div>
+        </article>
+        <article class="ind-card rv">
+          <h3>Roboty ziemne</h3>
+          <p>Wykopy, niwelacja terenu, wywóz ziemi i gruzu, przyłącza, drenaże i prace koparką.</p>
+          <div class="meta"><span class="count">45 pozycji</span><a href="#demo" data-goto-industry="Roboty ziemne">Wypróbuj w demo →</a></div>
+        </article>
+      </div>
+      <p class="sub rv" style="margin-top:26px;margin-bottom:0">Inna branża? W aplikacji dodasz własne pozycje i zbudujesz cennik od zera — tak samo jak w demo powyżej.</p>
+    </div>
+  </section>
+
+  <!-- ================= CENNIK PRO ================= -->
+  <section class="section band" id="cennik">
+    <div class="wrap">
+      <h2 class="rv">QuoteGo PRO</h2>
+      <p class="sub rv">Zacznij od 14 dni za darmo — bez karty i bez zobowiązań. Płacisz dopiero, gdy aplikacja zarobi na siebie pierwszą wyceną.</p>
+      <div class="price-grid">
+        <div class="price-card rv">
+          <h3>Plan miesięczny</h3>
+          <div class="amount">39,99 zł</div>
+          <p class="per">miesięcznie · anulujesz kiedy chcesz</p>
+          <ul>
+            <li>Wszystkie funkcje QuoteGo bez limitu wycen i zleceń</li>
+            <li>FotoObmiar — pomiary ze zdjęcia</li>
+            <li>Oferty PDF, rozliczenia i protokoły z podpisem</li>
+            <li>6 gotowych cenników branżowych</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener" data-play-click="pricing-monthly">Zacznij 14 dni za darmo</a>
+        </div>
+        <div class="price-card hot rv">
+          <span class="badge">Oszczędzasz 130,88 zł</span>
+          <h3>Plan roczny</h3>
+          <div class="amount">349 zł</div>
+          <p class="per">rocznie · wychodzi 29,08 zł miesięcznie</p>
+          <ul>
+            <li>Wszystkie funkcje QuoteGo bez limitu wycen i zleceń</li>
+            <li>FotoObmiar — pomiary ze zdjęcia</li>
+            <li>Oferty PDF, rozliczenia i protokoły z podpisem</li>
+            <li>6 gotowych cenników branżowych</li>
+          </ul>
+          <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener" data-play-click="pricing-yearly">Zacznij 14 dni za darmo</a>
+        </div>
+      </div>
+      <div class="price-note rv">
+        <b>Co po 14 dniach próbnych?</b>
+        <p>Nic nie znika. Zachowujesz dostęp do zapisanych danych, eksportu dokumentów i Miniwyceny. Tworzenie nowych pełnych wycen i zleceń wymaga aktywnego PRO — wykupisz je w każdej chwili, a Twoje dane będą na Ciebie czekać.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2 class="rv">Częste pytania</h2>
+      <p class="sub rv">Krótko i konkretnie — tak jak w aplikacji.</p>
+      <div class="faq">
+        <details class="rv">
+          <summary>Co się dzieje po 14 dniach próbnych?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="a"><p>Zachowujesz dostęp do swoich zapisanych danych, eksportu dokumentów i Miniwyceny. Nowe pełne wyceny i zlecenia wymagają planu PRO (39,99 zł/mies. lub 349 zł/rok). Nic nie jest kasowane — po wykupieniu PRO wracasz dokładnie tam, gdzie skończyłeś.</p></div>
+        </details>
+        <details class="rv">
+          <summary>Czy QuoteGo działa na iPhonie?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="a"><p>Nie. QuoteGo jest aplikacją tylko na Androida i nie podajemy terminu wersji na iOS. Jeśli masz telefon z Androidem — nawet starszy — aplikacja zadziała, także bez internetu.</p></div>
+        </details>
+        <details class="rv">
+          <summary>Czy aplikacja działa bez internetu?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="a"><p>Tak. QuoteGo działa offline — wycenisz i wygenerujesz ofertę PDF na budowie, w piwnicy i wszędzie tam, gdzie nie ma zasięgu.</p></div>
+        </details>
+        <details class="rv">
+          <summary>Czy muszę podawać kartę, żeby wypróbować?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="a"><p>Nie. 14 dni PRO startuje bez karty. Po okresie próbnym sam decydujesz, czy wykupujesz plan — nic nie obciążymy automatycznie z góry.</p></div>
+        </details>
+        <details class="rv">
+          <summary>Skąd biorą się ceny w cennikach?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="a"><p>To orientacyjne stawki startowe robocizny netto dla 6 branż. W aplikacji każdą cenę zmienisz pod swoje stawki, a pozycje dopasujesz do usług, które naprawdę wykonujesz.</p></div>
+        </details>
+        <details class="rv">
+          <summary>Mojej branży nie ma na liście. Co wtedy?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="a"><p>Wybierasz opcję „Inna branża" i dodajesz własne pozycje z własnymi cenami. Cały przebieg — wycena, oferta PDF, zlecenie, rozliczenie i protokół — działa tak samo.</p></div>
+        </details>
+        <details class="rv">
+          <summary>Jak działa FotoObmiar?<span class="pm" aria-hidden="true">+</span></summary>
+          <div class="a"><p>Robisz zdjęcie powierzchni, ustawiasz skalę na odcinku o znanej długości i obrysowujesz obszar palcem. Aplikacja liczy metry kwadratowe i wstawia wynik do wyceny.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= STOPKA / KONTAKT ================= -->
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h3>QuoteGo</h3>
+        <p>Wyceny, oferty PDF, zlecenia i rozliczenia dla fachowców budowlanych. Jedna aplikacja na Androida — od pierwszego pomiaru po protokół odbioru z podpisem klienta.</p>
+      </div>
+      <div>
+        <h3>Kontakt</h3>
+        <p>Masz pytanie albo pomysł na funkcję? Napisz — odpisujemy fachowcom, nie botom.</p>
+        <a class="mail" href="mailto:support@quotegoapp.pl">support@quotegoapp.pl</a>
+      </div>
+      <div>
+        <h3>Na skróty</h3>
+        <ul>
+          <li><a href="#demo">Wycena demo</a></li>
+          <li><a href="#fotoobmiar">FotoObmiar</a></li>
+          <li><a href="#cennik">Cennik PRO</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener" data-play-click="footer">QuoteGo w Google Play</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 QuoteGo</span>
+      <a href="/polityka-prywatnosci">Polityka prywatności</a>
+      <a href="/regulamin">Regulamin</a>
+      <span>Aplikacja tylko na Androida</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener" data-play-click="sticky">Pobierz QuoteGo z Google Play</a>
 </div>
-<div class="strip"><span>6 gotowych branż</span><span>Wyceny i dokumenty PDF</span><span>Wyceny także offline</span></div>
-<section id="funkcje"><div class="eyebrow">Odzyskaj czas na swoją robotę</div><h2>Mniej liczenia. Więcej kontroli.</h2><p class="intro">Nie musisz po pracy siadać do komputera, żeby uporządkować każdą wycenę. QuoteGo pomaga załatwić to na miejscu — u klienta, na budowie lub w samochodzie na postoju.</p><div class="grid">
-<article class="tile"><span class="mark">01 / WYCENY</span><h3>Przygotuj ofertę bez przeklejania danych</h3><p>Wybierz usługi z cennika, wpisz lub podyktuj zakres prac i uzupełnij ilości. QuoteGo przeliczy wartości, a Ty przygotujesz przejrzystą ofertę PDF dla klienta.</p></article>
-<article class="tile"><span class="mark">02 / CENNIK</span><h3>Twoje ceny zawsze pod ręką</h3><p>Skorzystaj z gotowych usług i orientacyjnych stawek dla swojej branży albo ustaw własne ceny. Zapisuj pozycje, których używasz najczęściej, i wracaj do nich w kolejnych wycenach.</p></article>
-<article class="tile"><span class="mark">03 / ZLECENIA</span><h3>Porządek na budowie</h3><p>Sprawdź zakres prac, zaplanuj terminy i przygotuj listę zakupów. Przechowuj ustalenia i dokumentację przy właściwym zleceniu, zamiast przeszukiwać wiadomości.</p></article>
-<article class="tile"><span class="mark">04 / FOTOOBMIAR</span><h3>Pomiary bez szukania kartek</h3><p>Zrób zdjęcie, nanieś na nie wymiary i oznaczenia. Zachowaj czytelną dokumentację pomiarów, do której możesz wrócić podczas realizacji.</p></article>
-<article class="tile"><span class="mark">05 / ROZLICZENIA</span><h3>Wiesz, ile klient ma jeszcze zapłacić</h3><p>Zapisuj zaliczki, wpłaty i dodatkowe prace. Sprawdź pozostałą kwotę do zapłaty i przygotuj rozliczenie PDF. Bez zgadywania, co zostało już opłacone.</p></article>
-<article class="tile"><span class="mark">06 / MINIWYCENA</span><h3>Policz koszt od ręki</h3><p>Potrzebujesz szybko sprawdzić cenę? Skorzystaj z Miniwyceny bez tworzenia klienta i pełnego zlecenia.</p></article>
-</div></section>
-<section id="edytor-wyceny" class="qg-wrap" aria-label="Interaktywny edytor wyceny"><style>.qg-wrap{padding:2rem 0}.qg-editor{background:#17141f;border:1px solid #2c2638;border-radius:20px;padding:1rem;max-width:720px;margin:0 auto;color:#fff}.qg-editor h2{margin:.2rem 0 .4rem;font-size:1.4rem}.qg-sub{color:#b7b0c4;margin:0 0 1rem}.qg-item{background:#211d2e;border:1px solid #352e4a;border-radius:16px;padding:.9rem;margin:0 0 .8rem}.qg-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}.qg-badge{font-size:.75rem;font-weight:700;padding:.25rem .6rem;border-radius:999px}.qg-svc{background:#8b6cff;color:#fff}.qg-mat{background:#ffd84d;color:#14101c}.qg-unit{color:#b7b0c4;font-size:.9rem}.qg-item h3{margin:.5rem 0 .7rem;font-size:1.05rem}.qg-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.qg-btn{min-width:44px;min-height:44px;width:44px;height:44px;border-radius:12px;border:1px solid #4a4066;background:#2a243d;color:#fff;font-size:1.3rem;cursor:pointer}.qg-qty{min-height:44px;width:84px;border-radius:12px;border:1px solid #4a4066;background:#14101f;color:#fff;padding:.4rem;font-size:1rem;text-align:center}.qg-line{margin-left:auto;font-weight:700;color:#ffd84d}.qg-summary{background:#14101f;border:1px solid #352e4a;border-radius:16px;padding:.9rem;margin:1rem 0}.qg-summary>div{display:flex;justify-content:space-between;padding:.25rem 0}.qg-total{border-top:1px solid #352e4a;margin-top:.4rem;padding-top:.6rem;font-size:1.1rem}.qg-add-toggle{min-height:44px;width:100%;border-radius:12px;border:1px dashed #8b6cff;background:transparent;color:#c4b5fd;font-weight:700;cursor:pointer;padding:.7rem}.qg-more{color:#b7b0c4;padding:.8rem .2rem 0}.qg-actions{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}.qg-play{background:#ffd84d;color:#14101c;font-weight:800;padding:.9rem 1.2rem;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.qg-pdf{border:1px solid #4a4066;color:#fff;font-weight:700;padding:.9rem 1.2rem;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.qg-caption{text-align:center;color:#8f87a3;font-size:.85rem;margin-top:.6rem}</style><div class="qg-editor"><h2>Wypróbuj edytor wyceny</h2><p class="qg-sub">Zmień ilości przyciskami − / + lub wpisz własną liczbę — kwoty przeliczą się od razu. Ceny netto, VAT 23%.</p><div class="qg-item" data-price="115"><div class="qg-top"><span class="qg-badge qg-svc">Usługa</span><span class="qg-unit">115,00 zł / m² netto</span></div><h3>Układanie kostki brukowej</h3><div class="qg-controls"><button type="button" class="qg-btn qg-minus" aria-label="Zmniejsz ilość">−</button><input class="qg-qty" type="number" min="0" step="1" value="10" inputmode="numeric" aria-label="Ilość: Układanie kostki brukowej"><button type="button" class="qg-btn qg-plus" aria-label="Zwiększ ilość">+</button><span class="qg-line">0,00 zł brutto</span></div></div><div class="qg-item" data-price="38"><div class="qg-top"><span class="qg-badge qg-svc">Usługa</span><span class="qg-unit">38,00 zł / mb netto</span></div><h3>Montaż obrzeży</h3><div class="qg-controls"><button type="button" class="qg-btn qg-minus" aria-label="Zmniejsz ilość">−</button><input class="qg-qty" type="number" min="0" step="1" value="5" inputmode="numeric" aria-label="Ilość: Montaż obrzeży"><button type="button" class="qg-btn qg-plus" aria-label="Zwiększ ilość">+</button><span class="qg-line">0,00 zł brutto</span></div></div><div class="qg-item" data-price="85"><div class="qg-top"><span class="qg-badge qg-svc">Usługa</span><span class="qg-unit">85,00 zł / mb netto</span></div><h3>Montaż palisad 60 cm</h3><div class="qg-controls"><button type="button" class="qg-btn qg-minus" aria-label="Zmniejsz ilość">−</button><input class="qg-qty" type="number" min="0" step="1" value="2" inputmode="numeric" aria-label="Ilość: Montaż palisad 60 cm"><button type="button" class="qg-btn qg-plus" aria-label="Zwiększ ilość">+</button><span class="qg-line">0,00 zł brutto</span></div></div><div class="qg-item" data-price="25"><div class="qg-top"><span class="qg-badge qg-mat">Materiał</span><span class="qg-unit">25,00 zł / mb netto</span></div><h3>Obrzeża</h3><div class="qg-controls"><button type="button" class="qg-btn qg-minus" aria-label="Zmniejsz ilość">−</button><input class="qg-qty" type="number" min="0" step="1" value="5" inputmode="numeric" aria-label="Ilość: Obrzeża"><button type="button" class="qg-btn qg-plus" aria-label="Zwiększ ilość">+</button><span class="qg-line">0,00 zł brutto</span></div></div><div class="qg-summary"><div><span>Razem netto</span><b class="qg-net">0,00 zł</b></div><div><span>VAT 23%</span><b class="qg-vat">0,00 zł</b></div><div class="qg-total"><span>Razem brutto</span><b class="qg-gross">0,00 zł</b></div></div><button type="button" class="qg-add-toggle" aria-expanded="false">Dodaj kolejną usługę</button><div class="qg-more" hidden><p>Pozostałe usługi z cennika brukarskiego dodasz w pełnej aplikacji QuoteGo — zainstaluj ją i pracuj na własnym, pełnym cenniku.</p></div><div class="qg-actions"><a class="qg-play" data-play-click="editor" href="https://play.google.com/store/apps/details?id=com.quotego.standalone" target="_blank" rel="noopener">Pobierz z Google Play</a><a class="qg-pdf" href="/przykladowa-oferta.pdf">Zobacz przykładową ofertę PDF</a></div><p class="qg-caption">Demo na stronie — pełna wycena w aplikacji QuoteGo</p></div></section><script>(function(){var root=document.getElementById('edytor-wyceny');if(!root)return;var fmt=function(n){return n.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł'};function calc(){var net=0;root.querySelectorAll('.qg-item').forEach(function(it){var inp=it.querySelector('.qg-qty');var q=parseFloat((inp.value||'0').replace(',','.'));if(isNaN(q)||q<0)q=0;var ln=q*parseFloat(it.getAttribute('data-price'));net+=ln;it.querySelector('.qg-line').textContent=fmt(ln*1.23)+' brutto'});root.querySelector('.qg-net').textContent=fmt(net);root.querySelector('.qg-vat').textContent=fmt(net*0.23);root.querySelector('.qg-gross').textContent=fmt(net*1.23)}root.querySelectorAll('.qg-item').forEach(function(it){var inp=it.querySelector('.qg-qty');it.querySelector('.qg-plus').addEventListener('click',function(){inp.value=(parseFloat(inp.value)||0)+1;calc()});it.querySelector('.qg-minus').addEventListener('click',function(){inp.value=Math.max(0,(parseFloat(inp.value)||0)-1);calc()});inp.addEventListener('input',function(){if(parseFloat(inp.value)<0)inp.value=0;calc()})});var t=root.querySelector('.qg-add-toggle'),m=root.querySelector('.qg-more');t.addEventListener('click',function(){var h=m.hidden;m.hidden=!h;t.setAttribute('aria-expanded',String(h));t.textContent=h?'Zwiń listę usług':'Dodaj kolejną usługę'});calc()})();</script><section id="ekrany" hidden><div class="eyebrow">Tak wygląda QuoteGo</div><h2>Od pierwszej wyceny do ostatniej wpłaty.</h2><p class="intro">Zobacz prawdziwe ekrany aplikacji. Kliknij zdjęcie, aby je powiększyć.</p><div class="product-grid"><figure class="product-card" hidden><a class="phone" href="quotego-cennik.webp" target="_blank" rel="noopener" aria-label="Powiększ: Nie wyceniaj od zera"><img src="quotego-cennik.webp" width="620" height="1211" alt="Nie wyceniaj od zera. Gotowy katalog usług branżowych z cenami i wariantami." decoding="async"></a><figcaption><h3>Nie wyceniaj od zera</h3><p>Gotowy katalog usług branżowych z cenami i wariantami.</p></figcaption></figure><figure class="product-card" hidden><a class="phone" href="quotego-fotoobmiar.webp" target="_blank" rel="noopener" aria-label="Powiększ: Pomiary zawsze pod ręką"><img src="quotego-fotoobmiar.webp" width="620" height="967" alt="Pomiary zawsze pod ręką. Zdjęcia z wymiarami i dokumentacja przy właściwym zleceniu." decoding="async"></a><figcaption><h3>Pomiary zawsze pod ręką</h3><p>Zdjęcia z wymiarami i dokumentacja przy właściwym zleceniu.</p></figcaption></figure><figure class="product-card" hidden><a class="phone" href="quotego-rozliczenie.webp" target="_blank" rel="noopener" aria-label="Powiększ: Pilnuj swoich pieniędzy"><img src="quotego-rozliczenie.webp" width="620" height="1073" alt="Pilnuj swoich pieniędzy. Sprawdzaj należność, zapisane wpłaty i pozostałą kwotę." decoding="async"></a><figcaption><h3>Pilnuj swoich pieniędzy</h3><p>Sprawdzaj należność, zapisane wpłaty i pozostałą kwotę.</p></figcaption></figure></div><p class="gallery-note">Zrzuty z aplikacji Android. Dane osobowe zanonimizowano.</p></section>
-<section id="branze"><div class="eyebrow">Wybierz swój fach</div><h2>Twoja branża. Twój sposób pracy.</h2><p>Wybierz branżę i zacznij z katalogiem usług dopasowanym do Twojej pracy. Nie znajdujesz swojej specjalizacji? Skorzystaj z trybu uniwersalnego i zbuduj własny cennik.</p><div class="industries"><div class="industry">Brukarstwo</div><div class="industry">Stolarstwo</div><div class="industry">Ogrodzenia</div><div class="industry">Glazurnictwo</div><div class="industry">Remonty i wykończenia</div><div class="industry">Roboty ziemne</div><div class="industry">Inna branża</div></div></section>
-<section id="cennik"><div class="eyebrow">Jeden abonament. Cała Twoja robota.</div><h2>Mniej papierów. Więcej czasu na zarabianie.</h2><p class="intro">Po co tracić wieczory na liczenie wycen, szukanie wymiarów i sprawdzanie wpłat? Z QuoteGo PRO ogarniesz zlecenie od pierwszego pomiaru do ostatniego rozliczenia. Wypróbuj przez 14 dni bez podawania karty.</p>
-<div class="prices"><article class="price"><h3>PRO miesięczny</h3><div class="amount">39,99 zł <small>/ mies.</small></div><p>Pełne możliwości QuoteGo bez płacenia za cały rok z góry.</p><ul><li>Wszystkie funkcje PRO poniżej</li><li>Rozliczenie co miesiąc</li></ul></article><article class="price featured"><small class="yellow">Oszczędzasz 130,88 zł w roku</small><h3>PRO roczny</h3><div class="amount">349 zł <small>/ rok</small></div><p>Ten sam pełny dostęp za mniej — równowartość 29,08 zł miesięcznie.</p><ul><li>Około 27% taniej niż 12 płatności miesięcznych</li><li>Jedna płatność na cały rok</li></ul></article></div>
-<div class="pro-benefits"><h3>Co zyskujesz w obu planach?</h3><div class="benefit-grid">
-<div class="benefit"><b>Szybciej przygotujesz wycenę</b><p>Wybieraj gotowe usługi, dyktuj zakres prac i przeliczaj koszty bez ręcznego liczenia.</p></div>
-<div class="benefit"><b>Zrobisz profesjonalne wrażenie</b><p>Wysyłaj klientom czytelne oferty PDF z danymi swojej firmy zamiast przypadkowych wiadomości.</p></div>
-<div class="benefit"><b>Nie wyceniasz każdej roboty od zera</b><p>Zbuduj własny cennik lub zacznij od gotowych usług jednej z sześciu branż.</p></div>
-<div class="benefit"><b>Nie zgubisz ważnych wymiarów</b><p>Dodawaj wymiary i oznaczenia bezpośrednio na zdjęciach w FotoObmiarze.</p></div>
-<div class="benefit"><b>Ograniczysz chaos na budowie</b><p>Trzymaj zakres robót, terminy, zakupy, zdjęcia i ustalenia przy właściwym zleceniu.</p></div>
-<div class="benefit"><b>Lepiej dopilnujesz swoich pieniędzy</b><p>Zapisuj zaliczki, wpłaty i prace dodatkowe. Sprawdź, ile klient ma jeszcze zapłacić.</p></div>
-<div class="benefit"><b>Policzysz koszt bez zbędnych formalności</b><p>Miniwycena pozwala sprawdzić kwotę bez zakładania klienta i zlecenia.</p></div>
-<div class="benefit"><b>Brak zasięgu nie zatrzyma wyceny</b><p>Przygotowuj wyceny na miejscu, również bez internetu, po wcześniejszym zalogowaniu.</p></div>
-</div></div>
-<div class="trial-note"><b>Sprawdź na prawdziwym zleceniu. Masz 14 dni.</b><p>Przygotuj pierwszą ofertę, wyślij PDF i zobacz, czy QuoteGo ułatwia Ci pracę. Bez karty i bez automatycznej opłaty po okresie próbnym.</p></div>
-<small>Po 14 dniach zachowujesz dostęp do zapisanych danych, eksportu dokumentów i Miniwyceny. Tworzenie nowych pełnych wycen i zleceń wymaga PRO. Warunki zobaczysz przed zakupem.</small></section>
-<section id="web"><div class="web-preview"><span class="preview-label"></span><h2>Na budowie z telefonem. W biurze przy komputerze.</h2><p>Planujemy QuoteGo Web: wygodną pracę z wycenami, cennikiem, zleceniami i rozliczeniami na większym ekranie. Wersja komputerowa nie jest jeszcze dostępna.</p></div></section>
-<section id="kontakt"><div class="eyebrow">Kontakt</div><h2>Kontakt</h2><p class="lead">Napisz do nas: <a href="mailto:support@quotegoapp.pl">support@quotegoapp.pl</a></p><div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.quotego.standalone" data-play-click="kontakt">Pobierz z Google Play</a></div></section><section id="faq"><div class="eyebrow">Najczęstsze pytania</div><h2>Zanim zaczniesz pracę z QuoteGo</h2><details><summary>Czy aplikacja działa bez internetu?</summary><p>Tak! Brak zasięgu na budowie nie musi przerywać pracy. Po zalogowaniu możesz przygotowywać wyceny i korzystać z podstawowych narzędzi offline. Połączenie jest potrzebne do logowania, synchronizacji obsługiwanych danych i usług sieciowych. Dyktowanie offline zależy od telefonu. Obsługiwane zdjęcia zleceń mogą synchronizować się po odzyskaniu internetu.</p></details><details><summary>Czy muszę korzystać z gotowych cen?</summary><p>Nie. Gotowy cennik daje Ci punkt wyjścia, a nie narzuca stawek. Zmień ceny według własnego doświadczenia, regionu i zakresu prac. Możesz również stworzyć cennik od zera.</p></details><details><summary>Czy QuoteGo wystawia faktury?</summary><p>QuoteGo skupia się na pracy fachowca: ofertach, zleceniach, dokumentacji oraz rozliczeniach z klientem. Przygotujesz czytelne dokumenty PDF. Faktury nadal wystawiasz w swoim programie księgowym.</p></details><details><summary>Czy muszę podawać kartę na okres próbny?</summary><p>Nie. 14 dni próbnych PRO jest przewidziane bez karty i bez automatycznego naliczania opłat. Po zakończeniu okresu próbnego samodzielnie zdecydujesz o zakupie abonamentu.</p></details><details><summary>Jak zacząć korzystać z QuoteGo?</summary><p>QuoteGo jest przeznaczone na Androida. <a href="https://play.google.com/store/apps/details?id=com.quotego.standalone" data-play-click="faq" style="text-decoration:underline">Pobierz aplikację z Google Play</a>, utwórz konto i wybierz swoją branżę.</p></details><details><summary>Co się stanie po 14 dniach próbnych?</summary><p>Po 14 dniach zachowujesz dostęp do zapisanych danych, eksportu dokumentów i Miniwyceny. Tworzenie nowych pełnych wycen i zleceń wymaga PRO.</p></details><details><summary>Czy QuoteGo działa na iPhonie?</summary><p>Obecnie QuoteGo jest dostępne tylko na Androida.</p></details></section>
-<section id="kontakt"><div class="cta"><div><h2>Zacznij wyceniać po swojemu.</h2><p>Wypróbuj QuoteGo na własnej robocie. Masz 14 dni bez podawania karty.</p></div><a class="btn" href="https://play.google.com/store/apps/details?id=com.quotego.standalone" data-play-click="footer">Pobierz z Google Play</a></div></section>
-<p class="small">QuoteGo Web jest w przygotowaniu — wersja komputerowa nie jest jeszcze dostępna.</p></main>
-<footer><div class="wrap"><a class="logo" href="./">Quote<b>Go</b></a><div class="links"><a href="regulamin-2026-12-06.html">Regulamin</a><a href="powierzenie-2026-12-06.html">Umowa powierzenia</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="usun-konto.html">Usunięcie konta</a><a href="warunki-subskrypcji.html">Abonament i płatności</a><a href="reklamacje-i-odstapienie.html">Reklamacje, odstąpienie i zwroty</a><a href="cookies.html">Pliki cookies</a><a href="mailto:support@quotegoapp.pl">support@quotegoapp.pl</a></div><p>© 2026 QuoteGo · Wyceny i zlecenia dla fachowców.</p></div></footer>
-<script>(()=>{const hero=document.getElementById('hero-screens');const fallback=document.getElementById('hero-flow');const gallery=document.getElementById('ekrany');const loaded=img=>img.complete&&img.naturalWidth>0;const refreshHero=()=>{if([...hero.querySelectorAll('img')].every(loaded)){hero.hidden=false;fallback.hidden=true}};for(const img of hero.querySelectorAll('img')){img.addEventListener('load',refreshHero)}refreshHero();for(const card of gallery.querySelectorAll('.product-card')){const img=card.querySelector('img');const refresh=()=>{if(loaded(img)){card.hidden=false;gallery.hidden=false}};img.addEventListener('load',refresh);refresh()}})();</script>
-<!-- Cloudflare Web Analytics -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"aac9f43d0d974c02b9cabaa3e88415da"}'></script>
-<!-- End Cloudflare Web Analytics -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
 <script>
-(() => {
-  const endpoint = "https://clqeibngdznayvwdernj.supabase.co/rest/v1/website_google_play_clicks";
-  const publicKey = "sb_publishable_2ux3pLbbbW5xYqeCQaYFKA_J5JMDolY";
-  function recordPlayClick(event) {
-    if (event.type === "auxclick" && event.button !== 1) return;
-    if (event.type === "click" && event.button !== 0) return;
-    const link = event.target instanceof Element ? event.target.closest("a[data-play-click]") : null;
-    if (!link || !event.isTrusted) return;
-    try {
-      fetch(endpoint, {
-        method: "POST",
-        headers: { "apikey": publicKey, "Content-Type": "application/json", "Prefer": "return=minimal" },
-        body: JSON.stringify({ placement: link.dataset.playClick }),
-        credentials: "omit", referrerPolicy: "no-referrer", keepalive: true
-      }).catch(() => {});
-    } catch (_) { /* Download link remains usable even if measurement fails. */ }
+"use strict";
+/* ============================================================
+   KONFIGURACJA LICZNIKÓW DEMO (Supabase) — jedyne miejsce z kluczem.
+   Klucz anon to publiczny klucz kliencki, przeznaczony do kodu strony.
+   ============================================================ */
+var SUPABASE_URL = "https://clqeibngdznayvwdernj.supabase.co";
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNscWVpYm5nZHpuYXl2d2Rlcm5qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MDc5NjksImV4cCI6MjEwOTQ4Mzk2OX0.qONyBAqHEFuyBcMdwg4qKQCf8pSzoot_ugvH5vTuIz0";
+
+/* ---------- Dane katalogu: 287 pozycji, 6 branż (źródło: cennik-6-branz.json) ---------- */
+/* Format: [indeks branży, usługa, jednostka, cena netto] */
+var INDUSTRIES = ["Brukarstwo","Stolarstwo","Ogrodzenia","Glazurnictwo","Remonty i wykończenia","Roboty ziemne"];
+var CATALOG = [[0,"Układanie kostki brukowej","m²",115],[0,"Wykonanie podbudowy","m²",45],[0,"Korytowanie","m²",25],[0,"Montaż obrzeży","mb",38],[0,"Montaż krawężników","mb",55],[0,"Montaż palisad","mb",85],[0,"Montaż odwodnienia liniowego","mb",95],[0,"Montaż obrzeży 6 cm","mb",32],[0,"Montaż obrzeży 8 cm","mb",38],[0,"Montaż obrzeży 10 cm","mb",45],[0,"Układanie kostki brukowej 4 cm","m²",90],[0,"Układanie kostki brukowej 6 cm","m²",105],[0,"Układanie kostki brukowej 8 cm","m²",115],[0,"Układanie kostki brukowej 10 cm","m²",135],[0,"Montaż palisad 40 cm","mb",60],[0,"Montaż palisad 60 cm","mb",85],[0,"Montaż palisad 80 cm","mb",115],[0,"Montaż palisad 100 cm","mb",145],[0,"Montaż palisad 120 cm","mb",180],[0,"Montaż krawężników 12×25 cm","mb",45],[0,"Montaż krawężników 15×30 cm","mb",55],[0,"Montaż krawężników 20×30 cm","mb",75],[0,"Układanie kostki granitowej","m²",165],[0,"Układanie płyt gresowych 2 cm","m²",210],[0,"Montaż stopni blokowych","szt.",180],[0,"Wykonanie schodów z kostki","stopień",250],[0,"Układanie płyt ażurowych","m²",95],[0,"Układanie płyt wielkoformatowych","m²",150],[0,"Montaż murków oporowych","m²",220],[0,"Montaż bloków typu L","szt.",300],[0,"Rozłożenie geowłókniny","m²",7],[0,"Wykonanie podsypki","m²",15],[0,"Zagęszczanie podbudowy","m²",12],[0,"Docinanie kostki brukowej","mb",30],[0,"Cięcie płyt betonowych","mb",45],[0,"Demontaż kostki brukowej","m²",35],[0,"Regulacja studzienek","szt.",180],[0,"Montaż odwodnienia punktowego","szt.",180],[0,"Fugowanie żywiczne","m²",35],[0,"Impregnacja kostki","m²",15],[0,"Mycie kostki","m²",12],[0,"Naprawa zapadniętej nawierzchni","m²",100],[0,"Wykonanie opaski żwirowej","m²",45],[0,"Montaż ekobordów","mb",20],[0,"Układanie kostki z odzysku","m²",125],[0,"Montaż schodów prefabrykowanych","szt.",250],[0,"Montaż płyt tarasowych betonowych","m²",135],[0,"Montaż osadnika odwodnienia","szt.",180],[0,"Rozbiórka obrzeży","mb",18],[0,"Rozbiórka podbudowy","m²",30],[0,"Rozścielenie kruszywa","m²",18],[0,"Wypełnienie fug piaskiem","m²",8],[0,"Montaż wycieraczki systemowej","szt.",160],[0,"Wykonanie spadków podsypki","m²",18],[0,"Montaż korytek ściekowych","mb",70],[0,"Montaż płyt chodnikowych","m²",100],[1,"Montaż mebli","usł.",200],[1,"Wykonanie zabudowy meblowej","m²",350],[1,"Montaż drzwi wewnętrznych","szt.",280],[1,"Montaż listew przypodłogowych","mb",25],[1,"Montaż nóżek meblowych 60 mm","szt.",12],[1,"Montaż nóżek meblowych 80 mm","szt.",12],[1,"Montaż nóżek meblowych 90 mm","szt.",12],[1,"Montaż nóżek meblowych 100 mm","szt.",12],[1,"Montaż nóżek meblowych 120 mm","szt.",15],[1,"Montaż nóżek meblowych 150 mm","szt.",15],[1,"Montaż nóżek meblowych 200 mm","szt.",18],[1,"Montaż prowadnic 250 mm","szt.",35],[1,"Montaż prowadnic 300 mm","szt.",35],[1,"Montaż prowadnic 350 mm","szt.",40],[1,"Montaż prowadnic 400 mm","szt.",40],[1,"Montaż prowadnic 450 mm","szt.",45],[1,"Montaż prowadnic 500 mm","szt.",45],[1,"Montaż prowadnic 550 mm","szt.",50],[1,"Montaż prowadnic 600 mm","szt.",50],[1,"Montaż szafki stojącej","szt.",100],[1,"Montaż szafki wiszącej","szt.",120],[1,"Montaż frontów","szt.",45],[1,"Montaż zawiasów","szt.",25],[1,"Montaż uchwytów","szt.",15],[1,"Montaż szuflad","szt.",80],[1,"Montaż półek","szt.",40],[1,"Montaż blatów kuchennych","mb",120],[1,"Łączenie blatów","szt.",180],[1,"Wycięcie otworu pod zlew","szt.",100],[1,"Wycięcie otworu pod płytę grzewczą","szt.",100],[1,"Montaż cokołów","mb",30],[1,"Montaż systemu cargo","szt.",180],[1,"Montaż drzwi przesuwnych","szt.",250],[1,"Montaż ościeżnic","szt.",180],[1,"Regulacja frontów","szt.",20],[1,"Docinanie płyt meblowych","mb",15],[1,"Oklejanie krawędzi","mb",10],[1,"Demontaż mebli","godz.",100],[1,"Montaż korpusu szafy","szt.",250],[1,"Montaż wieszaka","szt.",35],[1,"Montaż drążka ubraniowego","szt.",35],[1,"Montaż panelu bocznego","szt.",70],[1,"Montaż maskownicy meblowej","mb",45],[1,"Montaż listwy przyblatowej","mb",35],[1,"Montaż lustra meblowego","szt.",100],[1,"Montaż listwy LED w meblach","mb",45],[1,"Wiercenie otworów pod zawiasy","szt.",15],[1,"Montaż stołu","szt.",120],[1,"Montaż łóżka","szt.",180],[1,"Montaż komody","szt.",150],[1,"Demontaż blatu","mb",45],[2,"Montaż ogrodzenia panelowego","mb",72],[2,"Montaż bramy","szt.",1300],[2,"Montaż furtki","szt.",350],[2,"Montaż ogrodzenia panelowego 103 cm","mb",55],[2,"Montaż ogrodzenia panelowego 123 cm","mb",60],[2,"Montaż ogrodzenia panelowego 153 cm","mb",70],[2,"Montaż ogrodzenia panelowego 173 cm","mb",80],[2,"Montaż ogrodzenia panelowego 203 cm","mb",90],[2,"Montaż podmurówki 20 cm","mb",25],[2,"Montaż podmurówki 25 cm","mb",30],[2,"Montaż podmurówki 30 cm","mb",35],[2,"Montaż bramy przesuwnej 3 m","szt.",1200],[2,"Montaż bramy przesuwnej 4 m","szt.",1400],[2,"Montaż bramy przesuwnej 5 m","szt.",1600],[2,"Montaż bramy przesuwnej 6 m","szt.",1800],[2,"Montaż ogrodzenia betonowego","mb",120],[2,"Murowanie ogrodzenia z bloczków","m²",230],[2,"Montaż ogrodzenia palisadowego","mb",110],[2,"Montaż ogrodzenia drewnianego","mb",95],[2,"Montaż ogrodzenia z siatki","mb",45],[2,"Montaż ogrodzenia gabionowego","mb",180],[2,"Montaż słupków ogrodzeniowych","szt.",90],[2,"Montaż daszków ogrodzeniowych","szt.",35],[2,"Montaż przęseł","szt.",130],[2,"Wykonanie fundamentu pod bramę","szt.",1000],[2,"Wykonanie podmurówki wylewanej","mb",120],[2,"Montaż bramy dwuskrzydłowej","szt.",1100],[2,"Montaż automatyki bramy","szt.",850],[2,"Montaż fotokomórek","komplet",160],[2,"Montaż elektrozaczepu furtki","szt.",180],[2,"Montaż samozamykacza","szt.",160],[2,"Montaż taśm osłonowych","m²",35],[2,"Regulacja bramy","szt.",180],[2,"Demontaż ogrodzenia","mb",35],[2,"Demontaż słupka","szt.",60],[2,"Demontaż bramy","szt.",300],[2,"Demontaż furtki","szt.",120],[2,"Montaż słupka bramowego","szt.",220],[2,"Montaż słupka narożnego","szt.",110],[2,"Montaż obejm panelowych","szt.",8],[2,"Montaż zamka furtki","szt.",100],[2,"Montaż klamki furtki","szt.",60],[2,"Wypełnienie gabionu kamieniem","m³",250],[2,"Montaż siatki leśnej","mb",25],[2,"Malowanie ogrodzenia metalowego","m²",45],[2,"Montaż prowadnicy bramy","szt.",200],[2,"Montaż domofonu przy furtce","szt.",300],[3,"Układanie płytek","m²",140],[3,"Fugowanie","m²",25],[3,"Montaż listwy","mb",35],[3,"Układanie płytek 30×60 cm","m²",125],[3,"Układanie płytek 60×60 cm","m²",140],[3,"Układanie płytek 60×120 cm","m²",195],[3,"Układanie płytek 120×60 cm","m²",195],[3,"Układanie płytek 80×80 cm","m²",170],[3,"Układanie płytek 120×120 cm","m²",235],[3,"Fugowanie epoksydowe","m²",55],[3,"Skuwanie płytek","m²",45],[3,"Wyrównanie podłoża","m²",35],[3,"Gruntowanie","m²",8],[3,"Hydroizolacja","m²",35],[3,"Montaż taśm uszczelniających","mb",18],[3,"Układanie mozaiki","m²",220],[3,"Układanie płytek w jodełkę","m²",200],[3,"Układanie płytek na schodach","stopień",190],[3,"Układanie spieków kwarcowych","m²",350],[3,"Układanie kamienia naturalnego","m²",220],[3,"Szlifowanie krawędzi pod kątem 45°","mb",100],[3,"Wiercenie otworów w płytkach","szt.",50],[3,"Docinanie płytek","mb",30],[3,"Wykonanie spoin silikonowych","mb",18],[3,"Montaż cokołów z płytek","mb",40],[3,"Obudowa wanny","szt.",450],[3,"Obudowa stelaża WC","szt.",350],[3,"Wykonanie wnęki prysznicowej","szt.",350],[3,"Wykonanie spadków","m²",70],[3,"Usuwanie starej fugi","mb",12],[3,"Montaż odpływu liniowego","szt.",300],[3,"Montaż narożnika uszczelniającego","szt.",25],[3,"Montaż mankietu uszczelniającego","szt.",25],[3,"Montaż profilu dylatacyjnego","mb",45],[3,"Montaż profilu schodowego","mb",50],[3,"Układanie płytek na tarasie","m²",180],[3,"Układanie płytek na balkonie","m²",180],[3,"Układanie płytek heksagonalnych","m²",185],[3,"Usuwanie starego silikonu","mb",12],[3,"Naprawa pojedynczej płytki","szt.",100],[3,"Szlifowanie podłoża","m²",25],[3,"Montaż płyt budowlanych pod płytki","m²",95],[4,"Gładź szpachlowa","m²",55],[4,"Montaż płyt g-k","m²",85],[4,"Układanie paneli","m²",40],[4,"Malowanie ścian","m²",25],[4,"Gruntowanie","m²",8],[4,"Malowanie sufitu","m²",30],[4,"Zabezpieczenie powierzchni","m²",10],[4,"Montaż ścianek g-k na profilu 50 mm","m²",85],[4,"Montaż ścianek g-k na profilu 75 mm","m²",90],[4,"Montaż ścianek g-k na profilu 100 mm","m²",100],[4,"Montaż izolacji z wełny 50 mm","m²",25],[4,"Montaż izolacji z wełny 100 mm","m²",30],[4,"Montaż izolacji z wełny 150 mm","m²",35],[4,"Montaż izolacji z wełny 200 mm","m²",40],[4,"Montaż sufitu podwieszanego","m²",110],[4,"Wykonanie wnęki LED w suficie","mb",100],[4,"Wykonanie zabudowy g-k","m²",115],[4,"Zabudowa poddasza płytami g-k","m²",110],[4,"Szlifowanie gładzi","m²",18],[4,"Spoinowanie płyt g-k","m²",25],[4,"Tynkowanie ścian","m²",45],[4,"Tapetowanie","m²",45],[4,"Montaż fototapety","m²",65],[4,"Skuwanie tynku","m²",35],[4,"Usuwanie tapet","m²",15],[4,"Naprawa ubytków","m²",35],[4,"Wylewka samopoziomująca","m²",30],[4,"Wykonanie wylewki cementowej","m²",45],[4,"Montaż paneli winylowych","m²",55],[4,"Montaż listew przypodłogowych","mb",25],[4,"Montaż drzwi wewnętrznych","szt.",280],[4,"Montaż parapetów","mb",100],[4,"Rozbiórka ścianek działowych","m²",70],[4,"Malowanie drzwi","szt.",180],[4,"Malowanie grzejników","szt.",130],[4,"Usuwanie starej farby","m²",20],[4,"Wykonanie narożników ochronnych","mb",20],[4,"Montaż folii paroizolacyjnej","m²",12],[4,"Montaż rewizji g-k","szt.",100],[4,"Montaż karnisza","szt.",90],[4,"Montaż rolet wewnętrznych","szt.",80],[4,"Montaż lameli dekoracyjnych","m²",100],[4,"Montaż paneli ściennych","m²",80],[4,"Demontaż paneli podłogowych","m²",18],[4,"Demontaż listew","mb",8],[4,"Montaż progu","szt.",60],[5,"Wykop","m³",70],[5,"Niwelacja terenu","m²",15],[5,"Wykonanie drenażu","mb",65],[5,"Montaż rury drenarskiej Ø80 mm","mb",20],[5,"Montaż rury drenarskiej Ø100 mm","mb",22],[5,"Montaż rury drenarskiej Ø110 mm","mb",24],[5,"Montaż rury drenarskiej Ø125 mm","mb",26],[5,"Montaż rury drenarskiej Ø160 mm","mb",30],[5,"Montaż rury drenarskiej Ø200 mm","mb",35],[5,"Wykop wąskoprzestrzenny 30 cm","mb",25],[5,"Wykop wąskoprzestrzenny 40 cm","mb",30],[5,"Wykop wąskoprzestrzenny 60 cm","mb",40],[5,"Wykop wąskoprzestrzenny 80 cm","mb",50],[5,"Praca minikoparki","godz.",160],[5,"Praca koparki","godz.",230],[5,"Praca koparko-ładowarki","godz.",210],[5,"Praca ładowarki","godz.",190],[5,"Wykop pod fundament","m³",65],[5,"Wykop pod przyłącza","mb",50],[5,"Wykop pod zbiornik","m³",85],[5,"Wykop ręczny","m³",250],[5,"Zdjęcie humusu","m²",12],[5,"Rozplantowanie ziemi","m²",12],[5,"Zasypywanie wykopów","m³",35],[5,"Zagęszczanie gruntu","m²",12],[5,"Profilowanie skarp","m²",25],[5,"Profilowanie rowów","mb",35],[5,"Czyszczenie rowów","mb",30],[5,"Wykonanie nasypu","m³",45],[5,"Załadunek urobku","m³",20],[5,"Rozłożenie kruszywa","m²",18],[5,"Montaż studzienki rewizyjnej","szt.",350],[5,"Montaż skrzynek rozsączających","szt.",100],[5,"Wykonanie wykopu pod ogrodzenie","mb",35],[5,"Wykop pod płytę fundamentową","m³",65],[5,"Wykonanie podsypki pod rury","mb",20],[5,"Obsypanie rur","mb",20],[5,"Montaż przepustu","mb",120],[5,"Montaż zbiornika na deszczówkę","szt.",1500],[5,"Wykonanie studni chłonnej","szt.",1200],[5,"Rozłożenie geowłókniny","m²",7],[5,"Wykonanie koryta drogowego","m²",25],[5,"Wyrównanie terenu pod trawnik","m²",12],[5,"Praca zagęszczarki","godz.",95],[5,"Praca wozidła","godz.",160]];
+var CUSTOM_IND = "Inna branża";
+var VAT = 0.23;
+
+/* ---------- Stan wyceny ---------- */
+var state = {
+  industry: null,
+  lines: [],        // {id, name, unit, price, qty, industry}
+  nextId: 1,
+  started: false,
+  completed: false
+};
+
+/* ---------- Formatowanie ---------- */
+var pln = new Intl.NumberFormat("pl-PL",{style:"currency",currency:"PLN"});
+function fmt(n){ return pln.format(Math.round(n*100)/100); }
+function num(v, dflt){
+  var n = parseFloat(String(v).replace(/\s/g,"").replace(",","."));
+  return isFinite(n) ? n : dflt;
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+/* ---------- Liczniki anonimowe (Supabase + kolejka w localStorage) ---------- */
+var QUEUE_KEY = "qg_event_queue";
+function loadQueue(){
+  try{ var q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]"); return Array.isArray(q) ? q : []; }
+  catch(e){ return []; }
+}
+function saveQueue(q){
+  try{ localStorage.setItem(QUEUE_KEY, JSON.stringify(q.slice(-200))); }catch(e){}
+}
+function postEvent(ev){
+  var body = JSON.stringify({event: ev.event, industry: ev.industry || null});
+  return fetch(SUPABASE_URL + "/rest/v1/demo_quote_events", {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: body,
+    keepalive: true
+  }).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); });
+}
+var flushing = false;
+function flushQueue(){
+  if(flushing) return;
+  var q = loadQueue();
+  if(!q.length) return;
+  flushing = true;
+  var ev = q[0];
+  postEvent(ev).then(function(){
+    var cur = loadQueue(); cur.shift(); saveQueue(cur);
+    flushing = false;
+    if(cur.length) flushQueue();
+  }).catch(function(){ flushing = false; /* zostaje w kolejce do następnej próby */ });
+}
+function track(event, industry){
+  var ev = {event: event, industry: industry || state.industry || null};
+  postEvent(ev).catch(function(){
+    var q = loadQueue(); q.push(ev); saveQueue(q);
+  });
+  flushQueue();
+}
+
+/* ---------- Toast ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- Kafelki branż ---------- */
+var tilesEl = document.getElementById("tiles");
+function industryCount(name){
+  var n = 0;
+  for(var i=0;i<CATALOG.length;i++) if(INDUSTRIES[CATALOG[i][0]] === name) n++;
+  return n;
+}
+function renderTiles(){
+  var html = "";
+  INDUSTRIES.forEach(function(name){
+    html += '<button type="button" class="tile" data-industry="' + esc(name) + '" aria-pressed="' + (state.industry===name) + '">'
+      + '<b>' + esc(name) + '</b><small>' + industryCount(name) + ' pozycji w cenniku</small></button>';
+  });
+  html += '<button type="button" class="tile" data-industry="' + CUSTOM_IND + '" aria-pressed="' + (state.industry===CUSTOM_IND) + '">'
+    + '<b>Inna branża</b><small>własne pozycje</small></button>';
+  tilesEl.innerHTML = html;
+}
+tilesEl.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-industry]");
+  if(!btn) return;
+  selectIndustry(btn.getAttribute("data-industry"), true);
+});
+function selectIndustry(name, fromUser){
+  state.industry = name;
+  renderTiles();
+  renderCatalog();
+  document.getElementById("q-industry").textContent = name ? "· " + name : "";
+  var search = document.getElementById("search");
+  search.placeholder = name === CUSTOM_IND
+    ? "Brak gotowego cennika — dodaj własne pozycje poniżej"
+    : "Szukaj usługi w branży: " + name + "…";
+  if(fromUser){
+    if(!state.started){ state.started = true; track("quote_started", name); }
+    track("industry_selected", name);
   }
-  document.addEventListener("click", recordPlayClick, true);
-  document.addEventListener("auxclick", recordPlayClick, true);
-})();
+}
+
+/* ---------- Katalog usług ---------- */
+var catalogEl = document.getElementById("catalog-list");
+var searchEl = document.getElementById("search");
+function renderCatalog(){
+  var q = (searchEl.value || "").trim().toLowerCase();
+  if(!state.industry){
+    catalogEl.innerHTML = '<div class="catalog-empty">Najpierw wybierz branżę — pokażemy jej cennik.</div>';
+    return;
+  }
+  if(state.industry === CUSTOM_IND){
+    catalogEl.innerHTML = '<div class="catalog-empty">Dla własnej branży dodaj pozycje formularzem „Własna pozycja" poniżej.</div>';
+    return;
+  }
+  var rows = [];
+  for(var i=0;i<CATALOG.length;i++){
+    var it = CATALOG[i];
+    if(INDUSTRIES[it[0]] !== state.industry) continue;
+    if(q && it[1].toLowerCase().indexOf(q) === -1) continue;
+    rows.push(it);
+  }
+  if(!rows.length){
+    catalogEl.innerHTML = '<div class="catalog-empty">Brak usług dla zapytania „' + esc(searchEl.value.trim()) + '". Dodaj własną pozycję poniżej.</div>';
+    return;
+  }
+  catalogEl.innerHTML = rows.map(function(it){
+    var inQuote = state.lines.some(function(l){ return l.name === it[1] && l.industry === state.industry; });
+    return '<div class="cat-row">'
+      + '<div class="info"><b>' + esc(it[1]) + '</b>'
+      + '<small>' + fmt(it[3]) + ' netto / ' + esc(it[2]) + '</small></div>'
+      + '<button type="button" class="add-btn' + (inQuote ? " added" : "") + '" data-add="' + esc(it[1]) + '">'
+      + (inQuote ? "Dodano ✓" : "Dodaj") + '</button></div>';
+  }).join("");
+}
+searchEl.addEventListener("input", renderCatalog);
+catalogEl.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-add]");
+  if(!btn) return;
+  var name = btn.getAttribute("data-add");
+  for(var i=0;i<CATALOG.length;i++){
+    var it = CATALOG[i];
+    if(INDUSTRIES[it[0]] === state.industry && it[1] === name){
+      addLine(it[1], it[2], it[3], state.industry);
+      return;
+    }
+  }
+});
+
+/* ---------- Pozycje wyceny ---------- */
+var linesEl = document.getElementById("quote-lines");
+function addLine(name, unit, price, industry){
+  var existing = null;
+  state.lines.forEach(function(l){ if(l.name === name && l.industry === industry) existing = l; });
+  if(existing){ existing.qty = Math.round((existing.qty + 1) * 100) / 100; }
+  else state.lines.push({id: state.nextId++, name: name, unit: unit, price: price, qty: 1, industry: industry});
+  if(!state.started){ state.started = true; track("quote_started", industry); }
+  track("item_added", industry);
+  renderQuote();
+  renderCatalog();
+  toast("Dodano: " + name);
+}
+function lineNet(l){ return l.qty * l.price; }
+function totals(){
+  var net = 0;
+  state.lines.forEach(function(l){ net += lineNet(l); });
+  return {net: net, vat: net * VAT, gross: net * (1 + VAT)};
+}
+function renderQuote(){
+  var clearBtn = document.getElementById("q-clear");
+  if(!state.lines.length){
+    linesEl.innerHTML = '<div class="q-empty">Pusta wycena. Wybierz branżę po lewej i dodaj pierwszą pozycję z cennika — suma policzy się sama.</div>';
+    clearBtn.hidden = true;
+  } else {
+    clearBtn.hidden = false;
+    linesEl.innerHTML = state.lines.map(function(l){
+      return '<div class="q-line" data-id="' + l.id + '">'
+        + '<div class="top"><div class="nm"><b>' + esc(l.name) + '</b>'
+        + '<small>' + esc(l.industry) + ' · cena za ' + esc(l.unit) + '</small></div>'
+        + '<button type="button" class="rm-btn" data-rm="' + l.id + '" aria-label="Usuń pozycję ' + esc(l.name) + '">✕</button></div>'
+        + '<div class="ctl">'
+        +   '<div class="field"><label for="p-' + l.id + '">Cena netto (zł)</label>'
+        +   '<input id="p-' + l.id + '" type="number" min="0" step="any" inputmode="decimal" value="' + l.price + '" data-price="' + l.id + '" /></div>'
+        +   '<div class="field"><label>Ilość (' + esc(l.unit) + ')</label>'
+        +   '<div class="stepper">'
+        +     '<button type="button" data-dec="' + l.id + '" aria-label="Zmniejsz ilość">−</button>'
+        +     '<input type="number" min="0" step="any" inputmode="decimal" value="' + l.qty + '" data-qty="' + l.id + '" aria-label="Ilość w jednostce ' + esc(l.unit) + '" />'
+        +     '<button type="button" data-inc="' + l.id + '" aria-label="Zwiększ ilość">+</button>'
+        +   '</div></div>'
+        +   '<div class="gross"><small>Brutto</small><b>' + fmt(lineNet(l) * (1 + VAT)) + '</b></div>'
+        + '</div></div>';
+    }).join("");
+  }
+  var t = totals();
+  document.getElementById("t-net").textContent = fmt(t.net);
+  document.getElementById("t-vat").textContent = fmt(t.vat);
+  document.getElementById("t-gross").textContent = fmt(t.gross);
+}
+function findLine(id){
+  for(var i=0;i<state.lines.length;i++) if(state.lines[i].id === id) return state.lines[i];
+  return null;
+}
+linesEl.addEventListener("click", function(e){
+  var rm = e.target.closest("[data-rm]");
+  if(rm){
+    var id = +rm.getAttribute("data-rm");
+    state.lines = state.lines.filter(function(l){ return l.id !== id; });
+    renderQuote(); renderCatalog();
+    return;
+  }
+  var inc = e.target.closest("[data-inc]");
+  var dec = e.target.closest("[data-dec]");
+  if(inc || dec){
+    var l = findLine(+(inc || dec).getAttribute(inc ? "data-inc" : "data-dec"));
+    if(!l) return;
+    l.qty = Math.round((l.qty + (inc ? 1 : -1)) * 100) / 100;
+    if(l.qty < 0) l.qty = 0;
+    renderQuote();
+  }
+});
+linesEl.addEventListener("input", function(e){
+  var p = e.target.closest("[data-price]");
+  var q = e.target.closest("[data-qty]");
+  if(p){
+    var l1 = findLine(+p.getAttribute("data-price"));
+    if(l1){ l1.price = Math.max(0, num(p.value, 0)); updateTotalsOnly(); }
+  }
+  if(q){
+    var l2 = findLine(+q.getAttribute("data-qty"));
+    if(l2){ l2.qty = Math.max(0, num(q.value, 0)); updateTotalsOnly(); }
+  }
+});
+linesEl.addEventListener("change", function(){ renderQuote(); });
+function updateTotalsOnly(){
+  var t = totals();
+  document.getElementById("t-net").textContent = fmt(t.net);
+  document.getElementById("t-vat").textContent = fmt(t.vat);
+  document.getElementById("t-gross").textContent = fmt(t.gross);
+  // odśwież kwoty brutto przy pozycjach bez utraty fokusu w polu
+  state.lines.forEach(function(l){
+    var el = linesEl.querySelector('.q-line[data-id="' + l.id + '"] .gross b');
+    if(el) el.textContent = fmt(lineNet(l) * (1 + VAT));
+  });
+}
+document.getElementById("q-clear").addEventListener("click", function(){
+  state.lines = [];
+  renderQuote(); renderCatalog();
+  toast("Wycena wyczyszczona");
+});
+
+/* ---------- Własna pozycja ---------- */
+document.getElementById("c-add").addEventListener("click", function(){
+  var nameEl = document.getElementById("c-name");
+  var priceEl = document.getElementById("c-price");
+  var unitEl = document.getElementById("c-unit");
+  var name = nameEl.value.trim();
+  var price = num(priceEl.value, NaN);
+  if(!name){ toast("Podaj nazwę własnej pozycji"); nameEl.focus(); return; }
+  if(!isFinite(price) || price < 0){ toast("Podaj cenę netto własnej pozycji"); priceEl.focus(); return; }
+  addLine(name, unitEl.value, price, state.industry || CUSTOM_IND);
+  nameEl.value = ""; priceEl.value = "";
+});
+
+/* ---------- PDF (pdfmake, generowany w przeglądarce) ---------- */
+document.getElementById("btn-pdf").addEventListener("click", function(){
+  if(!state.lines.length){
+    toast("Dodaj najpierw przynajmniej jedną pozycję do wyceny");
+    return;
+  }
+  if(typeof pdfMake === "undefined"){
+    toast("Generator PDF jeszcze się ładuje — spróbuj za chwilę");
+    return;
+  }
+  var t = totals();
+  var today = new Date();
+  var dateStr = today.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"});
+  var body = [[
+    {text:"Lp.", style:"th"}, {text:"Usługa", style:"th"}, {text:"Ilość", style:"th"},
+    {text:"Jedn.", style:"th"}, {text:"Cena netto", style:"th"},
+    {text:"Wartość netto", style:"th"}, {text:"Wartość brutto", style:"th"}
+  ]];
+  state.lines.forEach(function(l, i){
+    body.push([
+      String(i + 1), l.name, String(l.qty).replace(".", ","), l.unit,
+      fmt(l.price), fmt(lineNet(l)), fmt(lineNet(l) * (1 + VAT))
+    ]);
+  });
+  var doc = {
+    pageSize: "A4",
+    pageMargins: [40, 48, 40, 48],
+    content: [
+      {text: "WYCENA", style: "h1"},
+      {text: "Wycena demo wygenerowana na stronie www.quotegoapp.pl · " + dateStr, style: "muted"},
+      {text: "Branża: " + (state.industry || "—"), style: "muted", margin: [0, 2, 0, 14]},
+      {
+        table: {headerRows: 1, widths: [26, "*", 42, 36, 66, 76, 80], body: body},
+        layout: {
+          fillColor: function(rowIndex){ return rowIndex === 0 ? "#6C2BD9" : (rowIndex % 2 ? null : "#F0EEF7"); },
+          hLineColor: function(){ return "#DDD9EC"; },
+          vLineColor: function(){ return "#DDD9EC"; }
+        }
+      },
+      {
+        columns: [
+          {width: "*", text: ""},
+          {width: 240, table: {widths: ["*", "auto"], body: [
+            ["Razem netto", fmt(t.net)],
+            ["VAT 23%", fmt(t.vat)],
+            [{text: "Razem brutto", bold: true}, {text: fmt(t.gross), bold: true}]
+          ]}, layout: "noBorders"}
+        ],
+        margin: [0, 16, 0, 0]
+      },
+      {text: "Ceny orientacyjne — robocizna netto. Demo na stronie: pełna wycena, zlecenie i rozliczenie w aplikacji QuoteGo (Android).", style: "muted", margin: [0, 26, 0, 0]}
+    ],
+    styles: {
+      h1: {fontSize: 22, bold: true, color: "#2A0A54", margin: [0, 0, 0, 4]},
+      muted: {fontSize: 9.5, color: "#6E6590"},
+      th: {bold: true, color: "#FFFFFF", fontSize: 9.5}
+    },
+    defaultStyle: {fontSize: 10.5}
+  };
+  try{
+    pdfMake.createPdf(doc).download("wycena-quotego-demo.pdf");
+    if(!state.completed){ state.completed = true; track("quote_completed"); }
+    track("pdf_generated");
+    toast("PDF z wyceną został wygenerowany");
+  }catch(err){
+    toast("Nie udało się wygenerować PDF — spróbuj ponownie");
+  }
+});
+
+/* ---------- Kliknięcia „Pobierz" (Google Play) ---------- */
+document.addEventListener("click", function(e){
+  var a = e.target.closest("[data-play-click]");
+  if(a) track("download_clicked");
+  var g = e.target.closest("[data-goto-industry]");
+  if(g){
+    selectIndustry(g.getAttribute("data-goto-industry"), true);
+    setTimeout(function(){ document.getElementById("search").focus({preventScroll: true}); }, 450);
+  }
+});
+
+/* ---------- Start ---------- */
+renderTiles();
+renderCatalog();
+renderQuote();
+flushQueue();
+
 </script>
-<script>document.querySelector('.menu-toggle')?.addEventListener('click',function(){var n=document.getElementById('menu-glowny');var open=n.classList.toggle('open');this.setAttribute('aria-expanded',open)});document.querySelectorAll('#menu-glowny a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu-glowny').classList.remove('open');document.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false')})});</script></body></html>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9f43d0d974c02b9cabaa3e88415da"}'></script>
+</body>
+</html>
