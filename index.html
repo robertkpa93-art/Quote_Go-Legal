@@ -1152,47 +1152,58 @@ document.getElementById("btn-pdf").addEventListener("click", function(){
   var t = totals();
   var today = new Date();
   var dateStr = today.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"});
+  var validTo = new Date(today.getTime() + 14 * 24 * 60 * 60 * 1000);
+  var validStr = validTo.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"});
   var body = [[
-    {text:"Lp.", style:"th"}, {text:"Usługa", style:"th"}, {text:"Ilość", style:"th"},
-    {text:"Jedn.", style:"th"}, {text:"Cena netto", style:"th"},
-    {text:"Wartość netto", style:"th"}, {text:"Wartość brutto", style:"th"}
+    {text:"Opis usługi", style:"th"}, {text:"Ilość", style:"th"}, {text:"Cena netto", style:"th"},
+    {text:"VAT", style:"th"}, {text:"Netto", style:"th"}
   ]];
   state.lines.forEach(function(l, i){
     body.push([
-      String(i + 1), l.name, String(l.qty).replace(".", ","), l.unit,
-      fmt(l.price), fmt(lineNet(l)), fmt(lineNet(l) * (1 + VAT))
+      l.name, String(l.qty).replace(".", ",") + " " + l.unit,
+      fmt(l.price), "23%", fmt(lineNet(l))
     ]);
   });
   var doc = {
     pageSize: "A4",
     pageMargins: [40, 48, 40, 48],
     content: [
-      {text: "WYCENA", style: "h1"},
-      {text: "Wycena demo wygenerowana na stronie www.quotegoapp.pl · " + dateStr, style: "muted"},
-      {text: "Branża: " + (state.industry || "—"), style: "muted", margin: [0, 2, 0, 14]},
+      {text: "DOKUMENT PRZYKŁADOWY — DANE FIKCYJNE", style: "banner"},
+      {text: "Przykładowa firma DEMO", style: "company"},
+      {text: "O F E R T A  /  W Y C E N A", style: "offerLabel"},
+      {text: "Wycena nr DEMO/2026", style: "h1"},
+      {text: "Wycena – PRZYKŁADOWY KLIENT", style: "h2"},
+      {text: "Wystawiono: " + dateStr + " · Ważna do: " + validStr, style: "muted", margin: [0, 0, 0, 10]},
+      {text: "Przygotowano dla", style: "label"},
+      {text: "PRZYKŁADOWY KLIENT", style: "client", margin: [0, 0, 0, 14]},
+      {text: "Robocizna", style: "section"},
       {
-        table: {headerRows: 1, widths: [26, "*", 42, 36, 66, 76, 80], body: body},
+        table: {headerRows: 1, widths: ["*", 64, 76, 36, 80], body: body},
         layout: {
           fillColor: function(rowIndex){ return rowIndex === 0 ? "#6C2BD9" : (rowIndex % 2 ? null : "#F0EEF7"); },
           hLineColor: function(){ return "#DDD9EC"; },
           vLineColor: function(){ return "#DDD9EC"; }
         }
       },
-      {
-        columns: [
-          {width: "*", text: ""},
-          {width: 240, table: {widths: ["*", "auto"], body: [
-            ["Razem netto", fmt(t.net)],
-            ["VAT 23%", fmt(t.vat)],
-            [{text: "Razem brutto", bold: true}, {text: fmt(t.gross), bold: true}]
-          ]}, layout: "noBorders"}
-        ],
-        margin: [0, 16, 0, 0]
-      },
-      {text: "Ceny orientacyjne — robocizna netto. Demo na stronie: pełna wycena, zlecenie i rozliczenie w aplikacji QuoteGo (Android).", style: "muted", margin: [0, 26, 0, 0]}
+      {text: "Robocizna: " + fmt(t.net) + " netto   Materiały: 0,00 zł netto", style: "summary", margin: [0, 12, 0, 0]},
+      {text: "Netto: " + fmt(t.net) + "   VAT: " + fmt(t.vat), style: "summary"},
+      {text: "Razem brutto: " + fmt(t.gross), style: "grand", margin: [0, 6, 0, 0]},
+      {text: "Warunki realizacji i płatności", style: "section", margin: [0, 18, 0, 4]},
+      {text: "Termin realizacji: do uzgodnienia. Płatność przelewem w ciągu 7 dni od zakończenia prac.", style: "terms"},
+      {text: "DOKUMENT PRZYKŁADOWY — dane fikcyjne. Wycena demo wygenerowana na stronie www.quotegoapp.pl. Ceny orientacyjne — robocizna netto. Pełna wycena, zlecenie i rozliczenie w aplikacji QuoteGo (Android).", style: "muted", margin: [0, 26, 0, 0]}
     ],
     styles: {
-      h1: {fontSize: 22, bold: true, color: "#2A0A54", margin: [0, 0, 0, 4]},
+      banner: {fontSize: 10, bold: true, color: "#C62F3B", margin: [0, 0, 0, 10]},
+      company: {fontSize: 17, bold: true, color: "#2A0A54", margin: [0, 0, 2, 0]},
+      offerLabel: {fontSize: 11, bold: true, color: "#6E6590", margin: [0, 10, 0, 2]},
+      h1: {fontSize: 22, bold: true, color: "#2A0A54", margin: [0, 0, 0, 2]},
+      h2: {fontSize: 13, bold: true, color: "#2A0A54", margin: [0, 0, 4, 0]},
+      label: {fontSize: 10, bold: true, color: "#6E6590"},
+      client: {fontSize: 11, bold: true, color: "#191231"},
+      section: {fontSize: 13, bold: true, color: "#2A0A54", margin: [0, 0, 6, 0]},
+      summary: {fontSize: 11, color: "#191231", margin: [0, 2, 0, 0]},
+      grand: {fontSize: 16, bold: true, color: "#2A0A54"},
+      terms: {fontSize: 10.5, color: "#463E66"},
       muted: {fontSize: 9.5, color: "#6E6590"},
       th: {bold: true, color: "#FFFFFF", fontSize: 9.5}
     },
