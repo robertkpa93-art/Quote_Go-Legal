@@ -1219,10 +1219,21 @@ document.getElementById("btn-pdf").addEventListener("click", function(){
   }
 });
 
+/* ---------- Anonimowy pomiar partnerstwa MajsterGielda ---------- */
+var partnerParams = new URLSearchParams(window.location.search);
+var fromMajsterGielda = partnerParams.get("utm_source") === "majstergielda" &&
+  partnerParams.get("utm_medium") === "partner" &&
+  partnerParams.get("utm_campaign") === "wspolpraca_60dni" &&
+  partnerParams.get("utm_content") === "ramka";
+if(fromMajsterGielda) track("partner_majstergielda_visit");
+
 /* ---------- Kliknięcia „Pobierz" (Google Play) ---------- */
 document.addEventListener("click", function(e){
   var a = e.target.closest("[data-play-click]");
-  if(a) track("download_clicked");
+  if(a){
+    track("download_clicked");
+    if(fromMajsterGielda) track("partner_majstergielda_download");
+  }
   var g = e.target.closest("[data-goto-industry]");
   if(g){
     selectIndustry(g.getAttribute("data-goto-industry"), true);
