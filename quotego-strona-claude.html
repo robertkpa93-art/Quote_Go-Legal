@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuoteGo — wyceny, oferty PDF i rozliczenia dla fachowców</title>
+<meta name="description" content="QuoteGo: wycena u klienta w 5 minut, oferta PDF, FotoObmiar, zlecenia, rozliczenia i protokół odbioru z podpisem. Darmowy plan na zawsze. Tylko Android.">
+<meta name="theme-color" content="#12101A">
+<link rel="canonical" href="https://www.quotegoapp.pl/">
+<meta property="og:title" content="QuoteGo — Ty budujesz. QuoteGo liczy.">
+<meta property="og:description" content="Pierwsza wycena bez rejestracji. FREE 0 zł na zawsze, PRO 39,99 zł/mies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.quotegoapp.pl/">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#12101A;color:#F5F3FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:#C9BFF2}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(18,16,26,.94);backdrop-filter:blur(10px);border-bottom:1px solid #2A2545;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.02em;color:#fff;text-decoration:none}.logo span{color:#FFC531}
+.navlinks{display:flex;gap:20px}.navlinks a{color:#A79FC4;text-decoration:none;font-size:15px}
+@media(max-width:640px){.navlinks{display:none}}
+section{padding:72px 0}.hero{padding:84px 0 72px}
+.eyebrow{color:#FFC531;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-.035em;margin:16px 0}
+h2{font-size:clamp(30px,4.5vw,46px);line-height:1.1;letter-spacing:-.025em;margin:12px 0 16px}
+h3{margin:0 0 8px}.lead{color:#C9C2E8;font-size:19px;max-width:620px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 24px;border-radius:14px;font-weight:800;text-decoration:none;border:1px solid #35304F;color:#F5F3FF;background:#1E1B2E;cursor:pointer;font-size:16px}
+.btn-yellow{background:#FFC531;color:#231900;border-color:#FFC531}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}.note{color:#A79FC4;font-size:14px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px}.stats b{font-size:28px;display:block}.stats small{color:#A79FC4}
+.phone{max-width:360px;margin:0 auto;background:#0B0A12;border:1px solid #35304F;border-radius:38px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.scr{background:#171423;border-radius:28px;padding:22px;min-height:560px}
+.scr small{color:#A79FC4}.scr h3{font-size:24px;margin:4px 0 18px}
+.chip{display:inline-block;background:#2A2545;color:#C9BFF2;border-radius:999px;padding:7px 12px;font-size:13px;margin-bottom:14px}
+.row{background:#262040;border:1px solid #35304F;border-radius:16px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;gap:12px}
+.row small{display:block}.val{font-weight:800;white-space:nowrap}
+.total{background:#6C2BD9;border-radius:16px;padding:16px;margin:14px 0;display:flex;justify-content:space-between}
+.pdfbtn{background:#FFC531;color:#231900;text-align:center;font-weight:900;border-radius:14px;padding:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:#1E1B2E;border:1px solid #2A2545;border-radius:20px;padding:24px}.card p{color:#A79FC4;margin:0}
+.num{width:40px;height:40px;border-radius:12px;background:#6C2BD9;display:grid;place-items:center;font-weight:900;margin-bottom:16px}
+.demo{background:#1E1B2E;border:1px solid #2A2545;border-radius:24px;padding:24px}
+.branches{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.branch{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid #35304F;background:#171423;color:#C9C2E8;cursor:pointer;font-weight:700}
+.branch.active{background:#6C2BD9;color:#fff;border-color:#6C2BD9}
+input,select{background:#12101A;color:#F5F3FF;border:1px solid #35304F;border-radius:12px;padding:12px;min-height:48px;font:inherit}
+.search{width:100%;margin-bottom:14px}
+.catalog{max-height:420px;overflow:auto;border:1px solid #2A2545;border-radius:16px}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #262040}
+.item small{color:#A79FC4}.add{min-height:44px;border:0;border-radius:10px;background:#6C2BD9;color:#fff;font-weight:800;padding:8px 14px;cursor:pointer}
+.quote{margin-top:20px}.qrow{display:grid;grid-template-columns:1fr 90px 110px 110px 44px;gap:8px;align-items:center;margin:8px 0}
+@media(max-width:640px){.qrow{grid-template-columns:1fr 76px 96px}.qrow .sum{display:none}}
+.del{min-height:44px;border:1px solid #35304F;background:transparent;color:#F5F3FF;border-radius:10px;cursor:pointer}
+.totals{text-align:right;color:#C9C2E8;margin:18px 0}.totals b{color:#fff;font-size:22px}
+table{width:100%;border-collapse:collapse;background:#1E1B2E;border-radius:20px;overflow:hidden}
+th,td{padding:16px;text-align:left;border-bottom:1px solid #2A2545}th{background:#262040}
+details{background:#1E1B2E;border:1px solid #2A2545;border-radius:16px;padding:18px 20px;margin:10px 0}
+summary{font-weight:800;cursor:pointer}details p{color:#A79FC4}
+footer{border-top:1px solid #2A2545;padding:48px 0 64px;color:#A79FC4}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}@media(max-width:860px){.fgrid{grid-template-columns:1fr}}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin:10px 0}footer a{text-decoration:none}
+@media print{header,.demo .branches,.demo .search,.demo .catalog,.del,.no-print{display:none!important}body{background:#fff;color:#111}.demo{border:0;background:#fff;color:#111}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">Quote<span>Go</span></a>
+<nav class="navlinks"><a href="#jak">Jak działa</a><a href="#fotoobmiar">FotoObmiar</a><a href="#demo">Demo wyceny</a><a href="#cennik">FREE / PRO</a><a href="#faq">FAQ</a></nav>
+<a class="btn" data-play-click="header" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener">Google Play</a></div></header>
+
+<main>
+<section class="hero"><div class="wrap grid">
+<div>
+<div class="eyebrow">Darmowy plan na zawsze</div>
+<h1>Ty budujesz.<br>QuoteGo liczy.</h1>
+<p class="lead">Wycena u klienta w 5 minut, oferta PDF, zlecenie, materiały, zaliczki i protokół odbioru z podpisem. Pierwsza wycena bez rejestracji.</p>
+<div class="cta"><a class="btn btn-yellow" data-play-click="hero" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener">Pobierz z Google Play</a>
+<a class="btn" href="#demo">Zrób wycenę demo</a></div>
+<p class="note">Tylko Android · 14 dni PRO bez karty · potem FREE</p>
+<div class="stats"><div><b>287</b><small>pozycji w cennikach</small></div><div><b>6</b><small>branż + własna</small></div><div><b>5 min</b><small>od pomiaru do PDF</small></div></div>
+</div>
+<div class="phone" aria-label="Podgląd wyceny w QuoteGo"><div class="scr">
+<small>Nowa wycena · Brukarstwo</small><h3>Podjazd i taras</h3>
+<span class="chip">FotoObmiar: 64,0 m² ze zdjęcia</span>
+<div class="row"><div><b>Układanie kostki brukowej</b><small>64 m² × 115,00 zł</small></div><span class="val">7 360 zł</span></div>
+<div class="row"><div><b>Wykonanie podbudowy</b><small>64 m² × 45,00 zł</small></div><span class="val">2 880 zł</span></div>
+<div class="row"><div><b>Montaż obrzeży</b><small>32 mb × 38,00 zł</small></div><span class="val">1 216 zł</span></div>
+<div class="total"><span>RAZEM BRUTTO</span><b>14 090,88 zł</b></div>
+<div class="pdfbtn">Generuj ofertę PDF</div>
+</div></div>
+</div></section>
+
+<section id="jak"><div class="wrap">
+<div class="eyebrow">Całe zlecenie, nie tylko kalkulator</div><h2>Od wyceny do protokołu odbioru</h2>
+<div class="cards">
+<div class="card"><div class="num">1</div><h3>Wycena u klienta</h3><p>Gotowy cennik branżowy, własne ceny i Miniwycena bez limitu.</p></div>
+<div class="card"><div class="num">2</div><h3>Oferta PDF i zlecenie</h3><p>Profesjonalna oferta, materiały, zaliczki i rozliczenie w jednym miejscu.</p></div>
+<div class="card"><div class="num">3</div><h3>Protokół z podpisem</h3><p>Odbiór prac podpisany na telefonie, dokumenty gotowe do wysyłki.</p></div>
+</div></div></section>
+
+<section id="fotoobmiar"><div class="wrap">
+<div class="eyebrow">FotoObmiar</div><h2>Zmierz powierzchnię ze zdjęcia</h2>
+<div class="cards">
+<div class="card"><div class="num">1</div><h3>Zrób zdjęcie</h3><p>Sfotografuj powierzchnię z wzorcem o znanym wymiarze.</p></div>
+<div class="card"><div class="num">2</div><h3>Zaznacz skalę i obrys</h3><p>Ustaw narożniki wzorca i obrysuj mierzony obszar.</p></div>
+<div class="card"><div class="num">3</div><h3>Dodaj wynik do wyceny</h3><p>Powierzchnia i obwód trafiają prosto do pozycji wyceny.</p></div>
+</div></div></section>
+
+<section id="demo"><div class="wrap">
+<div class="eyebrow">Demo bez rejestracji</div><h2>Sprawdź prawdziwy cennik QuoteGo</h2>
+<p class="lead">287 pozycji z 6 branż. Dodaj usługi, popraw ilość i cenę, a potem wydrukuj wycenę do PDF.</p>
+<div class="demo">
+<div class="branches" id="branches"></div>
+<input class="search" id="search" type="search" placeholder="Szukaj usługi…" aria-label="Szukaj usługi">
+<div class="catalog" id="catalog"></div>
+<div class="quote" id="quote"></div>
+<div class="totals" id="totals"></div>
+<button class="btn btn-yellow no-print" id="printBtn" type="button">Zapisz wycenę jako PDF</button>
+<a class="btn no-print" href="https://www.quotegoapp.pl/przykladowa-oferta.pdf" target="_blank" rel="noopener">Zobacz przykładową ofertę PDF</a>
+</div></div></section>
+
+<section id="cennik"><div class="wrap">
+<div class="eyebrow">Cennik</div><h2>FREE na zawsze. PRO, gdy robisz więcej.</h2>
+<table><thead><tr><th></th><th>FREE — 0 zł</th><th>PRO — 39,99 zł/mies. lub 349 zł/rok</th></tr></thead>
+<tbody>
+<tr><td>Wyceny</td><td>1 miesięcznie</td><td>Bez limitu</td></tr>
+<tr><td>Miniwycena</td><td>Bez limitu</td><td>Bez limitu</td></tr>
+<tr><td>Cennik branżowy i oferty PDF</td><td>Tak</td><td>Tak</td></tr>
+<tr><td>Synchronizacja</td><td>Tak</td><td>Tak</td></tr>
+<tr><td>FotoObmiar</td><td>Odczyt</td><td>Pełny</td></tr>
+<tr><td>Nowe zlecenia, rozliczenia i protokoły</td><td>—</td><td>Tak</td></tr>
+</tbody></table>
+<p class="note">14 dni pełnego PRO bez karty. Po próbie automatyczny powrót do FREE, zapisane dane zostają.</p>
+<div class="cta"><a class="btn btn-yellow" data-play-click="pricing" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener">Zacznij za darmo</a></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="eyebrow">FAQ</div><h2>Najczęstsze pytania</h2>
+<details><summary>Czy QuoteGo jest darmowe?</summary><p>Tak. Plan FREE kosztuje 0 zł na zawsze: 1 pełna wycena miesięcznie, Miniwycena bez limitu, cennik, oferty PDF i synchronizacja.</p></details>
+<details><summary>Czy potrzebuję karty do okresu próbnego?</summary><p>Nie. 14 dni PRO działa bez karty, a po próbie konto wraca do FREE.</p></details>
+<details><summary>Na jakie telefony jest QuoteGo?</summary><p>QuoteGo jest dostępne tylko na Androida, w Google Play.</p></details>
+<details><summary>Czy mogę zmienić ceny w cenniku?</summary><p>Tak, ceny z gotowych cenników dopasujesz do własnej firmy.</p></details>
+</div></section>
+</main>
+
+<footer id="kontakt"><div class="wrap fgrid">
+<div><a class="logo" href="#">Quote<span>Go</span></a><p>Wyceny, oferty PDF, zlecenia i rozliczenia dla fachowców budowlanych. Od pierwszego pomiaru po protokół odbioru z podpisem klienta.</p></div>
+<div><h3>Kontakt</h3><p>Masz pytanie albo pomysł na funkcję?</p><a href="mailto:support@quotegoapp.pl">support@quotegoapp.pl</a></div>
+<div><h3>Na skróty</h3><ul>
+<li><a href="#demo">Wycena demo</a></li>
+<li><a href="#fotoobmiar">FotoObmiar</a></li>
+<li><a href="#cennik">Cennik FREE / PRO</a></li>
+<li><a data-play-click="footer" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl" target="_blank" rel="noopener">QuoteGo w Google Play</a></li>
+<li><a href="https://majstergielda.pl/zlecenia-budowlane?utm_source=quotego&amp;utm_medium=strona&amp;utm_campaign=zlecenia" target="_blank" rel="noopener">Znajdź zlecenia na MajsterGiełda.pl</a></li>
+</ul></div>
+</div><div class="wrap"><p>© 2026 QuoteGo · <a href="/polityka-prywatnosci">Polityka prywatności</a> · <a href="/regulamin">Regulamin</a> · Aplikacja tylko na Androida</p></div></footer>
+
+<script>
+"use strict";
+/* Pełny cennik QuoteGo: 287 pozycji, 6 branż. Struktura P: branża -> [nazwa, jednostka, cena netto]. */
+const P = {"Brukarstwo":[["Układanie kostki brukowej","m²",115],["Wykonanie podbudowy","m²",45],["Korytowanie","m²",25],["Montaż obrzeży","mb",38],["Montaż krawężników","mb",55],["Montaż palisad","mb",85],["Montaż odwodnienia liniowego","mb",95],["Montaż obrzeży 6 cm","mb",32],["Montaż obrzeży 8 cm","mb",38],["Montaż obrzeży 10 cm","mb",45],["Układanie kostki brukowej 4 cm","m²",90],["Układanie kostki brukowej 6 cm","m²",105],["Układanie kostki brukowej 8 cm","m²",115],["Układanie kostki brukowej 10 cm","m²",135],["Montaż palisad 40 cm","mb",60],["Montaż palisad 60 cm","mb",85],["Montaż palisad 80 cm","mb",115],["Montaż palisad 100 cm","mb",145],["Montaż palisad 120 cm","mb",180],["Montaż krawężników 12×25 cm","mb",45],["Montaż krawężników 15×30 cm","mb",55],["Montaż krawężników 20×30 cm","mb",75],["Układanie kostki granitowej","m²",165],["Układanie płyt gresowych 2 cm","m²",210],["Montaż stopni blokowych","szt.",180],["Wykonanie schodów z kostki","stopień",250],["Układanie płyt ażurowych","m²",95],["Układanie płyt wielkoformatowych","m²",150],["Montaż murków oporowych","m²",220],["Montaż bloków typu L","szt.",300],["Rozłożenie geowłókniny","m²",7],["Wykonanie podsypki","m²",15],["Zagęszczanie podbudowy","m²",12],["Docinanie kostki brukowej","mb",30],["Cięcie płyt betonowych","mb",45],["Demontaż kostki brukowej","m²",35],["Regulacja studzienek","szt.",180],["Montaż odwodnienia punktowego","szt.",180],["Fugowanie żywiczne","m²",35],["Impregnacja kostki","m²",15],["Mycie kostki","m²",12],["Naprawa zapadniętej nawierzchni","m²",100],["Wykonanie opaski żwirowej","m²",45],["Montaż ekobordów","mb",20],["Układanie kostki z odzysku","m²",125],["Montaż schodów prefabrykowanych","szt.",250],["Montaż płyt tarasowych betonowych","m²",135],["Montaż osadnika odwodnienia","szt.",180],["Rozbiórka obrzeży","mb",18],["Rozbiórka podbudowy","m²",30],["Rozścielenie kruszywa","m²",18],["Wypełnienie fug piaskiem","m²",8],["Montaż wycieraczki systemowej","szt.",160],["Wykonanie spadków podsypki","m²",18],["Montaż korytek ściekowych","mb",70],["Montaż płyt chodnikowych","m²",100]],"Stolarstwo":[["Montaż mebli","usł.",200],["Wykonanie zabudowy meblowej","m²",350],["Montaż drzwi wewnętrznych","szt.",280],["Montaż listew przypodłogowych","mb",25],["Montaż nóżek meblowych 60 mm","szt.",12],["Montaż nóżek meblowych 80 mm","szt.",12],["Montaż nóżek meblowych 90 mm","szt.",12],["Montaż nóżek meblowych 100 mm","szt.",12],["Montaż nóżek meblowych 120 mm","szt.",15],["Montaż nóżek meblowych 150 mm","szt.",15],["Montaż nóżek meblowych 200 mm","szt.",18],["Montaż prowadnic 250 mm","szt.",35],["Montaż prowadnic 300 mm","szt.",35],["Montaż prowadnic 350 mm","szt.",40],["Montaż prowadnic 400 mm","szt.",40],["Montaż prowadnic 450 mm","szt.",45],["Montaż prowadnic 500 mm","szt.",45],["Montaż prowadnic 550 mm","szt.",50],["Montaż prowadnic 600 mm","szt.",50],["Montaż szafki stojącej","szt.",100],["Montaż szafki wiszącej","szt.",120],["Montaż frontów","szt.",45],["Montaż zawiasów","szt.",25],["Montaż uchwytów","szt.",15],["Montaż szuflad","szt.",80],["Montaż półek","szt.",40],["Montaż blatów kuchennych","mb",120],["Łączenie blatów","szt.",180],["Wycięcie otworu pod zlew","szt.",100],["Wycięcie otworu pod płytę grzewczą","szt.",100],["Montaż cokołów","mb",30],["Montaż systemu cargo","szt.",180],["Montaż drzwi przesuwnych","szt.",250],["Montaż ościeżnic","szt.",180],["Regulacja frontów","szt.",20],["Docinanie płyt meblowych","mb",15],["Oklejanie krawędzi","mb",10],["Demontaż mebli","godz.",100],["Montaż korpusu szafy","szt.",250],["Montaż wieszaka","szt.",35],["Montaż drążka ubraniowego","szt.",35],["Montaż panelu bocznego","szt.",70],["Montaż maskownicy meblowej","mb",45],["Montaż listwy przyblatowej","mb",35],["Montaż lustra meblowego","szt.",100],["Montaż listwy LED w meblach","mb",45],["Wiercenie otworów pod zawiasy","szt.",15],["Montaż stołu","szt.",120],["Montaż łóżka","szt.",180],["Montaż komody","szt.",150],["Demontaż blatu","mb",45]],"Ogrodzenia":[["Montaż ogrodzenia panelowego","mb",72],["Montaż bramy","szt.",1300],["Montaż furtki","szt.",350],["Montaż ogrodzenia panelowego 103 cm","mb",55],["Montaż ogrodzenia panelowego 123 cm","mb",60],["Montaż ogrodzenia panelowego 153 cm","mb",70],["Montaż ogrodzenia panelowego 173 cm","mb",80],["Montaż ogrodzenia panelowego 203 cm","mb",90],["Montaż podmurówki 20 cm","mb",25],["Montaż podmurówki 25 cm","mb",30],["Montaż podmurówki 30 cm","mb",35],["Montaż bramy przesuwnej 3 m","szt.",1200],["Montaż bramy przesuwnej 4 m","szt.",1400],["Montaż bramy przesuwnej 5 m","szt.",1600],["Montaż bramy przesuwnej 6 m","szt.",1800],["Montaż ogrodzenia betonowego","mb",120],["Murowanie ogrodzenia z bloczków","m²",230],["Montaż ogrodzenia palisadowego","mb",110],["Montaż ogrodzenia drewnianego","mb",95],["Montaż ogrodzenia z siatki","mb",45],["Montaż ogrodzenia gabionowego","mb",180],["Montaż słupków ogrodzeniowych","szt.",90],["Montaż daszków ogrodzeniowych","szt.",35],["Montaż przęseł","szt.",130],["Wykonanie fundamentu pod bramę","szt.",1000],["Wykonanie podmurówki wylewanej","mb",120],["Montaż bramy dwuskrzydłowej","szt.",1100],["Montaż automatyki bramy","szt.",850],["Montaż fotokomórek","komplet",160],["Montaż elektrozaczepu furtki","szt.",180],["Montaż samozamykacza","szt.",160],["Montaż taśm osłonowych","m²",35],["Regulacja bramy","szt.",180],["Demontaż ogrodzenia","mb",35],["Demontaż słupka","szt.",60],["Demontaż bramy","szt.",300],["Demontaż furtki","szt.",120],["Montaż słupka bramowego","szt.",220],["Montaż słupka narożnego","szt.",110],["Montaż obejm panelowych","szt.",8],["Montaż zamka furtki","szt.",100],["Montaż klamki furtki","szt.",60],["Wypełnienie gabionu kamieniem","m³",250],["Montaż siatki leśnej","mb",25],["Malowanie ogrodzenia metalowego","m²",45],["Montaż prowadnicy bramy","szt.",200],["Montaż domofonu przy furtce","szt.",300]],"Glazurnictwo":[["Układanie płytek","m²",140],["Fugowanie","m²",25],["Montaż listwy","mb",35],["Układanie płytek 30×60 cm","m²",125],["Układanie płytek 60×60 cm","m²",140],["Układanie płytek 60×120 cm","m²",195],["Układanie płytek 120×60 cm","m²",195],["Układanie płytek 80×80 cm","m²",170],["Układanie płytek 120×120 cm","m²",235],["Fugowanie epoksydowe","m²",55],["Skuwanie płytek","m²",45],["Wyrównanie podłoża","m²",35],["Gruntowanie","m²",8],["Hydroizolacja","m²",35],["Montaż taśm uszczelniających","mb",18],["Układanie mozaiki","m²",220],["Układanie płytek w jodełkę","m²",200],["Układanie płytek na schodach","stopień",190],["Układanie spieków kwarcowych","m²",350],["Układanie kamienia naturalnego","m²",220],["Szlifowanie krawędzi pod kątem 45°","mb",100],["Wiercenie otworów w płytkach","szt.",50],["Docinanie płytek","mb",30],["Wykonanie spoin silikonowych","mb",18],["Montaż cokołów z płytek","mb",40],["Obudowa wanny","szt.",450],["Obudowa stelaża WC","szt.",350],["Wykonanie wnęki prysznicowej","szt.",350],["Wykonanie spadków","m²",70],["Usuwanie starej fugi","mb",12],["Montaż odpływu liniowego","szt.",300],["Montaż narożnika uszczelniającego","szt.",25],["Montaż mankietu uszczelniającego","szt.",25],["Montaż profilu dylatacyjnego","mb",45],["Montaż profilu schodowego","mb",50],["Układanie płytek na tarasie","m²",180],["Układanie płytek na balkonie","m²",180],["Układanie płytek heksagonalnych","m²",185],["Usuwanie starego silikonu","mb",12],["Naprawa pojedynczej płytki","szt.",100],["Szlifowanie podłoża","m²",25],["Montaż płyt budowlanych pod płytki","m²",95]],"Remonty i wykończenia":[["Gładź szpachlowa","m²",55],["Montaż płyt g-k","m²",85],["Układanie paneli","m²",40],["Malowanie ścian","m²",25],["Gruntowanie","m²",8],["Malowanie sufitu","m²",30],["Zabezpieczenie powierzchni","m²",10],["Montaż ścianek g-k na profilu 50 mm","m²",85],["Montaż ścianek g-k na profilu 75 mm","m²",90],["Montaż ścianek g-k na profilu 100 mm","m²",100],["Montaż izolacji z wełny 50 mm","m²",25],["Montaż izolacji z wełny 100 mm","m²",30],["Montaż izolacji z wełny 150 mm","m²",35],["Montaż izolacji z wełny 200 mm","m²",40],["Montaż sufitu podwieszanego","m²",110],["Wykonanie wnęki LED w suficie","mb",100],["Wykonanie zabudowy g-k","m²",115],["Zabudowa poddasza płytami g-k","m²",110],["Szlifowanie gładzi","m²",18],["Spoinowanie płyt g-k","m²",25],["Tynkowanie ścian","m²",45],["Tapetowanie","m²",45],["Montaż fototapety","m²",65],["Skuwanie tynku","m²",35],["Usuwanie tapet","m²",15],["Naprawa ubytków","m²",35],["Wylewka samopoziomująca","m²",30],["Wykonanie wylewki cementowej","m²",45],["Montaż paneli winylowych","m²",55],["Montaż listew przypodłogowych","mb",25],["Montaż drzwi wewnętrznych","szt.",280],["Montaż parapetów","mb",100],["Rozbiórka ścianek działowych","m²",70],["Malowanie drzwi","szt.",180],["Malowanie grzejników","szt.",130],["Usuwanie starej farby","m²",20],["Wykonanie narożników ochronnych","mb",20],["Montaż folii paroizolacyjnej","m²",12],["Montaż rewizji g-k","szt.",100],["Montaż karnisza","szt.",90],["Montaż rolet wewnętrznych","szt.",80],["Montaż lameli dekoracyjnych","m²",100],["Montaż paneli ściennych","m²",80],["Demontaż paneli podłogowych","m²",18],["Demontaż listew","mb",8],["Montaż progu","szt.",60]],"Roboty ziemne":[["Wykop","m³",70],["Niwelacja terenu","m²",15],["Wykonanie drenażu","mb",65],["Montaż rury drenarskiej Ø80 mm","mb",20],["Montaż rury drenarskiej Ø100 mm","mb",22],["Montaż rury drenarskiej Ø110 mm","mb",24],["Montaż rury drenarskiej Ø125 mm","mb",26],["Montaż rury drenarskiej Ø160 mm","mb",30],["Montaż rury drenarskiej Ø200 mm","mb",35],["Wykop wąskoprzestrzenny 30 cm","mb",25],["Wykop wąskoprzestrzenny 40 cm","mb",30],["Wykop wąskoprzestrzenny 60 cm","mb",40],["Wykop wąskoprzestrzenny 80 cm","mb",50],["Praca minikoparki","godz.",160],["Praca koparki","godz.",230],["Praca koparko-ładowarki","godz.",210],["Praca ładowarki","godz.",190],["Wykop pod fundament","m³",65],["Wykop pod przyłącza","mb",50],["Wykop pod zbiornik","m³",85],["Wykop ręczny","m³",250],["Zdjęcie humusu","m²",12],["Rozplantowanie ziemi","m²",12],["Zasypywanie wykopów","m³",35],["Zagęszczanie gruntu","m²",12],["Profilowanie skarp","m²",25],["Profilowanie rowów","mb",35],["Czyszczenie rowów","mb",30],["Wykonanie nasypu","m³",45],["Załadunek urobku","m³",20],["Rozłożenie kruszywa","m²",18],["Montaż studzienki rewizyjnej","szt.",350],["Montaż skrzynek rozsączających","szt.",100],["Wykonanie wykopu pod ogrodzenie","mb",35],["Wykop pod płytę fundamentową","m³",65],["Wykonanie podsypki pod rury","mb",20],["Obsypanie rur","mb",20],["Montaż przepustu","mb",120],["Montaż zbiornika na deszczówkę","szt.",1500],["Wykonanie studni chłonnej","szt.",1200],["Rozłożenie geowłókniny","m²",7],["Wykonanie koryta drogowego","m²",25],["Wyrównanie terenu pod trawnik","m²",12],["Praca zagęszczarki","godz.",95],["Praca wozidła","godz.",160]]};
+const BRANCHES = Object.keys(P);
+let branch = BRANCHES[0];
+let quote = [];
+const fmt = n => n.toLocaleString("pl-PL",{minimumFractionDigits:2,maximumFractionDigits:2}) + " zł";
+const $ = id => document.getElementById(id);
+function defaultQty(unit){ if(unit==="m²"||unit==="mb") return 20; if(unit==="m³") return 10; if(unit==="godz.") return 8; return 1; }
+function renderBranches(){
+  $("branches").innerHTML = BRANCHES.map(b =>
+    '<button type="button" class="branch'+(b===branch?" active":"")+'" data-branch="'+b+'">'+b+" ("+P[b].length+")</button>").join("");
+  document.querySelectorAll("[data-branch]").forEach(btn => btn.addEventListener("click",()=>{
+    branch = btn.getAttribute("data-branch"); renderBranches(); renderCatalog();
+  }));
+}
+function renderCatalog(){
+  const q = $("search").value.trim().toLowerCase();
+  const items = P[branch].filter(it => !q || it[0].toLowerCase().includes(q));
+  $("catalog").innerHTML = items.length ? items.map(it => {
+    const idx = P[branch].indexOf(it);
+    return '<div class="item"><div><b>'+it[0]+"</b><small> "+fmt(it[2])+" netto / "+it[1]+'</small></div>'+
+      '<button type="button" class="add" data-add="'+idx+'">Dodaj</button></div>';
+  }).join("") : '<div class="item">Brak usług dla tej frazy.</div>';
+  document.querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click",()=>{
+    const it = P[branch][Number(btn.getAttribute("data-add"))];
+    const sameUnit = quote.find(r => r.unit === it[1]);
+    quote.push({name:it[0],unit:it[1],price:it[2],qty:sameUnit ? sameUnit.qty : defaultQty(it[1])});
+    renderQuote();
+  }));
+}
+function renderQuote(){
+  if(!quote.length){
+    $("quote").innerHTML = "<p class='note'>Dodaj pierwszą usługę z cennika powyżej.</p>";
+    $("totals").innerHTML = ""; return;
+  }
+  $("quote").innerHTML = quote.map((r,i) =>
+    '<div class="qrow"><div><b>'+r.name+"</b><small> / "+r.unit+'</small></div>'+
+    '<input type="number" min="0" step="0.01" value="'+r.qty+'" data-qty="'+i+'" aria-label="Ilość">'+
+    '<input type="number" min="0" step="0.01" value="'+r.price+'" data-price="'+i+'" aria-label="Cena netto">'+
+    '<span class="sum">'+fmt(r.qty*r.price)+'</span>'+
+    '<button type="button" class="del" data-del="'+i+'" aria-label="Usuń pozycję">×</button></div>').join("");
+  document.querySelectorAll("[data-qty]").forEach(inp => inp.addEventListener("input",()=>{
+    quote[Number(inp.getAttribute("data-qty"))].qty = Number(inp.value)||0; renderTotals();
+  }));
+  document.querySelectorAll("[data-price]").forEach(inp => inp.addEventListener("input",()=>{
+    quote[Number(inp.getAttribute("data-price"))].price = Number(inp.value)||0; renderTotals();
+  }));
+  document.querySelectorAll("[data-del]").forEach(btn => btn.addEventListener("click",()=>{
+    quote.splice(Number(btn.getAttribute("data-del")),1); renderQuote();
+  }));
+  renderTotals();
+}
+function renderTotals(){
+  const netto = quote.reduce((s,r)=>s+r.qty*r.price,0);
+  const vat = netto*0.23;
+  $("totals").innerHTML = "Netto: "+fmt(netto)+"<br>VAT 23%: "+fmt(vat)+"<br><b>Razem brutto: "+fmt(netto+vat)+"</b>";
+}
+$("search").addEventListener("input",renderCatalog);
+$("printBtn").addEventListener("click",()=>window.print());
+renderBranches(); renderCatalog(); renderQuote();
+</script>
+<!-- Cloudflare Web Analytics: wklej własny snippet przed publikacją -->
+</body>
+</html>
