@@ -222,5 +222,30 @@ renderBranches(); renderCatalog(); renderQuote();
 </script>
 <!-- Cloudflare Web Analytics: wklej własny snippet przed publikacją -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9f43d0d974c02b9cabaa3e88415da"}'></script>
+<script>
+/* Anonymous Google Play clicks. Keep navigation independent of analytics. */
+(() => {
+  const endpoint = "https://clqeibngdznayvwdernj.supabase.co/rest/v1/demo_quote_events";
+  const publishableKey = "sb_publishable_2ux3pLbbbW5xYqeCQaYFKA_J5JMDolY";
+  const placements = new Set(["header", "hero", "pricing", "footer"]);
+  function recordPlayClick(event) {
+    if (!event.isTrusted || (event.type === "auxclick" ? event.button !== 1 : event.button !== 0)) return;
+    const link = event.target instanceof Element ? event.target.closest("a[data-play-click]") : null;
+    const placement = link?.dataset.playClick;
+    if (!placements.has(placement)) return;
+    // The existing event table uses its optional context field for the button placement.
+    try {
+      fetch(endpoint, {
+        method: "POST",
+        headers: { apikey: publishableKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ event: "download_clicked", industry: placement }),
+        credentials: "omit", referrerPolicy: "no-referrer", keepalive: true
+      }).catch(() => {});
+    } catch (_) { /* Do not interrupt the Google Play link. */ }
+  }
+  document.addEventListener("click", recordPlayClick, true);
+  document.addEventListener("auxclick", recordPlayClick, true);
+})();
+</script>
 </body>
 </html>
