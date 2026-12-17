@@ -51,21 +51,42 @@
   .note{color:#9d94c9;font-size:13px;margin-top:18px;line-height:1.55}
   footer{margin-top:22px;color:#8f87b8;font-size:13px;text-align:center}
   footer a{color:#c9c2e8}
-  .print-head{display:none}
+  .print-head,.print-sign,.print-only{display:none}
   .print-foot{display:none}
   @media print{
-    @page{margin:16mm}
-    body{background:#fff;color:#111}
+    @page{size:A4;margin:16mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff;color:#17142a;font-size:13.5px;line-height:1.5}
     .wrap{max-width:none;padding:0}
     header,h1,.sub,.form,.actions,.note,footer{display:none!important}
     .card{border:none;background:#fff;padding:0;border-radius:0}
-    .print-head{display:block;margin-bottom:18px}
-    .print-head .firm{font-size:22px;font-weight:900}
-    .print-head .title{font-size:18px;font-weight:800;margin-top:14px}
-    .print-head .meta{color:#333;margin-top:6px;font-size:14px}
-    td{border-bottom:1px solid #ddd}
-    .per{color:#444}
-    .print-foot{display:block!important;margin-top:22px;color:#555;font-size:12px}
+    /* Nagłówek dokumentu */
+    .print-head{display:block;border-top:7px solid #6c2bd9;padding-top:20px;margin-bottom:24px}
+    .print-eyebrow{font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#6c2bd9}
+    .print-head .firm{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-top:6px;color:#17142a}
+    .print-head .firm:empty{display:none}
+    .print-meta{display:grid;grid-template-columns:1.2fr 1.6fr .8fr;gap:14px;margin-top:20px;background:#f6f4ff;border:1px solid #e3ddfb;border-radius:12px;padding:14px 16px}
+    .print-meta .k{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#6c2bd9;margin-bottom:3px}
+    .print-meta .v{font-size:14.5px;font-weight:700;color:#17142a;overflow-wrap:anywhere}
+    /* Tabela pozycji */
+    thead.print-only{display:table-header-group}
+    thead th{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#6c2bd9;text-align:left;padding:0 0 9px;border-bottom:2px solid #17142a}
+    thead th.r{text-align:right}
+    table{margin-top:4px;font-size:14px}
+    td{padding:11px 0;border-bottom:1px solid #e7e3f5;color:#262040}
+    td.r{font-weight:700;color:#17142a}
+    tr.sum td{border-bottom:none;padding:7px 0 0;color:#4a4370}
+    tr.sum.first td{padding-top:16px}
+    tr.total td{background:#1e1b2e;color:#fff;border:none;padding:17px 16px;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    tr.total td:first-child{border-radius:12px 0 0 12px}
+    tr.total td.r{border-radius:0 12px 12px 0;font-size:27px;font-weight:900;letter-spacing:-.01em;text-transform:none}
+    .total{margin-top:0}
+    tr.per-row td{border-bottom:none;padding:10px 2px 0;color:#6b6494;font-size:13px}
+    tr.per-row td.r{color:#6b6494;font-weight:700}
+    /* Podpisy i stopka */
+    .print-sign{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:52px}
+    .print-sign .line{border-top:1px solid #b9b2d9;padding-top:7px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b6494}
+    .print-foot{display:block!important;margin-top:30px;padding-top:13px;border-top:1px solid #e7e3f5;color:#8a84ad;font-size:11px;line-height:1.55}
   }
 </style>
 </head>
@@ -81,9 +102,13 @@
 
   <div class="card">
     <div class="print-head">
+      <div class="print-eyebrow">Wycena · kostka brukowa</div>
       <div class="firm" id="printFirm"></div>
-      <div class="title">Wycena — kostka brukowa</div>
-      <div class="meta" id="printMeta"></div>
+      <div class="print-meta">
+        <div><div class="k">Klient</div><div class="v" id="printKlient">—</div></div>
+        <div><div class="k">Zakres / obiekt</div><div class="v" id="printZakres">—</div></div>
+        <div><div class="k">Data</div><div class="v" id="printData">—</div></div>
+      </div>
     </div>
 
     <div class="form">
@@ -124,6 +149,8 @@
 
     <p id="numberError" class="input-error" role="status" hidden></p>
     <table id="quoteTable" aria-label="Podsumowanie wyceny">
+      <thead class="print-only"><tr><th scope="col">Pozycja</th><th scope="col" class="r">Wartość netto</th></tr></thead>
+      <tbody>
       <tr><td id="l1"></td><td class="r" id="v1"></td></tr>
       <tr><td id="l2"></td><td class="r" id="v2"></td></tr>
       <tr><td id="l3"></td><td class="r" id="v3"></td></tr>
@@ -131,10 +158,11 @@
       <tr><td id="l4"></td><td class="r" id="v4"></td></tr>
       <tr id="rowObrzezaMaterial"><td id="l6"></td><td class="r" id="v6"></td></tr>
       <tr id="rowDojazd"><td>Dojazd / inne</td><td class="r" id="v7"></td></tr>
-      <tr><td>Razem netto</td><td class="r" id="netto"></td></tr>
-      <tr><td id="vatLabel">VAT 23%</td><td class="r" id="vatVal"></td></tr>
+      <tr class="sum first"><td>Razem netto</td><td class="r" id="netto"></td></tr>
+      <tr class="sum"><td id="vatLabel">VAT 23%</td><td class="r" id="vatVal"></td></tr>
       <tr class="total"><td>Do zapłaty brutto</td><td class="r" id="brutto" aria-live="polite"></td></tr>
-      <tr><td class="per">Wychodzi za m² brutto</td><td class="r per" id="perM2"></td></tr>
+      <tr class="per-row"><td class="per">Wychodzi za m² brutto</td><td class="r per" id="perM2"></td></tr>
+      </tbody>
     </table>
 
     <div class="actions">
@@ -144,6 +172,8 @@
       <button type="button" class="reset" id="resetBtn">Przywróć stawki startowe</button>
       <p class="note">Ceny startowe są orientacyjne — zmień je pod własną firmę, zapiszą się na tym urządzeniu. Kalkulator liczy tylko wpisane pozycje. W aplikacji QuoteGo dodasz cennik branżowy, FotoObmiar ze zdjęcia, ofertę PDF, zlecenie, wpłaty i protokół odbioru z podpisem klienta. Plan FREE jest darmowy na zawsze, PRO możesz sprawdzić 14 dni bez karty.</p>
     </div>
+
+    <div class="print-sign"><div class="line">Podpis wykonawcy</div><div class="line">Podpis klienta</div></div>
 
     <p class="print-foot">Wycena orientacyjna na podstawie wpisanych stawek. Zakres i cena końcowa do potwierdzenia po pomiarze na miejscu. Przygotowano w kalkulatorze QuoteGo — quotegoapp.pl</p>
   </div>
@@ -247,12 +277,10 @@
     var zakres = el("zakres").value.trim();
     var data = el("data").value;
     var dataPl = data ? data.split("-").reverse().join(".") : "";
-    el("printFirm").textContent = firma || "Wycena kostki brukowej";
-    var meta = [];
-    if (klient) meta.push("Klient: " + klient);
-    if (zakres) meta.push("Zakres: " + zakres + (m > 0 ? " (" + qty(m) + " m²)" : ""));
-    if (dataPl) meta.push("Data: " + dataPl);
-    el("printMeta").textContent = meta.join(" · ");
+    el("printFirm").textContent = firma;
+    el("printKlient").textContent = klient || "—";
+    el("printZakres").textContent = zakres ? zakres + (m > 0 ? " (" + qty(m) + " m²)" : "") : "—";
+    el("printData").textContent = dataPl || "—";
 
     var textLines = [];
     if (firma) textLines.push(firma);
