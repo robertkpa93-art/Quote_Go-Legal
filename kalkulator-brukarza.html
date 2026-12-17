@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator wyceny kostki brukowej — bez rejestracji | QuoteGo</title>
+<meta name="description" content="Darmowy kalkulator wyceny kostki brukowej dla brukarza: powierzchnia, obrzeża, własne stawki, narzut i VAT. Gotowa wycena od razu, wydruk do PDF, bez rejestracji.">
+<link rel="canonical" href="https://www.quotegoapp.pl/kalkulator-brukarza.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Kalkulator wyceny kostki brukowej — QuoteGo">
+<meta property="og:description" content="Wpisz metry i swoje stawki. Wycena liczy się sama, bez rejestracji. Wydrukuj PDF dla klienta.">
+<meta property="og:url" content="https://www.quotegoapp.pl/kalkulator-brukarza.html">
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#14111f;color:#f4f1ff;line-height:1.45}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .logo{color:#fff;text-decoration:none;font-size:22px;font-weight:900;letter-spacing:-.02em}
+  .logo span{color:#a78bfa}
+  .home{color:#c9c2e8;text-decoration:none;font-size:14px;font-weight:700}
+  h1{font-size:clamp(26px,6vw,36px);line-height:1.12;margin:8px 0 6px;letter-spacing:-.02em}
+  .sub{color:#c9c2e8;margin:0 0 20px;font-size:16px}
+  .card{background:#1e1b2e;border:1px solid #2a2545;border-radius:20px;padding:20px}
+  .section{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin:22px 0 2px}
+  .section:first-child{margin-top:0}
+  label{display:block;font-size:13px;font-weight:700;color:#c9c2e8;margin:14px 0 6px}
+  input{width:100%;min-height:48px;padding:12px;border-radius:12px;border:1px solid #3b3468;background:#17142a;color:#fff;font-size:16px}
+  input:focus{outline:2px solid #7c5cff;outline-offset:1px;border-color:#7c5cff}
+  #data{color-scheme:dark;min-width:0}
+  #data::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
+  input[aria-invalid="true"]{border-color:#fca5a5}
+  .input-error{color:#fca5a5;margin:16px 0 0}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:380px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+  .vatrow{display:flex;gap:8px;margin-top:6px}
+  .vatrow button{flex:1;margin:0;padding:12px 6px;background:#241c4d;border:1px solid #453a85;color:#e9e4ff}
+  .vatrow button[aria-pressed="true"]{background:#6c2bd9;border-color:#8b5cf6;color:#fff}
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+  td{padding:9px 0;border-bottom:1px solid #2c2560;vertical-align:top}
+  td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+  .total{font-size:clamp(20px,5vw,24px);font-weight:900}
+  .total td{border-bottom:none;padding-top:16px}
+  .per{color:#c9c2e8;font-size:14px}
+  button,a.btn{display:block;width:100%;text-align:center;padding:15px 14px;border-radius:14px;border:0;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;margin-top:14px;font-family:inherit}
+  button.primary{background:#6c2bd9;color:#fff}
+  button.secondary,a.btn{background:#241c4d;color:#fff;border:1px solid #453a85}
+  .reset{display:inline-block;margin-top:14px;color:#9d94c9;font-size:13px;background:none;border:0;width:auto;padding:0;font-weight:700;text-decoration:underline}
+  .note{color:#9d94c9;font-size:13px;margin-top:18px;line-height:1.55}
+  footer{margin-top:22px;color:#8f87b8;font-size:13px;text-align:center}
+  footer a{color:#c9c2e8}
+  .print-head{display:none}
+  .print-foot{display:none}
+  @media print{
+    @page{margin:16mm}
+    body{background:#fff;color:#111}
+    .wrap{max-width:none;padding:0}
+    header,h1,.sub,.form,.actions,.note,footer{display:none!important}
+    .card{border:none;background:#fff;padding:0;border-radius:0}
+    .print-head{display:block;margin-bottom:18px}
+    .print-head .firm{font-size:22px;font-weight:900}
+    .print-head .title{font-size:18px;font-weight:800;margin-top:14px}
+    .print-head .meta{color:#333;margin-top:6px;font-size:14px}
+    td{border-bottom:1px solid #ddd}
+    .per{color:#444}
+    .print-foot{display:block!important;margin-top:22px;color:#555;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/">Quote<span>Go</span></a>
+    <a class="home" href="/#demo">Demo aplikacji</a>
+  </header>
+
+  <h1>Kalkulator wyceny kostki</h1>
+  <p class="sub">Wpisz powierzchnię i swoje stawki. Gotowa wycena od razu, bez rejestracji. Stawki zapisują się na tym telefonie, nic nie wysyłamy na serwer.</p>
+
+  <div class="card">
+    <div class="print-head">
+      <div class="firm" id="printFirm"></div>
+      <div class="title">Wycena — kostka brukowa</div>
+      <div class="meta" id="printMeta"></div>
+    </div>
+
+    <div class="form">
+      <p class="section">Dane na wydruk</p>
+      <div class="grid">
+        <div><label for="firma">Nazwa firmy (opcjonalnie)</label><input id="firma" type="text" placeholder="np. SolidBruk" autocomplete="organization"></div>
+        <div><label for="klient">Klient (opcjonalnie)</label><input id="klient" type="text" placeholder="np. Jan Kowalski" autocomplete="off"></div>
+        <div><label for="zakres">Zakres / obiekt</label><input id="zakres" type="text" value="Podjazd + chodnik" autocomplete="off"></div>
+        <div><label for="data">Data</label><input id="data" type="date"></div>
+      </div>
+
+      <p class="section">Ilości i Twoje stawki netto</p>
+      <div class="grid">
+        <div><label for="metry">Powierzchnia (m²)</label><input id="metry" type="text" inputmode="decimal" value="64"></div>
+        <div><label for="obrzezaMb">Obrzeża (mb)</label><input id="obrzezaMb" type="text" inputmode="decimal" value="32"></div>
+        <div><label for="kostka">Kostka — zakup (zł/m²)</label><input id="kostka" type="text" inputmode="decimal" value="68"></div>
+        <div><label for="marza">Narzut na kostkę (%)</label><input id="marza" type="text" inputmode="decimal" value="18"></div>
+        <div><label for="ukladanie">Układanie (zł/m²)</label><input id="ukladanie" type="text" inputmode="decimal" value="115"></div>
+        <div><label for="podbudowa">Podbudowa (zł/m²)</label><input id="podbudowa" type="text" inputmode="decimal" value="45"></div>
+        <div><label for="obrzeza">Obrzeża — montaż (zł/mb)</label><input id="obrzeza" type="text" inputmode="decimal" value="38"></div>
+        <div>
+          <label id="vatLabelForm">VAT</label>
+          <div class="vatrow" role="group" aria-labelledby="vatLabelForm">
+            <button type="button" data-vat="23" aria-pressed="true">23%</button>
+            <button type="button" data-vat="8" aria-pressed="false">8%</button>
+            <button type="button" data-vat="0" aria-pressed="false">0%</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="section">Opcjonalnie, jeśli liczysz osobno</p>
+      <div class="grid">
+        <div><label for="korytowanie">Korytowanie i wywóz (zł/m²)</label><input id="korytowanie" type="text" inputmode="decimal" value="0"></div>
+        <div><label for="obrzezaMaterial">Obrzeża — materiał (zł/mb)</label><input id="obrzezaMaterial" type="text" inputmode="decimal" value="0"></div>
+        <div><label for="dojazd">Dojazd / inne (zł ryczałt)</label><input id="dojazd" type="text" inputmode="decimal" value="0"></div>
+      </div>
+    </div>
+
+    <p id="numberError" class="input-error" role="status" hidden></p>
+    <table id="quoteTable" aria-label="Podsumowanie wyceny">
+      <tr><td id="l1"></td><td class="r" id="v1"></td></tr>
+      <tr><td id="l2"></td><td class="r" id="v2"></td></tr>
+      <tr><td id="l3"></td><td class="r" id="v3"></td></tr>
+      <tr id="rowKorytowanie"><td id="l5"></td><td class="r" id="v5"></td></tr>
+      <tr><td id="l4"></td><td class="r" id="v4"></td></tr>
+      <tr id="rowObrzezaMaterial"><td id="l6"></td><td class="r" id="v6"></td></tr>
+      <tr id="rowDojazd"><td>Dojazd / inne</td><td class="r" id="v7"></td></tr>
+      <tr><td>Razem netto</td><td class="r" id="netto"></td></tr>
+      <tr><td id="vatLabel">VAT 23%</td><td class="r" id="vatVal"></td></tr>
+      <tr class="total"><td>Do zapłaty brutto</td><td class="r" id="brutto" aria-live="polite"></td></tr>
+      <tr><td class="per">Wychodzi za m² brutto</td><td class="r per" id="perM2"></td></tr>
+    </table>
+
+    <div class="actions">
+      <button type="button" class="primary" id="printBtn">Pobierz / wydrukuj wycenę PDF</button>
+      <button type="button" class="secondary" id="shareBtn">Wyślij / kopiuj wycenę jako tekst</button>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl&amp;referrer=utm_source%3Dquotegoapp%26utm_medium%3Dkalkulator-brukarza" target="_blank" rel="noopener">Pełna wycena, zlecenie i rozliczenie — QuoteGo na Androida</a>
+      <button type="button" class="reset" id="resetBtn">Przywróć stawki startowe</button>
+      <p class="note">Ceny startowe są orientacyjne — zmień je pod własną firmę, zapiszą się na tym urządzeniu. Kalkulator liczy tylko wpisane pozycje. W aplikacji QuoteGo dodasz cennik branżowy, FotoObmiar ze zdjęcia, ofertę PDF, zlecenie, wpłaty i protokół odbioru z podpisem klienta. Plan FREE jest darmowy na zawsze, PRO możesz sprawdzić 14 dni bez karty.</p>
+    </div>
+
+    <p class="print-foot">Wycena orientacyjna na podstawie wpisanych stawek. Zakres i cena końcowa do potwierdzenia po pomiarze na miejscu. Przygotowano w kalkulatorze QuoteGo — quotegoapp.pl</p>
+  </div>
+
+  <footer><a href="/">QuoteGo</a> · <a href="/#demo">Demo bez rejestracji</a> · <a href="/polityka-prywatnosci.html">Prywatność</a> · <a href="/regulamin.html">Regulamin</a></footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DEFAULTS = {firma:"",metry:"64",obrzezaMb:"32",kostka:"68",marza:"18",ukladanie:"115",podbudowa:"45",obrzeza:"38",korytowanie:"0",obrzezaMaterial:"0",dojazd:"0",vat:23};
+  var RATE_IDS = ["firma","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
+  var ALL_IDS = ["firma","klient","zakres","data","metry","obrzezaMb","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
+  var NUMBER_IDS = ["metry","obrzezaMb","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
+  var STORAGE_KEY = "quotego-kalkulator-brukarza-v1";
+  var vatRate = DEFAULTS.vat;
+  var lastText = "";
+
+  function el(id){ return document.getElementById(id); }
+  function num(id){
+    var raw = String(el(id).value || "").trim();
+    if (!raw) return 0;
+    // Akceptuj przecinek, kropkę i poprawnie pogrupowane tysiące, ale nie obcinaj liter ani symboli.
+    if (!/^(?:(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.]\d*)?|[,.]\d+)$/.test(raw)) return NaN;
+    var v = Number(raw.replace(/[ \u00a0\u202f]/g,"").replace(",","."));
+    return Number.isFinite(v) && v <= 10000000 ? v : NaN;
+  }
+  function round2(v){ return Math.round((v + Number.EPSILON) * 100) / 100; }
+  function zl(v){ return v.toLocaleString("pl-PL",{minimumFractionDigits:2,maximumFractionDigits:2}) + " zł"; }
+  function qty(v){ return v.toLocaleString("pl-PL",{maximumFractionDigits:2}); }
+
+  function saveRates(){
+    try{
+      var data = {vat: vatRate};
+      RATE_IDS.forEach(function(id){ data[id] = el(id).value; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  function loadRates(){
+    try{
+      var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!data) return;
+      RATE_IDS.forEach(function(id){
+        if (typeof data[id] === "string" && data[id] !== "") el(id).value = data[id];
+      });
+      if ([23,8,0].indexOf(data.vat) !== -1) vatRate = data.vat;
+    }catch(e){}
+  }
+  function syncVatButtons(){
+    document.querySelectorAll("[data-vat]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", Number(btn.getAttribute("data-vat")) === vatRate ? "true" : "false");
+    });
+  }
+
+  function calc(){
+    var invalid = NUMBER_IDS.filter(function(id){
+      var field = el(id), invalidValue = !Number.isFinite(num(id));
+      field.setAttribute("aria-invalid", invalidValue ? "true" : "false");
+      if (invalidValue) field.setAttribute("aria-describedby", "numberError");
+      else field.removeAttribute("aria-describedby");
+      return invalidValue;
+    });
+    var hasError = invalid.length > 0;
+    el("quoteTable").hidden = hasError;
+    el("numberError").hidden = !hasError;
+    var errorText = hasError ? "Sprawdź zaznaczone pola. Wpisz liczbę od 0 do 10 000 000, np. 85,5." : "";
+    if (el("numberError").textContent !== errorText) el("numberError").textContent = errorText;
+    el("printBtn").disabled = hasError;
+    el("shareBtn").disabled = hasError;
+    syncVatButtons();
+    if (hasError) { lastText = ""; return null; }
+    var m = num("metry"), mb = num("obrzezaMb");
+    var kostkaZNarzutem = round2(num("kostka") * (1 + num("marza")/100));
+    var lines = [
+      {label:"Kostka z narzutem (" + qty(m) + " m² × " + zl(kostkaZNarzutem) + ")", value:round2(m * kostkaZNarzutem), labelEl:"l1", valueEl:"v1"},
+      {label:"Układanie kostki (" + qty(m) + " m² × " + zl(num("ukladanie")) + ")", value:round2(m * num("ukladanie")), labelEl:"l2", valueEl:"v2"},
+      {label:"Wykonanie podbudowy (" + qty(m) + " m² × " + zl(num("podbudowa")) + ")", value:round2(m * num("podbudowa")), labelEl:"l3", valueEl:"v3"},
+      {label:"Korytowanie i wywóz (" + qty(m) + " m² × " + zl(num("korytowanie")) + ")", value:round2(m * num("korytowanie")), labelEl:"l5", valueEl:"v5", rowEl:"rowKorytowanie"},
+      {label:"Montaż obrzeży (" + qty(mb) + " mb × " + zl(num("obrzeza")) + ")", value:round2(mb * num("obrzeza")), labelEl:"l4", valueEl:"v4"},
+      {label:"Obrzeża — materiał (" + qty(mb) + " mb × " + zl(num("obrzezaMaterial")) + ")", value:round2(mb * num("obrzezaMaterial")), labelEl:"l6", valueEl:"v6", rowEl:"rowObrzezaMaterial"},
+      {label:"Dojazd / inne", value:round2(num("dojazd")), valueEl:"v7", rowEl:"rowDojazd"}
+    ];
+    var netto = round2(lines.reduce(function(sum,line){ return sum + line.value; },0));
+    var vat = round2(netto * vatRate / 100);
+    var brutto = round2(netto + vat);
+
+    lines.forEach(function(line){
+      if (line.labelEl) el(line.labelEl).textContent = line.label;
+      el(line.valueEl).textContent = zl(line.value);
+      if (line.rowEl) el(line.rowEl).style.display = line.value > 0 ? "" : "none";
+    });
+    el("netto").textContent = zl(netto);
+    el("vatLabel").textContent = "VAT " + vatRate + "%";
+    el("vatVal").textContent = zl(vat);
+    el("brutto").textContent = zl(brutto);
+    el("perM2").textContent = m > 0 ? zl(round2(brutto / m)) : "—";
+    syncVatButtons();
+
+    var firma = el("firma").value.trim();
+    var klient = el("klient").value.trim();
+    var zakres = el("zakres").value.trim();
+    var data = el("data").value;
+    var dataPl = data ? data.split("-").reverse().join(".") : "";
+    el("printFirm").textContent = firma || "Wycena kostki brukowej";
+    var meta = [];
+    if (klient) meta.push("Klient: " + klient);
+    if (zakres) meta.push("Zakres: " + zakres + (m > 0 ? " (" + qty(m) + " m²)" : ""));
+    if (dataPl) meta.push("Data: " + dataPl);
+    el("printMeta").textContent = meta.join(" · ");
+
+    var textLines = [];
+    if (firma) textLines.push(firma);
+    textLines.push("Wycena — kostka brukowa" + (zakres ? ": " + zakres : ""));
+    if (klient) textLines.push("Klient: " + klient);
+    lines.forEach(function(line){ if (line.value > 0) textLines.push("- " + line.label + " = " + zl(line.value)); });
+    textLines.push("Razem netto: " + zl(netto));
+    textLines.push("VAT " + vatRate + "%: " + zl(vat));
+    textLines.push("DO ZAPŁATY BRUTTO: " + zl(brutto) + (m > 0 ? " (" + zl(round2(brutto/m)) + "/m²)" : ""));
+    lastText = textLines.join("\n");
+    return {netto:netto, vat:vat, brutto:brutto};
+  }
+
+  function todayLocal(){
+    var d = new Date();
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+  }
+  loadRates();
+  if (!el("data").value) el("data").value = todayLocal();
+  ALL_IDS.forEach(function(id){
+    el(id).addEventListener("input", function(){ if (calc()) saveRates(); });
+    el(id).addEventListener("change", function(){ if (calc()) saveRates(); });
+  });
+  document.querySelectorAll("[data-vat]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      vatRate = Number(btn.getAttribute("data-vat"));
+      if (calc()) saveRates();
+    });
+  });
+  el("printBtn").addEventListener("click", function(){
+    if (!calc()) return;
+    var oldTitle = document.title;
+    var d = el("data").value || todayLocal();
+    document.title = "Wycena-kostka-brukowa-" + d;
+    window.print();
+    setTimeout(function(){ document.title = oldTitle; }, 500);
+  });
+  el("shareBtn").addEventListener("click", function(){
+    if (!calc()) return;
+    if (navigator.share) {
+      navigator.share({title:"Wycena — kostka brukowa", text:lastText}).catch(function(){});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastText).then(function(){
+        el("shareBtn").textContent = "Skopiowano wycenę";
+        setTimeout(function(){ el("shareBtn").textContent = "Wyślij / kopiuj wycenę jako tekst"; }, 2000);
+      }).catch(function(){});
+    }
+  });
+  el("resetBtn").addEventListener("click", function(){
+    Object.keys(DEFAULTS).forEach(function(id){
+      if (id !== "vat" && el(id)) el(id).value = DEFAULTS[id];
+    });
+    vatRate = DEFAULTS.vat;
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    calc();
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
