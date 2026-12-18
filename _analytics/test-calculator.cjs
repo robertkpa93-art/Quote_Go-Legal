@@ -6,7 +6,7 @@ const path=require("path");
 const html=readFileSync(process.argv[2]||path.join(__dirname,"../kalkulator-brukarza.html"),"utf8");
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
 function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=false,shareFiles=false,shareError,hash=""}={}){
- const events=[], downloads=[], posts=[], shared=[], navigations=[], nodes=new Map(), listeners={}, storage=new Map();
+ const windowEvents={}, events=[], downloads=[], posts=[], shared=[], navigations=[], nodes=new Map(), listeners={}, storage=new Map();
  class Element {
   constructor(id,attrs={}){this.id=id;this.attrs=attrs;this.dataset={};if(attrs["data-calculator-click"])this.dataset.calculatorClick=attrs["data-calculator-click"];this.value=attrs.value||"";this.type=attrs.type||"";this.textContent="";this.style={};this.hidden=/(?:\s|^)hidden(?:\s|$)/.test(attrs.markup||"");this.disabled=false;this.listeners={};}
   addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);}
@@ -44,10 +44,10 @@ function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=fal
    navigator.share=({files})=>{shared.push(...files);return shareError?Promise.reject(shareError):Promise.resolve();};
  }
  class TestFile extends Blob {constructor(parts,name, options){super(parts,options);this.name=name;}}
- const context={window:{open:(...args)=>navigations.push(args)},document,navigator,Element,crypto:webcrypto,location:{search,hash,pathname:"/kalkulator-brukarza",hostname:"www.quotegoapp.pl",origin:"https://www.quotegoapp.pl"},history:{replaceState(){context.location.hash="";}},URLSearchParams,URL:TestURL,Blob,File:TestFile,TextEncoder,TextDecoder,btoa,Uint8Array,atob,setTimeout(){},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:(url,opts)=>{if(analyticsOffline)return Promise.reject(Error("offline"));events.push(JSON.parse(opts.body));return Promise.resolve({ok:true});}};
+ const context={window:{open:(...args)=>navigations.push(args),addEventListener:(type,fn)=>windowEvents[type]=fn},document,navigator,Element,crypto:webcrypto,location:{search,hash,pathname:"/kalkulator-brukarza",hostname:"www.quotegoapp.pl",origin:"https://www.quotegoapp.pl"},history:{replaceState(){context.location.hash="";}},URLSearchParams,URL:TestURL,Blob,File:TestFile,TextEncoder,TextDecoder,btoa,Uint8Array,atob,setTimeout(){},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:(url,opts)=>{if(analyticsOffline)return Promise.reject(Error("offline"));events.push(JSON.parse(opts.body));return Promise.resolve({ok:true});}};
  vm.createContext(context);
  scripts.forEach(s=>vm.runInContext(s,context));
- return {events,downloads,posts,shared,navigations,blobs,nodes,vat,play,location:context.location};
+ return {events,downloads,posts,shared,navigations,blobs,nodes,vat,play,windowEvents,location:context.location};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 (async()=>{
@@ -94,6 +94,12 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
  landed.nodes.get("printBtn").fire("click");
  assert.equal(landed.downloads.length,1);
  assert.match((await landed.blobs[0].text()).slice(0,8),/^%PDF/);
+ const reusedTab=harness();
+ reusedTab.location.hash=new URL(fallback).hash;
+ reusedTab.windowEvents.hashchange();
+ assert.equal(reusedTab.location.hash,"");
+ assert.equal(reusedTab.nodes.get("metry").value,"79,5");
+ assert.equal(reusedTab.nodes.get("brutto").textContent,filled.nodes.get("brutto").textContent);
  assert.equal(filled.nodes.get("pdfHelp").hidden,false);
  assert.ok(!JSON.stringify(filled.events).includes("Taras"));
  filled.nodes.get("zoomPreview").fire("click");
