@@ -461,7 +461,8 @@
   window.addEventListener && window.addEventListener("beforeprint", function(){ el("breakdown").open = true; });
   loadRates();
   // Restore a draft only from the URL fragment. Never use query parameters or persist imported rates.
-  if ((location.hash || "").indexOf("#qg-pdf=") === 0) {
+  function restoreTransferredQuote(){
+    if ((location.hash || "").indexOf("#qg-pdf=") !== 0) return false;
     var hash = location.hash.slice(8);
     try {
       history.replaceState(null,"",location.pathname + location.search);
@@ -471,11 +472,15 @@
           draft.slice(1).some(function(v){return typeof v!=="string";})) throw Error();
       vatRate = draft[0];
       ALL_IDS.forEach(function(id,i){el(id).value=draft[i+1];});
+      el("pdfError").hidden=true;
+      return true;
     } catch (_) {
       el("pdfError").textContent="Nie udało się przenieść wyceny. Sprawdź dane przed pobraniem.";
       el("pdfError").hidden=false;
+      return false;
     }
   }
+  var restoredQuote = restoreTransferredQuote();
   if (!el("data").value) el("data").value = todayLocal();
   ALL_IDS.forEach(function(id){
     var field = el(id);
@@ -704,7 +709,13 @@
     calc();
   });
   calc();
-  if (typeof draft!=="undefined" && Array.isArray(draft) && el("printBtn").scrollIntoView) el("printBtn").scrollIntoView({block:"center"});
+  function revealPdfButton(){
+    if (el("printBtn").scrollIntoView) el("printBtn").scrollIntoView({block:"center"});
+  }
+  if(restoredQuote) revealPdfButton();
+  if(window.addEventListener) window.addEventListener("hashchange",function(){
+    if(restoreTransferredQuote()){calc();revealPdfButton();}
+  });
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9f43d0d974c02b9cabaa3e88415da"}'></script>
