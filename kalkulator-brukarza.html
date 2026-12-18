@@ -192,6 +192,96 @@
 </div>
 
 <script>
+/* calculator-analytics-v2: one random visit ID per document, no cookies or browser storage. */
+(function(){
+  "use strict";
+  var endpoint = "https://clqeibngdznayvwdernj.supabase.co/rest/v1/demo_quote_events";
+  var publishableKey = "sb_publishable_2ux3pLbbbW5xYqeCQaYFKA_J5JMDolY";
+  var visitId, context;
+  var sent = Object.create(null);
+  var eventNames = ["calculator_opened","calculator_started","calculator_pdf_clicked","calculator_pdf_generated","calculator_pdf_error","calculator_pdf_blocked","calculator_play_clicked"];
+  function randomId(){
+    if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    var bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+    var hex = Array.from(bytes, function(value){ return value.toString(16).padStart(2,"0"); }).join("");
+    return hex.slice(0,8)+"-"+hex.slice(8,12)+"-"+hex.slice(12,16)+"-"+hex.slice(16,20)+"-"+hex.slice(20);
+  }
+  function allowed(value, map){
+    if (!value) return null;
+    var key = value.toLowerCase().trim();
+    return Object.prototype.hasOwnProperty.call(map,key) ? map[key] : "other";
+  }
+  function getContext(){
+    var params = new URLSearchParams(location.search);
+    var ua = navigator.userAgent || "";
+    var source = allowed(params.get("utm_source"), {
+      fb:"facebook",facebook:"facebook",meta:"facebook",messenger:"messenger",instagram:"instagram",ig:"instagram",google:"google",tiktok:"tiktok",quotegoapp:"quotegoapp",qa:"qa"
+    });
+    var medium = allowed(params.get("utm_medium"), {
+      social:"social",organic:"organic",paid:"paid",cpc:"cpc",paid_social:"paid_social",referral:"referral",messenger:"messenger","kalkulator-brukarza":"kalkulator-brukarza",test:"test"
+    });
+    var campaign = allowed(params.get("utm_campaign"), {
+      kalkulator_brukarza:"kalkulator_brukarza","kalkulator-brukarza":"kalkulator_brukarza",calculator_qa:"calculator_qa",quotego:"quotego"
+    });
+    var host = "";
+    try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (_) {}
+    function isHost(domain){ return host === domain || host.endsWith("."+domain); }
+    // Never send full URLs, raw query parameters, referrers or device fingerprints.
+    var channel = "direct_or_unknown";
+    if (source === "qa" && campaign === "calculator_qa") channel = "qa";
+    else if (/\bMessenger\b|FBAN\/Messenger|FBAN\/Orca|FB_IAB\/MESSENGER/i.test(ua) || isHost("messenger.com") || source === "messenger") channel = "messenger";
+    else if (source && source !== "other" && source !== "qa") channel = source;
+    else if (/Instagram/i.test(ua) || isHost("instagram.com")) channel = "instagram";
+    else if (/FBAN\/|FBAV\/|FB_IAB\//i.test(ua) || isHost("facebook.com") || params.has("fbclid")) channel = "facebook";
+    else if (isHost("google.com") || isHost("google.pl") || params.has("gclid")) channel = "google";
+    else if (isHost("tiktok.com")) channel = "tiktok";
+    else if (isHost("quotegoapp.pl")) channel = "quotegoapp";
+    else if (host || source === "other") channel = "other";
+    var device = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? "tablet" :
+      (/Android|iPhone|iPod|Mobile/i.test(ua) ? "mobile" : "desktop");
+    return {traffic_source:channel,utm_source:source,utm_medium:medium,utm_campaign:campaign,device_type:device};
+  }
+  function track(name, once){
+    try {
+      if (!visitId || eventNames.indexOf(name) === -1 || (once && sent[name])) return;
+      var payload = Object.assign({event:name, session_id:visitId, event_id:randomId()},context);
+      if (once) sent[name] = true;
+      fetch(endpoint,{
+        method:"POST",
+        headers:{apikey:publishableKey,"Content-Type":"application/json",Prefer:"return=minimal"},
+        body:JSON.stringify(payload),
+        credentials:"omit",referrerPolicy:"no-referrer",keepalive:true
+      }).catch(function(){});
+    } catch (_) { /* Analytics must never interrupt the calculator. */ }
+  }
+  // Narrow interface for the actual PDF path, not a second click handler.
+  window.quoteGoCalculatorAnalytics = {track:track};
+  try {
+    visitId=randomId(); context=getContext();
+    track("calculator_opened",true);
+    function start(event){
+      if (event.isTrusted && event.target instanceof Element && event.target.matches("input[inputmode=decimal]")) track("calculator_started",true);
+    }
+    function click(event){
+      if (!event.isTrusted || (event.type === "auxclick" ? event.button !== 1 : event.button !== 0)) return;
+      var control = event.target instanceof Element ? event.target.closest("[data-calculator-click], [data-vat], #shareBtn") : null;
+      if (!control || control.disabled) return;
+      var name = control.dataset.calculatorClick;
+      if (name === "calculator_play_clicked") track(name,false);
+      else if (event.type === "click" && (name === "calculator_pdf_clicked" || control.hasAttribute("data-vat") || control.id === "shareBtn")) {
+        track("calculator_started",true);
+        if (name === "calculator_pdf_clicked") track(name,false);
+      }
+    }
+    document.addEventListener("input",start,true);
+    document.addEventListener("change",start,true);
+    document.addEventListener("click",click,true);
+    document.addEventListener("auxclick",click,true);
+  } catch (_) {}
+})();
+</script>
+<script>
 (function(){
   "use strict";
   var DEFAULTS = {firma:"",metry:"64",obrzezaMb:"32",kostka:"68",marza:"18",ukladanie:"115",podbudowa:"45",obrzeza:"38",korytowanie:"0",obrzezaMaterial:"0",dojazd:"0",vat:23};
@@ -413,6 +503,9 @@
     add("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
     return new Blob(blocks,{type:"application/pdf"});
   }
+  function trackPdf(name){
+    try { if (window.quoteGoCalculatorAnalytics) window.quoteGoCalculatorAnalytics.track(name,false); } catch (_) {}
+  }
   function showPdfHelp(ua){
     el("printBtn").setAttribute("aria-expanded", "true");
     el("openPdfChrome").hidden = !/Android/i.test(ua);
@@ -426,11 +519,14 @@
     var ua = navigator.userAgent || "";
     var embedded = /FBAN\/|FBAV\/|FB_IAB\/|\bMessenger\b|\bInstagram\b|;\s*wv\b/i.test(ua);
     if (embedded || typeof URL.createObjectURL !== "function" || !("download" in document.createElement("a"))) {
+      trackPdf("calculator_pdf_blocked");
       showPdfHelp(ua);
       return;
     }
     try {
-      var url = URL.createObjectURL(quotePdf(quote));
+      var pdf = quotePdf(quote);
+      trackPdf("calculator_pdf_generated");
+      var url = URL.createObjectURL(pdf);
       var link = document.createElement("a");
       link.href = url;
       link.download = "Wycena-kostka-brukowa-" + (el("data").value || todayLocal()) + ".pdf";
@@ -438,6 +534,7 @@
       try { link.click(); }
       finally { link.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },60000); }
     } catch (error) {
+      trackPdf("calculator_pdf_error");
       el("pdfError").textContent = "Nie udało się pobrać PDF. Spróbuj ponownie albo wydrukuj stronę z menu przeglądarki.";
       el("pdfError").hidden = false;
     }
@@ -465,29 +562,6 @@
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9f43d0d974c02b9cabaa3e88415da"}'></script>
-<script>
-/* Anonymous calculator button clicks; never delay printing or opening Google Play. */
-(() => {
-  const endpoint = "https://clqeibngdznayvwdernj.supabase.co/rest/v1/demo_quote_events";
-  const publishableKey = "sb_publishable_2ux3pLbbbW5xYqeCQaYFKA_J5JMDolY";
-  function recordCalculatorClick(event) {
-    if (!event.isTrusted || (event.type === "auxclick" ? event.button !== 1 : event.button !== 0)) return;
-    const control = event.target instanceof Element ? event.target.closest("[data-calculator-click]") : null;
-    const name = control?.dataset.calculatorClick;
-    if (name !== "calculator_pdf_clicked" && name !== "calculator_play_clicked") return;
-    if (name === "calculator_pdf_clicked" && (event.type !== "click" || control.disabled)) return;
-    try {
-      fetch(endpoint, {
-        method: "POST",
-        headers: { apikey: publishableKey, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify({ event: name }),
-        credentials: "omit", referrerPolicy: "no-referrer", keepalive: true
-      }).catch(() => {});
-    } catch (_) { /* Do not interrupt the calculator. */ }
-  }
-  document.addEventListener("click", recordCalculatorClick, true);
-  document.addEventListener("auxclick", recordCalculatorClick, true);
-})();
-</script>
+
 </body>
 </html>
