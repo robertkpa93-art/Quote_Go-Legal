@@ -189,18 +189,17 @@
     <p id="numberError" class="input-error" role="status" hidden></p>
     <div class="actions">
       <button type="button" class="primary" id="printBtn" data-calculator-click="calculator_pdf_clicked" aria-controls="pdfHelp" aria-expanded="false">Pobierz PDF</button>
-      <p class="pdf-hint" id="pdfRelayNotice" hidden>W tej przeglądarce plik jest pobierany przez serwer QuoteGo.</p>
+      <p class="pdf-hint" id="pdfRelayNotice" hidden>W Messengerze użyj zapisu pliku lub otwórz tę samą wycenę w przeglądarce.</p>
       <div id="pdfHelp" class="pdf-help" hidden>
         <p id="fileStatus" role="status"></p>
         <details id="chromeHelp" hidden>
-          <summary>Nie ma pliku?</summary>
-          <button type="button" class="pdf-link" id="chromePdf">Otwórz w Chrome</button>
-          <small>Wycena, wraz z wpisanymi danymi klienta, otworzy się w Chrome. Kliknij tam „Pobierz PDF”.</small>
+          <summary>Nie możesz zapisać?</summary>
+          <button type="button" class="pdf-link" id="chromePdf">Otwórz w przeglądarce</button>
+          <small>Kliknij „Pobierz PDF” po otwarciu wyceny w przeglądarce.</small>
         </details>
         <div class="pdf-head"><strong>Podgląd wyceny</strong><button type="button" class="pdf-link" id="zoomPreview" aria-pressed="false">Powiększ</button></div>
         <div class="preview-scroll"><img id="pdfPreview" alt="Podgląd wyceny PDF"></div>
       </div>
-      <iframe hidden title="Pobieranie wyceny PDF" name="quotePdfDownload"></iframe>
       <p id="pdfError" class="input-error" role="status" hidden></p>
       <button type="button" class="secondary" id="shareBtn">Wyślij / kopiuj wycenę jako tekst</button>
       <a class="btn" data-calculator-click="calculator_play_clicked" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl&amp;referrer=utm_source%3Dquotegoapp%26utm_medium%3Dkalkulator-brukarza" target="_blank" rel="noopener">Prowadź zlecenie dalej w QuoteGo</a>
@@ -374,10 +373,9 @@
   var currentFile = null;
   var ua = navigator.userAgent || "";
   var embedded = /FBAN\/|FBAV\/|FB_IAB\/|\bMessenger\b|\bInstagram\b|;\s*wv\b/i.test(ua);
-  var siteHost = /^(?:www\.)?quotegoapp\.pl$|(?:^|\.)quotego\.pages\.dev$/i.test(location.hostname);
-  var relayDownload = embedded && siteHost;
-  el("pdfRelayNotice").hidden = !relayDownload;
-  if (relayDownload) el("printBtn").setAttribute("aria-describedby","pdfRelayNotice");
+  var handoff = embedded && /^(?:www\.)?quotegoapp\.pl$|(?:^|\.)quotego\.pages\.dev$/i.test(location.hostname);
+  el("pdfRelayNotice").hidden = !handoff;
+  if (handoff) el("printBtn").setAttribute("aria-describedby","pdfRelayNotice");
   function calc(){
     currentFile = null;
     el("fileStatus").textContent = "";
@@ -602,37 +600,43 @@
     var bytes=new TextEncoder().encode(JSON.stringify(fields));
     if(bytes.length>18000) throw Error();
     var encoded=btoa(String.fromCharCode.apply(null,bytes)).replace(/\+/g,"-").replace(/\//g,"_");
-    return "https://www.quotegoapp.pl/kalkulator-brukarza.html#qg-pdf="+encoded;
+    return location.origin+"/kalkulator-brukarza#qg-pdf="+encoded;
+  }
+  function openQuoteInBrowser(file){
+    var url = transferUrl();
+    statusFor(file,"Po otwarciu wyceny kliknij „Pobierz PDF”.");
+    if (/Android/i.test(ua)) {
+      // Send a real calculator URL, not a POST-only download endpoint, to Android.
+      location.href="intent://"+url.slice(8)+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end";
+    } else {
+      window.open(url,"_blank","noopener,noreferrer");
+    }
   }
   el("chromePdf").addEventListener("click",function(){
     if(!currentFile) return;
-    try {
-      var url=transferUrl();
-      location.href="intent://"+url.slice(8)+"#Intent;scheme=https;package=com.android.chrome;end";
-    } catch(_){statusFor(currentFile,"Nie udało się otworzyć wyceny w Chrome.");}
+    try{openQuoteInBrowser(currentFile);}
+    catch(_){statusFor(currentFile,"Nie udało się otworzyć wyceny w przeglądarce.");}
   });
-  async function submitPdf(file) {
-    if (file.page.pdf.size > 800000) throw Error("PDF too large");
-    var bytes = new Uint8Array(await file.page.pdf.arrayBuffer());
-    if (file !== currentFile) return false;
-    var chunks = [];
-    for (var i = 0; i < bytes.length; i += 8192) {
-      chunks.push(String.fromCharCode.apply(null, bytes.subarray(i,i+8192)));
+  async function saveFromEmbedded(file){
+    var payload;
+    try {
+      if(typeof File==="function" && navigator.share && navigator.canShare) {
+        var candidate={files:[new File([file.page.pdf],file.name,{type:"application/pdf"})]};
+        if(navigator.canShare(candidate)) payload=candidate;
+      }
+    } catch(_){}
+    if (payload) {
+      try { await navigator.share(payload); return true; }
+      catch(error) {
+        if(error && error.name==="AbortError") return false;
+        if(file!==currentFile) return false;
+        statusFor(file,"Nie udało się otworzyć zapisu pliku. Spróbuj w przeglądarce.");
+        el("chromeHelp").open=true;
+        trackPdf("calculator_pdf_blocked");
+        return false;
+      }
     }
-    var form = document.createElement("form");
-    form.method = "POST";
-    form.enctype = "text/plain";
-    form.action = "/pobierz-wycene-pdf";
-    form.target = "quotePdfDownload";
-    form.hidden = true;
-    var field = document.createElement("input");
-    field.type = "hidden";
-    field.name = "pdf";
-    field.value = btoa(chunks.join("")).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-    form.appendChild(field);
-    document.body.appendChild(form);
-    try { form.submit(); }
-    finally { setTimeout(function(){ form.remove(); },1000); }
+    openQuoteInBrowser(file);
     return true;
   }
   function downloadLocal(file) {
@@ -660,15 +664,16 @@
     }
     var name="Wycena-kostka-brukowa-"+(el("data").value||todayLocal())+".pdf";
     var file=currentFile={page:page,name:name};
-    el("chromeHelp").hidden=!(embedded && /Android/i.test(ua) && /^(?:www\.)?quotegoapp\.pl$/.test(location.hostname));
+    el("chromeHelp").hidden=!handoff;
     zoomPreview(false);
     el("pdfPreview").src=page.image;
     el("printBtn").setAttribute("aria-expanded","true");
     el("pdfHelp").hidden=false;
     try{
       el("printBtn").disabled=true;
-      var attempted=relayDownload ? await submitPdf(file) : downloadLocal(file);
+      var attempted=handoff ? await saveFromEmbedded(file) : downloadLocal(file);
       if (file!==currentFile) return;
+      if (!attempted && handoff) return;
       if (!attempted) throw Error("Download unavailable");
       trackPdf("calculator_pdf_generated");
     }catch(_){
