@@ -53,6 +53,10 @@
   footer a{color:#c9c2e8}
   .pdf-help{margin:0;padding:14px;border:1px solid #6f56a6;border-radius:12px;background:#231b3d;color:#fff}
   .pdf-help p{margin:0 0 10px}
+  .pdf-help textarea{width:100%;margin:8px 0;min-height:70px;color:#fff;background:#1a142b;border:1px solid #8271a5;border-radius:8px;padding:8px;font:inherit;box-sizing:border-box}
+  .pdf-help button{margin:0 0 8px}
+  #pdfImport{margin:0 0 14px}
+  @media print{#pdfImport{display:none!important}}
   .pdf-help a:not([hidden]){display:inline-block;margin-bottom:10px}
   .pdf-help [hidden]{display:none!important}
   .pdf-help small{display:block;color:#e3daf8;overflow-wrap:anywhere}
@@ -103,6 +107,14 @@
 
   <h1>Kalkulator wyceny kostki</h1>
   <p class="sub">Wpisz powierzchnię i swoje stawki. Gotowa wycena od razu, bez rejestracji. Stawki zapisują się na tym telefonie. Dane wyceny nie są wysyłane na serwer.</p>
+
+  <section id="pdfImport" class="pdf-help" aria-label="Przenieś wycenę" hidden>
+    <p><strong>Przenieś wycenę z Messengera</strong></p>
+    <button type="button" class="secondary" id="pastePdfQuote">Wklej skopiowaną wycenę</button>
+    <textarea id="pastePdfCode" aria-label="Wklej tutaj kod wyceny" placeholder="Wklej tutaj skopiowany kod wyceny" rows="2" maxlength="16000" hidden></textarea>
+    <button type="button" class="secondary" id="applyPdfQuote" hidden>Wczytaj wycenę</button>
+    <small id="pastePdfStatus" role="status"></small>
+  </section>
 
   <div class="card">
     <div class="print-head">
@@ -171,10 +183,14 @@
     <div class="actions">
       <button type="button" class="primary" id="printBtn" data-calculator-click="calculator_pdf_clicked" aria-controls="pdfHelp" aria-expanded="false">Pobierz / wydrukuj wycenę PDF</button>
       <div id="pdfHelp" class="pdf-help" tabindex="-1" hidden>
-        <p><strong>Otwórz w przeglądarce zewnętrznej, żeby pobrać PDF.</strong></p>
+        <p><strong>Ta przeglądarka nie pozwala zapisać PDF.</strong></p>
+        <p>Skopiuj wycenę, otwórz Chrome i wybierz „Wklej skopiowaną wycenę”. Wrócą wpisane dane, stawki i VAT.</p>
+        <button type="button" class="secondary" id="copyPdfQuote">Skopiuj wycenę do Chrome</button>
+        <textarea id="copyPdfCode" aria-label="Kod wyceny do ręcznego skopiowania" readonly hidden></textarea>
+        <small id="copyPdfStatus" role="status"></small>
         <a id="openPdfChrome" class="btn" href="intent://www.quotegoapp.pl/kalkulator-brukarza.html#Intent;scheme=https;package=com.android.chrome;end" hidden>Otwórz w Chrome (Android)</a>
-        <small>W menu aplikacji (⋯) wybierz „Otwórz w przeglądarce”. Jeśli nie ma takiej opcji, skopiuj adres: https://www.quotegoapp.pl/kalkulator-brukarza.html</small>
-        <small>Wpisane dane mogą się nie przenieść. Najlepiej otwórz kalkulator w przeglądarce przed wpisaniem wyceny.</small>
+        <small>W menu aplikacji (⋯) wybierz „Otwórz w przeglądarce”. Jeśli nie ma takiej opcji, skopiuj adres: <a id="pdfBrowserUrl" href="https://www.quotegoapp.pl/kalkulator-brukarza.html">https://www.quotegoapp.pl/kalkulator-brukarza.html</a></small>
+        <small>Dane przenosisz przez schowek telefonu, nie przez link.</small>
       </div>
       <p id="pdfError" class="input-error" role="status" hidden></p>
       <button type="button" class="secondary" id="shareBtn">Wyślij / kopiuj wycenę jako tekst</button>
@@ -255,8 +271,29 @@
       }).catch(function(){});
     } catch (_) { /* Analytics must never interrupt the calculator. */ }
   }
+  function browserHandoff(){
+    var safe = context || getContext();
+    var target = new URL("https://www.quotegoapp.pl/kalkulator-brukarza.html");
+    target.searchParams.set("przenies","1");
+    var source = safe.utm_source;
+    // Keep an explicit campaign source, including marked tests. Infer source only for
+    // recognised social browsers when no valid explicit source was provided.
+    if (!source || source === "other") {
+      source = ["facebook","messenger","instagram","tiktok"].indexOf(safe.traffic_source) >= 0
+        ? safe.traffic_source : null;
+    }
+    if (source) target.searchParams.set("utm_source",source);
+    if (safe.utm_medium && safe.utm_medium !== "other") target.searchParams.set("utm_medium",safe.utm_medium);
+    if (safe.utm_campaign && safe.utm_campaign !== "other") target.searchParams.set("utm_campaign",safe.utm_campaign);
+    return {
+      url:target.href,
+      intent:"intent://" + target.host + target.pathname + target.search +
+        "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+        encodeURIComponent(target.href) + ";end"
+    };
+  }
   // Narrow interface for the actual PDF path, not a second click handler.
-  window.quoteGoCalculatorAnalytics = {track:track};
+  window.quoteGoCalculatorAnalytics = {track:track,browserHandoff:browserHandoff};
   try {
     visitId=randomId(); context=getContext();
     track("calculator_opened",true);
@@ -293,8 +330,9 @@
   var lastText = "";
 
   function el(id){ return document.getElementById(id); }
-  function num(id){
-    var raw = String(el(id).value || "").trim();
+  function num(id){ return parseValue(el(id).value); }
+  function parseValue(value){
+    var raw = String(value || "").trim();
     if (!raw) return 0;
     // Akceptuj przecinek, kropkę i poprawnie pogrupowane tysiące, ale nie obcinaj liter ani symboli.
     if (!/^(?:(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.]\d*)?|[,.]\d+)$/.test(raw)) return NaN;
@@ -506,9 +544,85 @@
   function trackPdf(name){
     try { if (window.quoteGoCalculatorAnalytics) window.quoteGoCalculatorAnalytics.track(name,false); } catch (_) {}
   }
+  var transferPrefix = "QUOTEGO-WYCENA-1:";
+  function transferCode(){
+    var fields = ALL_IDS.map(function(id){return el(id).value;});
+    if (fields.some(function(value){return value.length > 2000;})) throw Error("Skróć nazwę firmy, klienta lub opis, żeby skopiować wycenę.");
+    var code = transferPrefix + JSON.stringify({fields:fields,vat:vatRate});
+    if (code.length > 16000) throw Error("Dane wyceny są zbyt długie, żeby je skopiować.");
+    return code;
+  }
+  function importCode(raw){
+    var value = raw.trim();
+    if (value.length > 16000 || !value.startsWith(transferPrefix)) return false;
+    var data;
+    try { data = JSON.parse(value.slice(transferPrefix.length)); } catch (_) { return false; }
+    if (!data || [23,8,0].indexOf(data.vat) === -1 || !Array.isArray(data.fields) ||
+        data.fields.length !== ALL_IDS.length || data.fields.some(function(field,i){
+          var id = ALL_IDS[i];
+          if (typeof field !== "string" || field.length > 2000) return true;
+          if (id === "data") return field !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(field);
+          return NUMBER_IDS.indexOf(id) !== -1 && !Number.isFinite(parseValue(field));
+        })) return false;
+    ALL_IDS.forEach(function(id,i){el(id).value=data.fields[i];});
+    vatRate=data.vat;
+    calc();
+    el("pastePdfCode").value="";
+    el("pastePdfCode").hidden=true;
+    el("applyPdfQuote").hidden=true;
+    el("pastePdfStatus").textContent="Wczytano wycenę. Możesz pobrać PDF bez ponownego wpisywania danych.";
+    el("printBtn").focus();
+    return true;
+  }
+  function manualCopy(code){
+    var field=el("copyPdfCode");
+    field.value=code;
+    field.hidden=false;
+    field.focus();
+    field.select();
+    el("copyPdfStatus").textContent="Wybierz „Kopiuj” w menu telefonu, potem otwórz Chrome.";
+  }
+  el("copyPdfQuote").addEventListener("click", function(){
+    el("copyPdfStatus").textContent="";
+    if (!calc()) return;
+    var code;
+    try { code=transferCode(); } catch(error) {el("copyPdfStatus").textContent=error.message;return;}
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {manualCopy(code);return;}
+    try {
+      navigator.clipboard.writeText(code).then(function(){
+        el("copyPdfCode").hidden=true;
+        el("copyPdfStatus").textContent="Skopiowano wycenę. Otwórz Chrome.";
+      },function(){manualCopy(code);});
+    } catch (_) {manualCopy(code);}
+  });
+  function manualPaste(){
+    el("pastePdfCode").hidden=false;
+    el("applyPdfQuote").hidden=false;
+    el("pastePdfCode").focus();
+    el("pastePdfStatus").textContent="Przytrzymaj pole i wybierz „Wklej”, a potem „Wczytaj wycenę”.";
+  }
+  el("pastePdfQuote").addEventListener("click",function(){
+    if (!navigator.clipboard || !navigator.clipboard.readText) {manualPaste();return;}
+    try {navigator.clipboard.readText().then(function(value){if (!importCode(value)) manualPaste();},manualPaste);}
+    catch (_) {manualPaste();}
+  });
+  el("applyPdfQuote").addEventListener("click",function(){
+    if (!importCode(el("pastePdfCode").value))
+      el("pastePdfStatus").textContent="To nie jest poprawny kod QuoteGo. Wróć do kalkulatora i skopiuj wycenę ponownie.";
+  });
+  if (new URLSearchParams(location.search).get("przenies") === "1") {
+    el("pdfImport").hidden=false;
+  }
+
   function showPdfHelp(ua){
     el("printBtn").setAttribute("aria-expanded", "true");
     el("openPdfChrome").hidden = !/Android/i.test(ua);
+    try {
+      var target = window.quoteGoCalculatorAnalytics.browserHandoff();
+      el("openPdfChrome").setAttribute("href",target.intent);
+      el("pdfBrowserUrl").setAttribute("href",target.url);
+      el("pdfBrowserUrl").textContent = target.url;
+    } catch (_) { /* Static, safe address still works if browser APIs are missing. */ }
     el("pdfHelp").hidden = false;
     el("pdfHelp").focus();
   }
@@ -519,6 +633,22 @@
     var ua = navigator.userAgent || "";
     var embedded = /FBAN\/|FBAV\/|FB_IAB\/|\bMessenger\b|\bInstagram\b|;\s*wv\b/i.test(ua);
     if (embedded || typeof URL.createObjectURL !== "function" || !("download" in document.createElement("a"))) {
+      if (typeof File==="function" && navigator.canShare && navigator.share) {
+        try {
+          if (navigator.canShare({files:[new File([], "Wycena.pdf", {type:"application/pdf"})]})) {
+            var name="Wycena-kostka-brukowa-" + (el("data").value || todayLocal()) + ".pdf";
+            var file=new File([quotePdf(quote)],name,{type:"application/pdf"});
+            var sharing=navigator.share({files:[file]});
+            trackPdf("calculator_pdf_generated");
+            Promise.resolve(sharing).catch(function(error){
+              if (error && error.name==="AbortError") return;
+              trackPdf("calculator_pdf_blocked");
+              showPdfHelp(ua);
+            });
+            return;
+          }
+        } catch (_) { /* Open Chrome without losing the filled form. */ }
+      }
       trackPdf("calculator_pdf_blocked");
       showPdfHelp(ua);
       return;
