@@ -5,8 +5,8 @@ const {webcrypto}=require("node:crypto");
 const path=require("path");
 const html=readFileSync(process.argv[2]||path.join(__dirname,"../kalkulator-brukarza.html"),"utf8");
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
-function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=false,relayError=false}={}){
- const events=[], downloads=[], posts=[], nodes=new Map(), listeners={}, storage=new Map();
+function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=false,shareFiles=false,shareError,hash=""}={}){
+ const events=[], downloads=[], posts=[], shared=[], navigations=[], nodes=new Map(), listeners={}, storage=new Map();
  class Element {
   constructor(id,attrs={}){this.id=id;this.attrs=attrs;this.dataset={};if(attrs["data-calculator-click"])this.dataset.calculatorClick=attrs["data-calculator-click"];this.value=attrs.value||"";this.type=attrs.type||"";this.textContent="";this.style={};this.hidden=/(?:\s|^)hidden(?:\s|$)/.test(attrs.markup||"");this.disabled=false;this.listeners={};}
   addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);}
@@ -32,18 +32,22 @@ function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=fal
   createElement(tag){
    if(tag==="a"){const el=new Element("download");el.download="";el.click=()=>downloads.push(el.download);return el;}
    if(tag==="input")return new Element("file");
-   if(tag==="form"){const form=new Element("form");form.appendChild=field=>form.field=field;form.submit=()=>{if(relayError)throw Error("blocked");posts.push({path:form.action,target:form.target,field:form.field.value});};return form;}
+   if(tag==="form"){const form=new Element("form");form.appendChild=field=>form.field=field;form.submit=()=>{posts.push({path:form.action,target:form.target,field:form.field.value});};return form;}
    if(tag==="canvas"){const el=new Element("canvas");el.getContext=()=>({fillRect(){},fillText(){},measureText:s=>({width:s.length*12})});el.toDataURL=()=>{if(failPdf)throw Error("test");return "data:image/jpeg;base64,AAECAw==";};return el;}
   }
  };
  const blobs=[];
  class TestURL extends URL {static createObjectURL(blob){blobs.push(blob);return "blob:test";}static revokeObjectURL(){}}
  const navigator={userAgent:ua};
+ if(shareFiles){
+   navigator.canShare=({files})=>files.every(f=>f.size>0 && f.type==="application/pdf");
+   navigator.share=({files})=>{shared.push(...files);return shareError?Promise.reject(shareError):Promise.resolve();};
+ }
  class TestFile extends Blob {constructor(parts,name, options){super(parts,options);this.name=name;}}
- const context={window:{},document,navigator,Element,crypto:webcrypto,location:{search,hostname:"www.quotegoapp.pl"},URLSearchParams,URL:TestURL,Blob,File:TestFile,TextEncoder,TextDecoder,btoa,Uint8Array,atob,setTimeout(){},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:(url,opts)=>{if(analyticsOffline)return Promise.reject(Error("offline"));events.push(JSON.parse(opts.body));return Promise.resolve({ok:true});}};
+ const context={window:{open:(...args)=>navigations.push(args)},document,navigator,Element,crypto:webcrypto,location:{search,hash,pathname:"/kalkulator-brukarza",hostname:"www.quotegoapp.pl",origin:"https://www.quotegoapp.pl"},history:{replaceState(){context.location.hash="";}},URLSearchParams,URL:TestURL,Blob,File:TestFile,TextEncoder,TextDecoder,btoa,Uint8Array,atob,setTimeout(){},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:(url,opts)=>{if(analyticsOffline)return Promise.reject(Error("offline"));events.push(JSON.parse(opts.body));return Promise.resolve({ok:true});}};
  vm.createContext(context);
  scripts.forEach(s=>vm.runInContext(s,context));
- return {events,downloads,posts,blobs,nodes,vat,play,location:context.location};
+ return {events,downloads,posts,shared,navigations,blobs,nodes,vat,play,location:context.location};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 (async()=>{
@@ -67,10 +71,9 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
  assert.deepEqual(x.events.map(e=>e.event),["calculator_opened","calculator_started","calculator_pdf_clicked","calculator_pdf_generated"]);
  assert.equal(x.events[0].traffic_source,"messenger");assert.equal(x.events[0].device_type,"mobile");assert.equal(x.nodes.get("pdfHelp").hidden,false);
  assert.match(x.nodes.get("pdfPreview").src,/^data:image\/jpeg;base64,/);
- assert.equal(x.downloads.length,0);assert.equal(x.posts.length,1);
- assert.equal(x.posts[0].path,"/pobierz-wycene-pdf");assert.equal(x.posts[0].target,"quotePdfDownload");
- assert.match(Buffer.from(x.posts[0].field,"base64url").toString("utf8"),/^%PDF-1\.4/);
- assert.equal(x.nodes.get("fileStatus").textContent,"");
+ assert.equal(x.downloads.length,0);assert.equal(x.posts.length,0);
+ assert.match(x.location.href,/^intent:\/\/www\.quotegoapp\.pl\/kalkulator-brukarza#qg-pdf=/);
+ assert.match(x.nodes.get("fileStatus").textContent,/Pobierz PDF/);
  assert.equal(x.nodes.get("chromeHelp").hidden,false);assert.equal(x.nodes.get("chromeHelp").open,false);
  assert.ok(["savePdf","sendPdf","copyPdf","downloadViaSite"].every(id=>!x.nodes.has(id)));
  const filled=harness({ua:messengerUA});
@@ -82,25 +85,40 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
  filled.nodes.get("chromePdf").fire("click");
  const transfer=filled.location.href.match(/#qg-pdf=([^#]+)#Intent;/)[1];
  assert.deepEqual(JSON.parse(Buffer.from(transfer,"base64url").toString()),[8,...Object.values(fields)]);
+ const fallback=decodeURIComponent(filled.location.href.match(/S\.browser_fallback_url=([^;]+)/)[1]);
+ assert.equal(fallback,"https://www.quotegoapp.pl/kalkulator-brukarza#qg-pdf="+transfer);
+ const landed=harness({hash:new URL(fallback).hash});
+ assert.equal(landed.location.hash,"");
+ for(const [id,value] of Object.entries(fields))assert.equal(landed.nodes.get(id).value,value);
+ assert.equal(landed.nodes.get("brutto").textContent,filled.nodes.get("brutto").textContent);
+ landed.nodes.get("printBtn").fire("click");
+ assert.equal(landed.downloads.length,1);
+ assert.match((await landed.blobs[0].text()).slice(0,8),/^%PDF/);
  assert.equal(filled.nodes.get("pdfHelp").hidden,false);
  assert.ok(!JSON.stringify(filled.events).includes("Taras"));
  filled.nodes.get("zoomPreview").fire("click");
  assert.equal(filled.nodes.get("pdfPreview").className,"zoom");
  filled.nodes.get("metry").fire("input");
  assert.equal(filled.nodes.get("pdfHelp").hidden,true);
- const rejected=harness({ua:messengerUA,relayError:true});
- rejected.nodes.get("printBtn").fire("click");
- await settle();
+ const native=harness({ua:messengerUA,shareFiles:true});
+ native.nodes.get("printBtn").fire("click"); await settle();
+ assert.equal(native.shared.length,1);assert.equal(native.location.href,undefined);
+ assert.equal((await native.shared[0].text()).slice(0,8),"%PDF-1.4");
+ const rejected=harness({ua:messengerUA,shareFiles:true,shareError:Error("not allowed")});
+ rejected.nodes.get("printBtn").fire("click");await settle();
  assert.equal(rejected.nodes.get("pdfHelp").hidden,false);
  assert.equal(rejected.nodes.get("printBtn").disabled,false);
+ assert.equal(rejected.nodes.get("chromeHelp").open,true);
  assert.match(rejected.nodes.get("fileStatus").textContent,/Nie udało/);
  assert.equal(rejected.events.at(-1).event,"calculator_pdf_blocked");
- const edited=harness({ua:messengerUA});
- edited.nodes.get("printBtn").fire("click");
- edited.nodes.get("metry").fire("input");
- await settle();
- assert.equal(edited.posts.length,0);
- assert.equal(edited.nodes.get("pdfHelp").hidden,true);
+ const canceled=harness({ua:messengerUA,shareFiles:true,shareError:{name:"AbortError"}});
+ canceled.nodes.get("printBtn").fire("click");await settle();
+ assert.equal(canceled.location.href,undefined);
+ assert.ok(!canceled.events.some(e=>e.event==="calculator_pdf_blocked"));
+ const iphone=harness({ua:"Mozilla/5.0 (iPhone) [FBAN/Messenger]"});
+ iphone.nodes.get("printBtn").fire("click");await settle();
+ assert.match(iphone.navigations[0][0],/^https:\/\/www\.quotegoapp\.pl\/kalkulator-brukarza#qg-pdf=/);
+ assert.equal(iphone.posts.length,0);
  x=harness({failPdf:true,search:"?utm_source=user%40example.com&utm_campaign=user%40example.com"});
  x.nodes.get("printBtn").fire("click");
  assert.deepEqual(x.events.map(e=>e.event),["calculator_opened","calculator_started","calculator_pdf_clicked","calculator_pdf_error"]);
