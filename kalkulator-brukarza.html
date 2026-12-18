@@ -55,6 +55,8 @@
   .pdf-help p{margin:0 0 10px}
   .pdf-help textarea{width:100%;margin:8px 0;min-height:70px;color:#fff;background:#1a142b;border:1px solid #8271a5;border-radius:8px;padding:8px;font:inherit;box-sizing:border-box}
   .pdf-help button{margin:0 0 8px}
+  #pdfImport{margin:0 0 14px}
+  @media print{#pdfImport{display:none!important}}
   .pdf-help a:not([hidden]){display:inline-block;margin-bottom:10px}
   .pdf-help [hidden]{display:none!important}
   .pdf-help small{display:block;color:#e3daf8;overflow-wrap:anywhere}
@@ -105,6 +107,14 @@
 
   <h1>Kalkulator wyceny kostki</h1>
   <p class="sub">Wpisz powierzchnię i swoje stawki. Gotowa wycena od razu, bez rejestracji. Stawki zapisują się na tym telefonie. Dane wyceny nie są wysyłane na serwer.</p>
+
+  <section id="pdfImport" class="pdf-help" aria-label="Przenieś wycenę" hidden>
+    <p><strong>Przenieś wycenę z Messengera</strong></p>
+    <button type="button" class="secondary" id="pastePdfQuote">Wklej skopiowaną wycenę</button>
+    <textarea id="pastePdfCode" aria-label="Wklej tutaj kod wyceny" placeholder="Wklej tutaj skopiowany kod wyceny" rows="2" maxlength="16000" hidden></textarea>
+    <button type="button" class="secondary" id="applyPdfQuote" hidden>Wczytaj wycenę</button>
+    <small id="pastePdfStatus" role="status"></small>
+  </section>
 
   <div class="card">
     <div class="print-head">
@@ -183,13 +193,6 @@
         <small>Dane przenosisz przez schowek telefonu, nie przez link.</small>
       </div>
       <p id="pdfError" class="input-error" role="status" hidden></p>
-      <section id="pdfImport" class="pdf-help" aria-label="Przenieś wycenę" hidden>
-        <p><strong>Przenieś wycenę z Messengera</strong></p>
-        <button type="button" class="secondary" id="pastePdfQuote">Wklej skopiowaną wycenę</button>
-        <textarea id="pastePdfCode" aria-label="Wklej tutaj kod wyceny" placeholder="Wklej tutaj skopiowany kod wyceny" rows="2" maxlength="16000" hidden></textarea>
-        <button type="button" class="secondary" id="applyPdfQuote" hidden>Wczytaj wycenę</button>
-        <small id="pastePdfStatus" role="status"></small>
-      </section>
       <button type="button" class="secondary" id="shareBtn">Wyślij / kopiuj wycenę jako tekst</button>
       <a class="btn" data-calculator-click="calculator_play_clicked" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl&amp;referrer=utm_source%3Dquotegoapp%26utm_medium%3Dkalkulator-brukarza" target="_blank" rel="noopener">Pełna wycena, zlecenie i rozliczenie — QuoteGo na Androida</a>
       <button type="button" class="reset" id="resetBtn">Przywróć stawki startowe</button>
@@ -609,7 +612,6 @@
   });
   if (new URLSearchParams(location.search).get("przenies") === "1") {
     el("pdfImport").hidden=false;
-    el("printBtn").insertAdjacentElement("beforebegin",el("pdfImport"));
   }
 
   function showPdfHelp(ua){
