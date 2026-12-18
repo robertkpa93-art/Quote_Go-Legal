@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalkulator wyceny kostki brukowej — bez rejestracji | QuoteGo</title>
 <meta name="description" content="Darmowy kalkulator wyceny kostki brukowej dla brukarza: powierzchnia, obrzeża, własne stawki, narzut i VAT. Gotowa wycena od razu, wydruk do PDF, bez rejestracji.">
-<link rel="canonical" href="https://www.quotegoapp.pl/kalkulator-brukarza.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="Kalkulator wyceny kostki brukowej — QuoteGo">
 <meta property="og:description" content="Wpisz metry i swoje stawki. Wycena liczy się sama, bez rejestracji. Wydrukuj PDF dla klienta.">
-<meta property="og:url" content="https://www.quotegoapp.pl/kalkulator-brukarza.html">
 <style>
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -103,7 +101,7 @@
     <a class="home" href="/#demo">Demo aplikacji</a>
   </header>
 
-  <h1>Kalkulator wyceny kostki</h1>
+  <h1>Kalkulator wyceny kostki</h1><p role="note">WERSJA TESTOWA PDF. Wpisz wyłącznie fikcyjne dane. Zmień metraż, kliknij „Pobierz / wydrukuj wycenę PDF”, a przy podglądzie „Pobierz plik PDF przez QuoteGo”.</p>
   <p class="sub">Wpisz powierzchnię i swoje stawki. Gotowa wycena od razu, bez rejestracji. Stawki zapisują się na tym telefonie. Dane wyceny nie są wysyłane na serwer.</p>
 
 
@@ -176,6 +174,10 @@
       <div id="pdfHelp" class="pdf-help" tabindex="-1" hidden>
         <p><strong>Podgląd wyceny</strong></p>
         <p>Jeśli nie możesz zapisać PDF, przytrzymaj obraz i wybierz zapis obrazu (JPG), jeśli jest dostępny. Możesz też zrobić zrzut ekranu.</p>
+        <p>Jeśli Messenger blokuje zapis, spróbuj pobrać plik przez stronę QuoteGo. Gotowy PDF przejdzie przez serwer tylko na czas pobrania.</p>
+        <button type="button" class="primary" id="downloadViaSite">Pobierz plik PDF przez QuoteGo</button>
+        <p id="downloadViaSiteStatus" role="status" hidden></p>
+        <iframe hidden title="Pobieranie wyceny PDF" name="quotePdfDownload"></iframe>
         <button type="button" class="secondary" id="zoomPreview">Powiększ</button>
         <div class="preview-scroll"><img id="pdfPreview" alt="Wycena w formacie JPG"></div>
       </div>
@@ -198,6 +200,7 @@
 /* calculator-analytics-v2: one random visit ID per document, no cookies or browser storage. */
 (function(){
   "use strict";
+  if (location.hostname && /(?:^|\.)quotego\.pages\.dev$/i.test(location.hostname)) return;
   var endpoint = "https://clqeibngdznayvwdernj.supabase.co/rest/v1/demo_quote_events";
   var publishableKey = "sb_publishable_2ux3pLbbbW5xYqeCQaYFKA_J5JMDolY";
   var visitId, context;
@@ -332,9 +335,11 @@
     });
   }
 
-  var previewVersion = 0;
+  var previewVersion = 0, previewPdf = null;
   function calc(){
     previewVersion++;
+    previewPdf = null;
+    el("downloadViaSiteStatus").hidden = true;
     el("pdfHelp").hidden = true;
     el("pdfPreview").removeAttribute("src");
     el("printBtn").setAttribute("aria-expanded","false");
@@ -523,6 +528,40 @@
   el("zoomPreview").addEventListener("click",function(){
     zoomPreview(el("pdfPreview").className !== "zoom");
   });
+  el("downloadViaSite").addEventListener("click", async function(){
+    if (!previewPdf || this.disabled) return;
+    var file = previewPdf, version = previewVersion;
+    var status = el("downloadViaSiteStatus");
+    this.disabled = true;
+    try {
+      if (file.size > 800000) throw Error("PDF too large");
+      var bytes = new Uint8Array(await file.arrayBuffer());
+      if (version !== previewVersion) return;
+      var chunks = [];
+      for (var i = 0; i < bytes.length; i += 8192) {
+        chunks.push(String.fromCharCode.apply(null, bytes.subarray(i,i+8192)));
+      }
+      var form = document.createElement("form");
+      form.method = "POST";
+      form.enctype = "text/plain";
+      form.action = "/pobierz-wycene-pdf";
+      form.target = "quotePdfDownload";
+      form.hidden = true;
+      var field = document.createElement("input");
+      field.type = "hidden";
+      field.name = "pdf";
+      field.value = btoa(chunks.join("")).split("+").join("-").split("/").join("_").split("=")[0];
+      form.appendChild(field);
+      document.body.appendChild(form);
+      try { form.submit(); }
+      finally { setTimeout(function(){ form.remove(); },1000); }
+      status.textContent = "Sprawdź pobrane pliki. Jeżeli plik się nie pojawił, przeglądarka mogła zablokować zapis. Wycena nadal jest tutaj.";
+      status.hidden = false;
+    } catch (error) {
+      status.textContent = "Nie udało się rozpocząć pobierania. Wycena nadal jest tutaj.";
+      status.hidden = false;
+    } finally { this.disabled = false; }
+  });
   el("printBtn").addEventListener("click", function(){
     var quote = calc();
     if (!quote) return;
@@ -532,6 +571,7 @@
     var version = previewVersion, page;
     function preview(){
       if (!page || version !== previewVersion) return;
+      previewPdf = page.pdf;
       zoomPreview(false);
       el("pdfPreview").src = page.image;
       el("printBtn").setAttribute("aria-expanded","true");
@@ -598,7 +638,6 @@
   calc();
 })();
 </script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9f43d0d974c02b9cabaa3e88415da"}'></script>
 
 </body>
 </html>
