@@ -5,10 +5,10 @@ const {webcrypto}=require("node:crypto");
 const path=require("path");
 const html=readFileSync(process.argv[2]||path.join(__dirname,"../kalkulator-brukarza.html"),"utf8");
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
-function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=false,shareFiles=false,shareError=undefined}={}){
- const events=[], downloads=[], shared=[], nodes=new Map(), listeners={}, storage=new Map();
+function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=false,relayError=false}={}){
+ const events=[], downloads=[], posts=[], nodes=new Map(), listeners={}, storage=new Map();
  class Element {
-  constructor(id,attrs={}){this.id=id;this.attrs=attrs;this.dataset={};if(attrs["data-calculator-click"])this.dataset.calculatorClick=attrs["data-calculator-click"];this.value=attrs.value||"";this.type=attrs.type||"";this.textContent="";this.style={};this.hidden=false;this.disabled=false;this.listeners={};}
+  constructor(id,attrs={}){this.id=id;this.attrs=attrs;this.dataset={};if(attrs["data-calculator-click"])this.dataset.calculatorClick=attrs["data-calculator-click"];this.value=attrs.value||"";this.type=attrs.type||"";this.textContent="";this.style={};this.hidden=/(?:\s|^)hidden(?:\s|$)/.test(attrs.markup||"");this.disabled=false;this.listeners={};}
   addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);}
   getAttribute(k){return this.attrs[k];}
   setAttribute(k,v){this.attrs[k]=v;}
@@ -21,6 +21,7 @@ function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=fal
  }
  for(const match of html.matchAll(/<([a-z]+)\b([^>]*\bid="([^"]+)"[^>]*)>/gi)){
   const attrs=Object.fromEntries([...match[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
+  attrs.markup=match[2];
   nodes.set(match[3],new Element(match[3],attrs));
  }
  const vat=[23,8,0].map(v=>new Element("vat"+v,{"data-vat":String(v)}));
@@ -30,22 +31,21 @@ function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=fal
   addEventListener:(type,fn)=>(listeners[type]??=[]).push(fn),body:{appendChild(){}},
   createElement(tag){
    if(tag==="a"){const el=new Element("download");el.download="";el.click=()=>downloads.push(el.download);return el;}
+   if(tag==="input")return new Element("file");
+   if(tag==="form"){const form=new Element("form");form.appendChild=field=>form.field=field;form.submit=()=>{if(relayError)throw Error("blocked");posts.push({path:form.action,target:form.target,field:form.field.value});};return form;}
    if(tag==="canvas"){const el=new Element("canvas");el.getContext=()=>({fillRect(){},fillText(){},measureText:s=>({width:s.length*12})});el.toDataURL=()=>{if(failPdf)throw Error("test");return "data:image/jpeg;base64,AAECAw==";};return el;}
   }
  };
  const blobs=[];
  class TestURL extends URL {static createObjectURL(blob){blobs.push(blob);return "blob:test";}static revokeObjectURL(){}}
  const navigator={userAgent:ua};
- if(shareFiles){
-   navigator.canShare=({files})=>files.every(f=>f.size>0 && f.type==="application/pdf");
-   navigator.share=({files})=>{shared.push(...files);return shareError?Promise.reject(shareError):Promise.resolve();};
- }
  class TestFile extends Blob {constructor(parts,name, options){super(parts,options);this.name=name;}}
  const context={window:{},document,navigator,Element,crypto:webcrypto,location:{search,hostname:"www.quotegoapp.pl"},URLSearchParams,URL:TestURL,Blob,File:TestFile,TextEncoder,TextDecoder,btoa,Uint8Array,atob,setTimeout(){},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:(url,opts)=>{if(analyticsOffline)return Promise.reject(Error("offline"));events.push(JSON.parse(opts.body));return Promise.resolve({ok:true});}};
  vm.createContext(context);
  scripts.forEach(s=>vm.runInContext(s,context));
- return {events,downloads,shared,blobs,nodes,vat,play};
+ return {events,downloads,posts,blobs,nodes,vat,play,location:context.location};
 }
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
 (async()=>{
  let x=harness({search:"?utm_source=facebook&utm_medium=paid_social&utm_campaign=kalkulator_brukarza"});
  const amount=()=>x.nodes.get("brutto").textContent.replace(/[\u00a0\u202f]/g," ");
@@ -59,38 +59,48 @@ function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=fal
  assert.ok(x.events.every(e=>e.traffic_source==="facebook"&&e.utm_campaign==="kalkulator_brukarza"));
  assert.ok(!JSON.stringify(x.events).includes("Private customer"));
  assert.equal(x.downloads.length,1);assert.equal((await x.blobs[0].text()).slice(0,8),"%PDF-1.4");assert.equal(amount(),"20 407,37 zł");
- x=harness({ua:"Mozilla/5.0 (Android 15; Mobile) [FBAN/Messenger;FBAV/123;]"});
+ const messengerUA = "Mozilla/5.0 (Android 15; Mobile) [FBAN/Messenger;FBAV/123;]";
+ x=harness({ua:messengerUA});
+ assert.equal(x.nodes.get("pdfRelayNotice").hidden,false);
  x.nodes.get("printBtn").fire("click");
+ await settle();
  assert.deepEqual(x.events.map(e=>e.event),["calculator_opened","calculator_started","calculator_pdf_clicked","calculator_pdf_generated"]);
  assert.equal(x.events[0].traffic_source,"messenger");assert.equal(x.events[0].device_type,"mobile");assert.equal(x.nodes.get("pdfHelp").hidden,false);
- const messengerUA = "Mozilla/5.0 (Android 15; Mobile) [FBAN/Messenger;FBAV/123;]";
  assert.match(x.nodes.get("pdfPreview").src,/^data:image\/jpeg;base64,/);
- assert.equal(x.downloads.length,1);assert.match(x.downloads[0],/\.pdf$/);assert.equal(x.blobs[0].type,"application/octet-stream");assert.equal((await x.blobs[0].text()).slice(0,8),"%PDF-1.4");
+ assert.equal(x.downloads.length,0);assert.equal(x.posts.length,1);
+ assert.equal(x.posts[0].path,"/pobierz-wycene-pdf");assert.equal(x.posts[0].target,"quotePdfDownload");
+ assert.match(Buffer.from(x.posts[0].field,"base64url").toString("utf8"),/^%PDF-1\.4/);
+ assert.equal(x.nodes.get("fileStatus").textContent,"");
+ assert.equal(x.nodes.get("chromeHelp").hidden,false);assert.equal(x.nodes.get("chromeHelp").open,false);
+ assert.ok(["savePdf","sendPdf","copyPdf","downloadViaSite"].every(id=>!x.nodes.has(id)));
  const filled=harness({ua:messengerUA});
  const fields={firma:"Łąka sp. z o.o.",klient:"Jan Źdźbło",zakres:"Taras",data:"2026-12-18",metry:"79,5",obrzezaMb:"26",kostka:"71,5",marza:"17,3",ukladanie:"91",podbudowa:"40",obrzeza:"32",korytowanie:"23",obrzezaMaterial:"9",dojazd:"100"};
  Object.entries(fields).forEach(([id,value])=>filled.nodes.get(id).value=value);
  filled.vat[1].fire("click");
  filled.nodes.get("printBtn").fire("click");
+ await settle();
+ filled.nodes.get("chromePdf").fire("click");
+ const transfer=filled.location.href.match(/#qg-pdf=([^#]+)#Intent;/)[1];
+ assert.deepEqual(JSON.parse(Buffer.from(transfer,"base64url").toString()),[8,...Object.values(fields)]);
  assert.equal(filled.nodes.get("pdfHelp").hidden,false);
  assert.ok(!JSON.stringify(filled.events).includes("Taras"));
  filled.nodes.get("zoomPreview").fire("click");
  assert.equal(filled.nodes.get("pdfPreview").className,"zoom");
  filled.nodes.get("metry").fire("input");
  assert.equal(filled.nodes.get("pdfHelp").hidden,true);
- const nativeShare=harness({ua:messengerUA,shareFiles:true});
- nativeShare.nodes.get("printBtn").fire("click");
- assert.equal(nativeShare.shared.length,0);
- nativeShare.nodes.get("sendPdf").fire("click");
- assert.equal(nativeShare.shared.length,1);
- assert.equal(nativeShare.downloads.length,1);
- assert.equal((await nativeShare.shared[0].text()).slice(0,8),"%PDF-1.4");
- assert.equal(nativeShare.events.at(-1).event,"calculator_pdf_generated");
- const rejected=harness({ua:messengerUA,shareFiles:true,shareError:Error("not allowed")});
+ const rejected=harness({ua:messengerUA,relayError:true});
  rejected.nodes.get("printBtn").fire("click");
- rejected.nodes.get("sendPdf").fire("click");
- await new Promise(resolve=>setImmediate(resolve));
+ await settle();
  assert.equal(rejected.nodes.get("pdfHelp").hidden,false);
+ assert.equal(rejected.nodes.get("printBtn").disabled,false);
+ assert.match(rejected.nodes.get("fileStatus").textContent,/Nie udało/);
  assert.equal(rejected.events.at(-1).event,"calculator_pdf_blocked");
+ const edited=harness({ua:messengerUA});
+ edited.nodes.get("printBtn").fire("click");
+ edited.nodes.get("metry").fire("input");
+ await settle();
+ assert.equal(edited.posts.length,0);
+ assert.equal(edited.nodes.get("pdfHelp").hidden,true);
  x=harness({failPdf:true,search:"?utm_source=user%40example.com&utm_campaign=user%40example.com"});
  x.nodes.get("printBtn").fire("click");
  assert.deepEqual(x.events.map(e=>e.event),["calculator_opened","calculator_started","calculator_pdf_clicked","calculator_pdf_error"]);
