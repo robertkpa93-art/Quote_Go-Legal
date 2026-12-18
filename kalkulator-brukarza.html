@@ -56,7 +56,8 @@
   #pdfPreview{display:block;width:100%;height:auto}
   #pdfPreview.zoom{width:850px;max-width:none}
   .preview-scroll{overflow:auto}
-  .pdf-help [hidden]{display:none!important}
+  [hidden]{display:none!important}
+  .pdf-help button{width:100%;margin-bottom:10px}
   .pdf-help small{display:block;color:#e3daf8;overflow-wrap:anywhere}
   .print-head,.print-sign,.print-only{display:none}
   .print-foot{display:none}
@@ -172,10 +173,17 @@
     </table>
 
     <div class="actions">
-      <button type="button" class="primary" id="printBtn" data-calculator-click="calculator_pdf_clicked" aria-controls="pdfHelp" aria-expanded="false">Pobierz / wydrukuj wycenę PDF</button>
+      <button type="button" class="primary" id="printBtn" data-calculator-click="calculator_pdf_clicked" aria-controls="pdfHelp" aria-expanded="false">Pobierz PDF</button>
       <div id="pdfHelp" class="pdf-help" tabindex="-1" hidden>
+        <p id="fileStatus" role="status"></p>
+        <button type="button" class="primary" id="savePdf" hidden>Zapisz PDF jako…</button>
+        <button type="button" class="secondary" id="sendPdf" hidden>Udostępnij plik PDF</button>
+        <div id="chromeHelp" hidden>
+          <button type="button" class="primary" id="chromePdf">Otwórz wycenę w Chrome</button>
+          <small>W Chrome kliknij „Pobierz PDF”. Adres przenosi dane wyceny, w tym dane klienta. Nie udostępniaj go innym.</small>
+          <button type="button" class="secondary" id="copyPdf" hidden>Kopiuj adres do Chrome</button>
+        </div>
         <p><strong>Podgląd wyceny</strong></p>
-        <p>Jeśli nie możesz zapisać PDF, przytrzymaj obraz i wybierz zapis obrazu (JPG), jeśli jest dostępny. Możesz też zrobić zrzut ekranu.</p>
         <button type="button" class="secondary" id="zoomPreview">Powiększ</button>
         <div class="preview-scroll"><img id="pdfPreview" alt="Wycena w formacie JPG"></div>
       </div>
@@ -332,9 +340,9 @@
     });
   }
 
-  var previewVersion = 0;
+  var currentFile = null;
   function calc(){
-    previewVersion++;
+    currentFile = null;
     el("pdfHelp").hidden = true;
     el("pdfPreview").removeAttribute("src");
     el("printBtn").setAttribute("aria-expanded","false");
@@ -408,6 +416,22 @@
     return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
   }
   loadRates();
+  // Restore a draft only from the URL fragment. Never use query parameters or persist imported rates.
+  if ((location.hash || "").indexOf("#qg-pdf=") === 0) {
+    var hash = location.hash.slice(8);
+    try {
+      history.replaceState(null,"",location.pathname + location.search);
+      if (hash.length > 24000) throw Error();
+      var draft = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0);})));
+      if (!Array.isArray(draft) || draft.length !== ALL_IDS.length+1 || [0,8,23].indexOf(draft[0])<0 ||
+          draft.slice(1).some(function(v){return typeof v!=="string";})) throw Error();
+      vatRate = draft[0];
+      ALL_IDS.forEach(function(id,i){el(id).value=draft[i+1];});
+    } catch (_) {
+      el("pdfError").textContent="Nie udało się przenieść wyceny. Sprawdź dane przed pobraniem.";
+      el("pdfError").hidden=false;
+    }
+  }
   if (!el("data").value) el("data").value = todayLocal();
   ALL_IDS.forEach(function(id){
     var field = el(id);
@@ -523,58 +547,102 @@
   el("zoomPreview").addEventListener("click",function(){
     zoomPreview(el("pdfPreview").className !== "zoom");
   });
-  el("printBtn").addEventListener("click", function(){
-    var quote = calc();
-    if (!quote) return;
-    el("pdfError").hidden = true;
-    var ua = navigator.userAgent || "";
-    var embedded = /FBAN\/|FBAV\/|FB_IAB\/|\bMessenger\b|\bInstagram\b|;\s*wv\b/i.test(ua);
-    var version = previewVersion, page;
-    function preview(){
-      if (!page || version !== previewVersion) return;
-      zoomPreview(false);
-      el("pdfPreview").src = page.image;
-      el("printBtn").setAttribute("aria-expanded","true");
-      el("pdfHelp").hidden = false;
-      el("pdfHelp").focus();
-      if (el("pdfHelp").scrollIntoView) el("pdfHelp").scrollIntoView({block:"start"});
-    }
+  function statusFor(file,message){
+    if (file===currentFile) el("fileStatus").textContent=message;
+  }
+  function transferUrl(){
+    var fields=[vatRate].concat(ALL_IDS.map(function(id){return el(id).value;}));
+    var bytes=new TextEncoder().encode(JSON.stringify(fields));
+    if(bytes.length>18000) throw Error();
+    var encoded=btoa(String.fromCharCode.apply(null,bytes)).replace(/\+/g,"-").replace(/\//g,"_");
+    return "https://www.quotegoapp.pl/kalkulator-brukarza.html#qg-pdf="+encoded;
+  }
+  el("chromePdf").addEventListener("click",function(){
+    if(!currentFile) return;
     try {
-      page = quotePdf(quote);
-      var name = "Wycena-kostka-brukowa-" + (el("data").value || todayLocal()) + ".pdf";
-      if (embedded || typeof URL.createObjectURL !== "function" || !("download" in document.createElement("a"))) {
-        try {
-          if (typeof File==="function" && navigator.canShare && navigator.share) {
-            var payload = {files:[new File([page.pdf],name,{type:"application/pdf"})]};
-            if (navigator.canShare(payload)) {
-              var sharing = navigator.share(payload);
-              trackPdf("calculator_pdf_generated");
-              Promise.resolve(sharing).catch(function(error){
-                if (!error || error.name !== "AbortError") trackPdf("calculator_pdf_blocked");
-                preview();
-              });
-              return;
-            }
-          }
-        } catch (_) { /* The host may reject file sharing synchronously. */ }
-        trackPdf("calculator_pdf_blocked");
-        preview();
-        return;
-      }
-      trackPdf("calculator_pdf_generated");
-      var url = URL.createObjectURL(page.pdf);
-      var link = document.createElement("a");
-      link.href = url;
-      link.download = name;
-      document.body.appendChild(link);
-      try { link.click(); }
-      finally { link.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },60000); }
-    } catch (error) {
-      preview();
-      trackPdf("calculator_pdf_error");
-      el("pdfError").textContent = "Nie udało się pobrać PDF. Spróbuj ponownie albo wydrukuj stronę z menu przeglądarki.";
-      el("pdfError").hidden = false;
+      var url=transferUrl();
+      el("copyPdf").hidden=!(navigator.clipboard && navigator.clipboard.writeText);
+      el("fileStatus").textContent="Jeśli Chrome się nie otworzy, skopiuj adres i wklej go w Chrome.";
+      location.href="intent://"+url.slice(8)+"#Intent;scheme=https;package=com.android.chrome;end";
+    } catch(_){el("fileStatus").textContent="Nie udało się otworzyć Chrome. Spróbuj udostępnić PDF.";}
+  });
+  el("copyPdf").addEventListener("click",async function(){
+    var file=currentFile;
+    if(!file) return;
+    try{
+      await navigator.clipboard.writeText(transferUrl());
+      statusFor(file,"Wklej adres w pasku Chrome. Po otwarciu usuń go ze schowka.");
+    }catch(_){statusFor(file,"Nie można skopiować adresu. Spróbuj udostępnić PDF.");}
+  });
+  el("sendPdf").addEventListener("click",async function(){
+    var file=currentFile;
+    if(!file || !file.payload) return;
+    try { await navigator.share(file.payload); }
+    catch(error){
+      if(error && error.name==="AbortError") return;
+      trackPdf("calculator_pdf_blocked");
+      statusFor(file,"Udostępnianie zablokowane. Otwórz wycenę w przeglądarce.");
     }
+  });
+  el("savePdf").addEventListener("click",async function(){
+    var file=currentFile;
+    if(!file) return;
+    try{
+      var handle=await window.showSaveFilePicker({suggestedName:file.name,types:[{description:"PDF",accept:{"application/pdf":[".pdf"]}}]});
+      var writer=await handle.createWritable();
+      await writer.write(file.page.pdf);
+      await writer.close();
+      statusFor(file,"Zapisano PDF.");
+    }catch(error){
+      if(error && error.name==="AbortError") return;
+      statusFor(file,"Nie udało się zapisać pliku. Spróbuj pobrać PDF w przeglądarce.");
+    }
+  });
+  el("printBtn").addEventListener("click", function(){
+    var quote=calc();
+    if(!quote) return;
+    el("pdfError").hidden=true;
+    var ua=navigator.userAgent||"";
+    var embedded=/FBAN\/|FBAV\/|FB_IAB\/|\bMessenger\b|\bInstagram\b|;\s*wv\b/i.test(ua);
+    var page;
+    try{page=quotePdf(quote);}
+    catch(_){
+      trackPdf("calculator_pdf_error");
+      el("pdfError").textContent="Nie udało się utworzyć PDF. Spróbuj ponownie.";
+      el("pdfError").hidden=false;
+      return;
+    }
+    var name="Wycena-kostka-brukowa-"+(el("data").value||todayLocal())+".pdf";
+    currentFile={page:page,name:name};
+    try {
+      if(typeof File==="function" && navigator.share){
+        var payload={files:[new File([page.pdf],name,{type:"application/pdf"})]};
+        if(!navigator.canShare || navigator.canShare(payload)) currentFile.payload=payload;
+      }
+    }catch(_){}
+    el("savePdf").hidden=typeof window.showSaveFilePicker!=="function";
+    el("sendPdf").hidden=!currentFile.payload;
+    el("chromeHelp").hidden=!(embedded && /Android/i.test(ua) && /^(www\.)?quotegoapp\.pl$/.test(location.hostname));
+    el("copyPdf").hidden=true;
+    var attempted=false;
+    try{
+      var link=document.createElement("a");
+      if("download" in link && typeof URL.createObjectURL==="function"){
+        // Force file handling rather than inline PDF viewers, preserving the original PDF bytes.
+        var url=URL.createObjectURL(page.pdf.slice(0,page.pdf.size,"application/octet-stream"));
+        link.href=url;
+        link.download=name;
+        document.body.appendChild(link);
+        try{link.click();attempted=true;}
+        finally{link.remove();setTimeout(function(){URL.revokeObjectURL(url);},60000);}
+      }
+    }catch(_){}
+    trackPdf(attempted?"calculator_pdf_generated":"calculator_pdf_blocked");
+    el("fileStatus").textContent=attempted?"Sprawdź folder Pobrane. Jeśli pliku tam nie ma, skorzystaj z opcji poniżej.":"Ta przeglądarka nie obsługuje pobierania. Wybierz inną opcję zapisu.";
+    zoomPreview(false);
+    el("pdfPreview").src=page.image;
+    el("printBtn").setAttribute("aria-expanded","true");
+    el("pdfHelp").hidden=false;
   });
   el("shareBtn").addEventListener("click", function(){
     if (!calc()) return;
@@ -596,6 +664,7 @@
     calc();
   });
   calc();
+  if (typeof draft!=="undefined" && Array.isArray(draft) && el("printBtn").scrollIntoView) el("printBtn").scrollIntoView({block:"center"});
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9f43d0d974c02b9cabaa3e88415da"}'></script>
