@@ -10,7 +10,7 @@ function fail(status, allow) {
   return new Response(null, {status, headers: {...privacy, ...(allow ? {Allow: "POST"} : {})}});
 }
 
-export async function onRequest({request}) {
+async function onRequest({request}) {
   if (!new URL(request.url).hostname.endsWith(".quotego.pages.dev")) return fail(404);
   if (request.method !== "POST") return fail(405, true);
   if (request.headers.get("Origin") !== new URL(request.url).origin) return fail(403);
@@ -47,3 +47,5 @@ export async function onRequest({request}) {
     return fail(400);
   }
 }
+
+export default { async fetch(request, env) { if (new URL(request.url).pathname === "/pobierz-wycene-pdf") return onRequest({request}); return env.ASSETS.fetch(request); } };
