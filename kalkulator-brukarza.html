@@ -824,7 +824,19 @@
       el("pdfRelayNotice").hidden=false;
     }
   }
-  if(restoredQuote) receiveQuote();
+  if(restoredQuote) {
+    // Defer the initial download until the new browser tab has finished navigating.
+    var initialDraft=transferUrl();
+    function startDownload(){
+      if (document.visibilityState==="hidden") return;
+      document.removeEventListener("visibilitychange",startDownload);
+      if (initialDraft===transferUrl() && !currentFile) receiveQuote();
+    }
+    window.addEventListener("load",function(){
+      document.addEventListener("visibilitychange",startDownload);
+      setTimeout(startDownload,150);
+    },{once:true});
+  }
   if(window.addEventListener) window.addEventListener("hashchange",function(){
     if(restoreTransferredQuote()){calc();receiveQuote();}
   });
