@@ -6,7 +6,7 @@ const path=require("path");
 const html=readFileSync(process.argv[2]||path.join(__dirname,"../kalkulator-brukarza.html"),"utf8");
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
 function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=false,shareFiles=false,shareError,hash=""}={}){
- const windowEvents={}, events=[], downloads=[], posts=[], shared=[], navigations=[], nodes=new Map(), listeners={}, storage=new Map();
+ const windowEvents={}, events=[], downloads=[], drawn=[], posts=[], shared=[], navigations=[], nodes=new Map(), listeners={}, storage=new Map();
  class Element {
   constructor(id,attrs={}){this.id=id;this.attrs=attrs;this.dataset={};if(attrs["data-calculator-click"])this.dataset.calculatorClick=attrs["data-calculator-click"];this.value=attrs.value||"";this.type=attrs.type||"";this.textContent="";this.style={};this.hidden=/(?:\s|^)hidden(?:\s|$)/.test(attrs.markup||"");this.disabled=false;this.listeners={};}
   addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);}
@@ -24,16 +24,17 @@ function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=fal
   attrs.markup=match[2];
   nodes.set(match[3],new Element(match[3],attrs));
  }
+ const materials=["with","without"].map(m=>new Element(m,{"data-materials":m}));
  const vat=[23,8,0].map(v=>new Element("vat"+v,{"data-vat":String(v)}));
  const play=new Element("play",{"data-calculator-click":"calculator_play_clicked"});
  const document={
-  referrer, getElementById:id=>nodes.get(id), querySelectorAll:sel=>sel==="[data-vat]"?vat:[],
+  referrer, getElementById:id=>nodes.get(id), querySelectorAll:sel=>sel==="[data-vat]"?vat:sel==="[data-materials]"?materials:[],
   addEventListener:(type,fn)=>(listeners[type]??=[]).push(fn),body:{appendChild(){}},
   createElement(tag){
    if(tag==="a"){const el=new Element("download");el.download="";el.click=()=>downloads.push(el.download);return el;}
    if(tag==="input")return new Element("file");
    if(tag==="form"){const form=new Element("form");form.appendChild=field=>form.field=field;form.submit=()=>{posts.push({path:form.action,target:form.target,field:form.field.value});};return form;}
-   if(tag==="canvas"){const el=new Element("canvas");el.getContext=()=>({fillRect(){},fillText(){},measureText:s=>({width:s.length*12})});el.toDataURL=()=>{if(failPdf)throw Error("test");return "data:image/jpeg;base64,AAECAw==";};return el;}
+   if(tag==="canvas"){const el=new Element("canvas");el.getContext=()=>({fillRect(){},fillText(t){drawn.push(t);},measureText:s=>({width:s.length*12})});el.toDataURL=()=>{if(failPdf)throw Error("test");return "data:image/jpeg;base64,AAECAw==";};return el;}
   }
  };
  const blobs=[];
@@ -47,7 +48,7 @@ function harness({ua="",search="",referrer="",failPdf=false,analyticsOffline=fal
  const context={window:{open:(...args)=>navigations.push(args),addEventListener:(type,fn)=>windowEvents[type]=fn},document,navigator,Element,crypto:webcrypto,location:{search,hash,pathname:"/kalkulator-brukarza",hostname:"www.quotegoapp.pl",origin:"https://www.quotegoapp.pl"},history:{replaceState(){context.location.hash="";}},URLSearchParams,URL:TestURL,Blob,File:TestFile,TextEncoder,TextDecoder,btoa,Uint8Array,atob,setTimeout(){},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:(url,opts)=>{if(analyticsOffline)return Promise.reject(Error("offline"));events.push(JSON.parse(opts.body));return Promise.resolve({ok:true});}};
  vm.createContext(context);
  scripts.forEach(s=>vm.runInContext(s,context));
- return {events,downloads,posts,shared,navigations,blobs,nodes,vat,play,windowEvents,location:context.location};
+ return {events,downloads,drawn,materials,posts,shared,navigations,blobs,nodes,vat,play,windowEvents,location:context.location};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 (async()=>{
@@ -63,6 +64,32 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
  assert.ok(x.events.every(e=>e.traffic_source==="facebook"&&e.utm_campaign==="kalkulator_brukarza"));
  assert.ok(!JSON.stringify(x.events).includes("Private customer"));
  assert.equal(x.downloads.length,1);assert.equal((await x.blobs[0].text()).slice(0,8),"%PDF-1.4");assert.equal(amount(),"20 407,37 zł");
+ const mode=harness();
+ const money=id=>mode.nodes.get(id).textContent.replace(/[\u00a0\u202f]/g," ");
+ assert.equal(mode.materials[0].getAttribute("aria-pressed"),"true");
+ mode.nodes.get("obrzezaMaterial").value="20";mode.nodes.get("obrzezaMaterial").fire("input");
+ assert.equal(money("brutto"),"21 194,57 zł");
+ mode.materials[1].fire("click");
+ assert.equal(mode.materials[1].getAttribute("aria-pressed"),"true");
+ assert.equal(money("brutto"),"14 090,88 zł");
+ assert.equal(money("netto"),"11 456,00 zł");assert.equal(money("vatVal"),"2 634,88 zł");
+ assert.equal(mode.nodes.get("rowKostka").hidden,true);
+ assert.equal(mode.nodes.get("rowObrzezaMaterial").hidden,true);
+ assert.equal(mode.nodes.get("field-marza").hidden,true);
+ assert.equal(mode.nodes.get("obrzezaMaterial").value,"20");
+ mode.nodes.get("kostka").value="błędna";mode.nodes.get("kostka").fire("input");
+ assert.equal(mode.nodes.get("printBtn").disabled,false);
+ mode.nodes.get("printBtn").fire("click");
+ assert.ok(mode.drawn.some(t=>t.includes("BEZ MATERIAŁU")));
+ assert.ok(!mode.drawn.some(t=>t.startsWith("Kostka brukowa (")||t.startsWith("Obrzeża — materiał")));
+ assert.ok(mode.drawn.some(t=>t.startsWith("Montaż obrzeży")));
+ assert.ok(mode.drawn.some(t=>t.startsWith("Podbudowa — robocizna")));
+ mode.materials[0].fire("click");
+ assert.equal(mode.nodes.get("printBtn").disabled,true);
+ mode.nodes.get("kostka").value="68";mode.nodes.get("kostka").fire("input");
+ assert.equal(money("brutto"),"21 194,57 zł");
+ mode.materials[1].fire("click");mode.nodes.get("resetBtn").fire("click");
+ assert.equal(money("brutto"),"20 407,37 zł");
  const messengerUA = "Mozilla/5.0 (Android 15; Mobile) [FBAN/Messenger;FBAV/123;]";
  x=harness({ua:messengerUA});
  assert.equal(x.nodes.get("pdfRelayNotice").hidden,false);
@@ -106,6 +133,14 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
  assert.equal(filled.nodes.get("pdfPreview").className,"zoom");
  filled.nodes.get("metry").fire("input");
  assert.equal(filled.nodes.get("pdfHelp").hidden,true);
+ const handoffNoMaterials=harness({ua:messengerUA});
+ handoffNoMaterials.materials[1].fire("click");
+ handoffNoMaterials.nodes.get("printBtn").fire("click");await settle();
+ const laborTransfer=handoffNoMaterials.location.href.match(/#qg-pdf=([^#]+)#Intent;/)[1];
+ assert.equal(JSON.parse(Buffer.from(laborTransfer,"base64url").toString()).at(-1),"without");
+ const laborLanded=harness({hash:"#qg-pdf="+laborTransfer});
+ assert.equal(laborLanded.materials[1].getAttribute("aria-pressed"),"true");
+ assert.equal(laborLanded.nodes.get("brutto").textContent,handoffNoMaterials.nodes.get("brutto").textContent);
  const native=harness({ua:messengerUA,shareFiles:true});
  native.nodes.get("printBtn").fire("click"); await settle();
  assert.equal(native.shared.length,1);assert.equal(native.location.href,undefined);
