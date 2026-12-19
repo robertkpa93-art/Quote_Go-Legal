@@ -45,7 +45,7 @@
   .total td{border-bottom:none;padding-top:16px}
   .per{color:#c9c2e8;font-size:14px}
   button,a.btn{display:block;width:100%;text-align:center;padding:15px 14px;border-radius:14px;border:0;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;margin-top:14px;font-family:inherit}
-  button.primary{background:#6c2bd9;color:#fff}
+  button.primary,a.btn.primary{background:#6c2bd9;color:#fff}
   button.secondary,a.btn{background:#241c4d;color:#fff;border:1px solid #453a85}
   .reset{display:inline-block;margin-top:14px;color:#9d94c9;font-size:13px;background:none;border:0;width:auto;padding:0;font-weight:700;text-decoration:underline}
   .note{color:#9d94c9;font-size:13px;margin-top:18px;line-height:1.55}
@@ -211,7 +211,7 @@
     <p id="numberError" class="input-error" role="status" hidden></p>
     <div class="actions">
       <button type="button" class="primary" id="printBtn" data-calculator-click="calculator_pdf_clicked" aria-controls="pdfHelp" aria-expanded="false">Pobierz PDF</button>
-      <p class="pdf-hint" id="pdfRelayNotice" hidden>W Messengerze użyj zapisu pliku lub otwórz tę samą wycenę w przeglądarce.</p>
+      <p class="pdf-hint" id="pdfRelayNotice" hidden>Jeśli przeglądarka się nie otworzy, wybierz ⋮ → Otwórz w przeglądarce.</p>
       <div id="pdfHelp" class="pdf-help" hidden>
         <p id="fileStatus" role="status"></p>
         <details id="chromeHelp" hidden>
@@ -414,7 +414,37 @@
   var ua = navigator.userAgent || "";
   var embedded = /FBAN\/|FBAV\/|FB_IAB\/|\bMessenger\b|\bInstagram\b|;\s*wv\b/i.test(ua);
   var handoff = embedded && /^(?:www\.)?quotegoapp\.pl$|(?:^|\.)quotego\.pages\.dev$/i.test(location.hostname);
-  el("pdfRelayNotice").hidden = !handoff;
+  var androidRelay = handoff && /Android/i.test(ua);
+  var relayAddress = "";
+  if (androidRelay) {
+    // Let Android follow a real user-tapped link before any canvas work or async calls.
+    var original = el("printBtn"), anchor = document.createElement("a");
+    anchor.id = original.id;
+    anchor.className = "btn primary";
+    anchor.textContent = original.textContent;
+    anchor.setAttribute("data-calculator-click","calculator_pdf_clicked");
+    anchor.rel = "noreferrer";
+    original.replaceWith(anchor);
+  }
+  function chromeIntent(url){
+    return "intent://"+url.slice(8)+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end";
+  }
+  function updateRelay(invalid){
+    if (!androidRelay) return;
+    if (relayAddress && location.href===relayAddress) {
+      try {history.replaceState(null,"",location.pathname+location.search);} catch(_) {}
+    }
+    relayAddress="";
+    anchor.removeAttribute("href");
+    anchor.setAttribute("aria-disabled",String(invalid));
+    el("pdfRelayNotice").hidden=true;
+    if (!invalid) {
+      try {
+        relayAddress=transferUrl();
+        anchor.href=chromeIntent(relayAddress);
+      } catch(_) { /* Use the local PDF path for oversized drafts. */ }
+    }
+  }
   if (handoff) el("printBtn").setAttribute("aria-describedby","pdfRelayNotice");
   function calc(){
     currentFile = null;
@@ -450,6 +480,7 @@
     var errorText = hasError ? "Sprawdź zaznaczone pola. Wpisz liczbę od 0 do 10 000 000, np. 85,5." : "";
     if (el("numberError").textContent !== errorText) el("numberError").textContent = errorText;
     el("printBtn").disabled = hasError;
+    updateRelay(hasError);
     el("shareBtn").disabled = hasError;
     syncVatButtons();
     if (hasError) {
@@ -676,7 +707,7 @@
     statusFor(file,"Po otwarciu wyceny kliknij „Pobierz PDF”.");
     if (/Android/i.test(ua)) {
       // Send a real calculator URL, not a POST-only download endpoint, to Android.
-      location.href="intent://"+url.slice(8)+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end";
+      location.href=chromeIntent(url);
     } else {
       window.open(url,"_blank","noopener,noreferrer");
     }
@@ -719,7 +750,14 @@
     finally{link.remove();setTimeout(function(){URL.revokeObjectURL(url);},60000);}
     return true;
   }
-  el("printBtn").addEventListener("click", async function(){
+  el("printBtn").addEventListener("click", async function(event){
+    if (androidRelay && relayAddress) {
+      // Preserve the draft for the WebView menu if it ignores the intent.
+      try {history.replaceState(null,"",relayAddress);} catch(_) {}
+      el("pdfRelayNotice").hidden=false;
+      return;
+    }
+    event.preventDefault();
     var quote=calc();
     if(!quote) return;
     el("pdfError").hidden=true;
@@ -740,7 +778,7 @@
     el("pdfHelp").hidden=false;
     try{
       el("printBtn").disabled=true;
-      var attempted=handoff ? await saveFromEmbedded(file) : downloadLocal(file);
+      var attempted=handoff && !androidRelay ? await saveFromEmbedded(file) : downloadLocal(file);
       if (file!==currentFile) return;
       if (!attempted && handoff) return;
       if (!attempted) throw Error("Download unavailable");
@@ -777,9 +815,18 @@
   function revealPdfButton(){
     if (el("printBtn").scrollIntoView) el("printBtn").scrollIntoView({block:"center"});
   }
-  if(restoredQuote) revealPdfButton();
+  function receiveQuote(){
+    revealPdfButton();
+    // Never send an embedded fallback back to Chrome in a loop.
+    if (!embedded && !el("printBtn").disabled) el("printBtn").click();
+    else if (androidRelay && relayAddress) {
+      try {history.replaceState(null,"",relayAddress);} catch(_) {}
+      el("pdfRelayNotice").hidden=false;
+    }
+  }
+  if(restoredQuote) receiveQuote();
   if(window.addEventListener) window.addEventListener("hashchange",function(){
-    if(restoreTransferredQuote()){calc();revealPdfButton();}
+    if(restoreTransferredQuote()){calc();receiveQuote();}
   });
 })();
 </script>
