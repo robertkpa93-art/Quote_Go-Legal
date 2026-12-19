@@ -69,6 +69,8 @@
   .print-foot{display:none}
   .eyebrow{display:inline-block;margin:0 0 6px;color:#d4beff;font-size:12px;letter-spacing:.11em;font-weight:800;text-transform:uppercase}
   .quick{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:10px;align-items:end;background:#261e43;border:1px solid #554283;border-radius:16px;padding:14px}
+  .quick .scope-options{grid-column:1/-1;margin-top:0}
+  .quick .scope-options button{font-size:14px;padding:10px 6px;min-height:44px}
   .quick label,.estimate-label{font-size:13px;font-weight:750;color:#e5ddff;display:block;margin:0 0 6px}
   .quick strong{display:block;color:#fff;font-size:clamp(17px,5vw,25px);line-height:1.28;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .area{position:relative}
@@ -135,7 +137,7 @@
 
   <div class="card">
     <div class="print-head">
-      <div class="print-eyebrow">Wycena · kostka brukowa</div>
+      <div class="print-eyebrow">Wycena · kostka brukowa<span id="printLaborOnly" hidden> · bez materiału</span></div>
       <div class="firm" id="printFirm"></div>
       <div class="print-meta">
         <div><div class="k">Klient</div><div class="v" id="printKlient">—</div></div>
@@ -148,15 +150,19 @@
       <section class="quick" aria-label="Szybka wycena">
         <div><label for="metry">Powierzchnia</label><div class="area"><input id="metry" type="text" inputmode="decimal" value="64" aria-describedby="unit"><span id="unit">m²</span></div></div>
         <div><span class="estimate-label">Szacunkowo brutto</span><strong id="quickTotal" aria-live="polite"></strong></div>
+        <div class="vatrow scope-options" role="group" aria-label="Zakres wyceny">
+          <button type="button" data-materials="with" aria-pressed="true">Z materiałem</button>
+          <button type="button" data-materials="without" aria-pressed="false">Bez materiału</button>
+        </div>
       </section>
       <details class="fold" id="ratesGroup"><summary>Zmień stawki, obrzeża i VAT</summary>
       <p class="section">Ilości i Twoje stawki netto</p>
       <div class="grid">
         <div><label for="obrzezaMb">Obrzeża (mb)</label><input id="obrzezaMb" type="text" inputmode="decimal" value="32"></div>
-        <div><label for="kostka">Kostka — zakup (zł/m²)</label><input id="kostka" type="text" inputmode="decimal" value="68"></div>
-        <div><label for="marza">Narzut na kostkę (%)</label><input id="marza" type="text" inputmode="decimal" value="18"></div>
+        <div id="field-kostka"><label for="kostka">Kostka — zakup (zł/m²)</label><input id="kostka" type="text" inputmode="decimal" value="68"></div>
+        <div id="field-marza"><label for="marza">Narzut na kostkę (%)</label><input id="marza" type="text" inputmode="decimal" value="18"></div>
         <div><label for="ukladanie">Układanie (zł/m²)</label><input id="ukladanie" type="text" inputmode="decimal" value="115"></div>
-        <div><label for="podbudowa">Podbudowa (zł/m²)</label><input id="podbudowa" type="text" inputmode="decimal" value="45"></div>
+        <div><label for="podbudowa" id="baseLaborLabel">Podbudowa (zł/m²)</label><input id="podbudowa" type="text" inputmode="decimal" value="45"></div>
         <div><label for="obrzeza">Obrzeża — montaż (zł/mb)</label><input id="obrzeza" type="text" inputmode="decimal" value="38"></div>
         <div>
           <label id="vatLabelForm">VAT</label>
@@ -168,10 +174,11 @@
         </div>
       </div>
 
-      <p class="section">Dodatkowe prace i materiały</p>
+      <p id="laborHint" class="pdf-hint" hidden>Jeśli stawka podbudowy obejmuje kruszywo, wpisz tu cenę samej robocizny.</p>
+      <p class="section" id="extraRatesLabel">Dodatkowe prace i materiały</p>
       <div class="grid">
         <div><label for="korytowanie">Korytowanie i wywóz (zł/m²)</label><input id="korytowanie" type="text" inputmode="decimal" value="0"></div>
-        <div><label for="obrzezaMaterial">Obrzeża — materiał (zł/mb)</label><input id="obrzezaMaterial" type="text" inputmode="decimal" value="0"></div>
+        <div id="field-obrzezaMaterial"><label for="obrzezaMaterial">Obrzeża — materiał (zł/mb)</label><input id="obrzezaMaterial" type="text" inputmode="decimal" value="0"></div>
         <div><label for="dojazd">Dojazd / inne (zł ryczałt)</label><input id="dojazd" type="text" inputmode="decimal" value="0"></div>
       </div>
       </details>
@@ -210,7 +217,7 @@
     <details class="fold breakdown" id="breakdown"><summary>Sprawdź pozycje i kwoty</summary>    <table id="quoteTable" aria-label="Podsumowanie wyceny">
       <thead class="print-only"><tr><th scope="col">Pozycja</th><th scope="col" class="r">Wartość netto</th></tr></thead>
       <tbody>
-      <tr><td id="l1"></td><td class="r" id="v1"></td></tr>
+      <tr id="rowKostka"><td id="l1"></td><td class="r" id="v1"></td></tr>
       <tr><td id="l2"></td><td class="r" id="v2"></td></tr>
       <tr><td id="l3"></td><td class="r" id="v3"></td></tr>
       <tr id="rowKorytowanie"><td id="l5"></td><td class="r" id="v5"></td></tr>
@@ -331,6 +338,8 @@
   var NUMBER_IDS = ["metry","obrzezaMb","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
   var STORAGE_KEY = "quotego-kalkulator-brukarza-v1";
   var vatRate = DEFAULTS.vat;
+  var materialsMode = "with";
+  var MATERIAL_RATE_IDS = ["kostka","marza","obrzezaMaterial"];
   var lastText = "";
 
   function el(id){ return document.getElementById(id); }
@@ -383,8 +392,22 @@
     el("pdfHelp").hidden = true;
     el("pdfPreview").removeAttribute("src");
     el("printBtn").setAttribute("aria-expanded","false");
+    var without = materialsMode === "without";
+    document.querySelectorAll("[data-materials]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-materials") === materialsMode));
+    });
+    MATERIAL_RATE_IDS.forEach(function(id){
+      el("field-"+id).hidden=without;
+      el(id).disabled=without;
+    });
+    el("rowKostka").hidden=without;
+    el("rowObrzezaMaterial").hidden=without;
+    el("laborHint").hidden=!without;
+    el("baseLaborLabel").textContent=without ? "Podbudowa — robocizna (zł/m²)" : "Podbudowa (zł/m²)";
+    el("extraRatesLabel").textContent=without ? "Dodatkowe prace" : "Dodatkowe prace i materiały";
+    el("printLaborOnly").hidden=!without;
     var invalid = NUMBER_IDS.filter(function(id){
-      var field = el(id), invalidValue = !Number.isFinite(num(id));
+      var field = el(id), invalidValue = !field.disabled && !Number.isFinite(num(id));
       field.setAttribute("aria-invalid", invalidValue ? "true" : "false");
       if (invalidValue) field.setAttribute("aria-describedby", "numberError");
       else field.removeAttribute("aria-describedby");
@@ -407,14 +430,14 @@
     var m = num("metry"), mb = num("obrzezaMb");
     var kostkaZNarzutem = round2(num("kostka") * (1 + num("marza")/100));
     var lines = [
-      {label:"Kostka brukowa (" + qty(m) + " m² × " + zl(kostkaZNarzutem) + ")", value:round2(m * kostkaZNarzutem), labelEl:"l1", valueEl:"v1"},
+      {label:"Kostka brukowa (" + qty(m) + " m² × " + zl(kostkaZNarzutem) + ")", value:round2(m * kostkaZNarzutem), labelEl:"l1", valueEl:"v1", material:true},
       {label:"Układanie kostki (" + qty(m) + " m² × " + zl(num("ukladanie")) + ")", value:round2(m * num("ukladanie")), labelEl:"l2", valueEl:"v2"},
-      {label:"Wykonanie podbudowy (" + qty(m) + " m² × " + zl(num("podbudowa")) + ")", value:round2(m * num("podbudowa")), labelEl:"l3", valueEl:"v3"},
+      {label:(without ? "Podbudowa — robocizna (" : "Wykonanie podbudowy (") + qty(m) + " m² × " + zl(num("podbudowa")) + ")", value:round2(m * num("podbudowa")), labelEl:"l3", valueEl:"v3"},
       {label:"Korytowanie i wywóz (" + qty(m) + " m² × " + zl(num("korytowanie")) + ")", value:round2(m * num("korytowanie")), labelEl:"l5", valueEl:"v5", rowEl:"rowKorytowanie"},
       {label:"Montaż obrzeży (" + qty(mb) + " mb × " + zl(num("obrzeza")) + ")", value:round2(mb * num("obrzeza")), labelEl:"l4", valueEl:"v4"},
-      {label:"Obrzeża — materiał (" + qty(mb) + " mb × " + zl(num("obrzezaMaterial")) + ")", value:round2(mb * num("obrzezaMaterial")), labelEl:"l6", valueEl:"v6", rowEl:"rowObrzezaMaterial"},
+      {label:"Obrzeża — materiał (" + qty(mb) + " mb × " + zl(num("obrzezaMaterial")) + ")", value:round2(mb * num("obrzezaMaterial")), labelEl:"l6", valueEl:"v6", rowEl:"rowObrzezaMaterial", material:true},
       {label:"Dojazd / inne", value:round2(num("dojazd")), valueEl:"v7", rowEl:"rowDojazd"}
-    ];
+    ].filter(function(line){return !without || !line.material;});
     var netto = round2(lines.reduce(function(sum,line){ return sum + line.value; },0));
     var vat = round2(netto * vatRate / 100);
     var brutto = round2(netto + vat);
@@ -443,7 +466,7 @@
 
     var textLines = [];
     if (firma) textLines.push(firma);
-    textLines.push("Wycena — kostka brukowa" + (zakres ? ": " + zakres : ""));
+    textLines.push("Wycena — kostka brukowa" + (without ? " · bez materiału" : "") + (zakres ? ": " + zakres : ""));
     if (klient) textLines.push("Klient: " + klient);
     lines.forEach(function(line){ if (line.value > 0) textLines.push("- " + line.label + " = " + zl(line.value)); });
     textLines.push("Razem netto: " + zl(netto));
@@ -468,9 +491,12 @@
       history.replaceState(null,"",location.pathname + location.search);
       if (hash.length > 24000) throw Error();
       var draft = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0);})));
-      if (!Array.isArray(draft) || draft.length !== ALL_IDS.length+1 || [0,8,23].indexOf(draft[0])<0 ||
-          draft.slice(1).some(function(v){return typeof v!=="string";})) throw Error();
+      var originalLength=ALL_IDS.length+1;
+      if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0 ||
+          !(draft.length===originalLength || (draft.length===originalLength+1 && draft[originalLength]==="without")) ||
+          draft.slice(1,originalLength).some(function(v){return typeof v!=="string";})) throw Error();
       vatRate = draft[0];
+      materialsMode = draft[originalLength]==="without" ? "without" : "with";
       ALL_IDS.forEach(function(id,i){el(id).value=draft[i+1];});
       el("pdfError").hidden=true;
       return true;
@@ -493,6 +519,12 @@
     }
     el(id).addEventListener("input", function(){ if (calc()) saveRates(); });
     el(id).addEventListener("change", function(){ if (calc()) saveRates(); });
+  });
+  document.querySelectorAll("[data-materials]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      materialsMode = btn.getAttribute("data-materials")==="without" ? "without" : "with";
+      calc();
+    });
   });
   document.querySelectorAll("[data-vat]").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -532,7 +564,7 @@
       return y+used*(size+9);
     }
     rect(0,0,1240,1754,"#fff");
-    write("WYCENA · KOSTKA BRUKOWA",left,y,25,700,"#475569","left",1094); y+=55;
+    write("WYCENA · KOSTKA BRUKOWA"+(materialsMode==="without" ? " · BEZ MATERIAŁU" : ""),left,y,25,700,"#475569","left",1094); y+=55;
     var firm = el("printFirm").textContent;
     if(firm) y=wrapped(firm,left,y,1094,48,700,"#18202f",2)+20;
     var meta = [
@@ -602,6 +634,7 @@
   }
   function transferUrl(){
     var fields=[vatRate].concat(ALL_IDS.map(function(id){return el(id).value;}));
+    if(materialsMode==="without") fields.push("without");
     var bytes=new TextEncoder().encode(JSON.stringify(fields));
     if(bytes.length>18000) throw Error();
     var encoded=btoa(String.fromCharCode.apply(null,bytes)).replace(/\+/g,"-").replace(/\//g,"_");
@@ -705,6 +738,7 @@
       if (id !== "vat" && el(id)) el(id).value = DEFAULTS[id];
     });
     vatRate = DEFAULTS.vat;
+    materialsMode = "with";
     try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
     calc();
   });
