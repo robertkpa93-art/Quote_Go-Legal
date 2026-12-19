@@ -82,6 +82,21 @@
   .fold[open]{padding-bottom:14px}
   .breakdown{margin-top:16px}
   .actions .btn{font-size:14px}
+  .app-promo{margin-top:16px;padding:18px;border:1px solid #8a713c;border-radius:16px;background:#282135;color:#f4f1ff}
+  .app-promo h2{margin:0 0 7px;font-size:clamp(19px,4.5vw,24px);line-height:1.2;letter-spacing:-.02em;color:#fff}
+  .app-promo p{font-size:14px;color:#ded6ef;margin:0}
+  .app-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;list-style:none;padding:0;margin:12px 0 14px}
+  .app-benefits li{display:flex;align-items:flex-start;gap:6px;font-size:13px;font-weight:650;line-height:1.35}
+  .app-benefits li::before{content:"✓";color:#ffc32b;font-weight:900;flex:none}
+  a.app-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:12px 14px;margin:12px 0 8px;border-radius:12px;background:#ffc32b;color:#17111f;font-size:16px;line-height:1.35;font-weight:850;text-align:center;text-decoration:none}
+  a.app-cta:hover{background:#ffda69}
+  a.app-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  a.app-cta span{font-size:20px;line-height:1}
+  .app-promo .app-meta{font-size:12px;text-align:center;color:#e3daf2}
+  .app-promo-compact{margin:10px 0 12px;padding:12px 14px}
+  .app-promo-compact strong{display:block;color:#fff;font-size:14px}
+  .app-promo-compact a.app-cta{margin-top:9px}
+  @media(max-width:400px){.app-benefits{grid-template-columns:1fr;gap:6px}.app-promo{padding:14px}}
   @media(max-width:330px){.quick{grid-template-columns:1fr}}
   @media print{
     .eyebrow,.breakdown summary{display:none!important}
@@ -204,14 +219,30 @@
           <button type="button" class="pdf-link" id="chromePdf">Otwórz w przeglądarce</button>
           <small>Kliknij „Pobierz PDF” po otwarciu wyceny w przeglądarce.</small>
         </details>
+        <div class="app-promo app-promo-compact" aria-label="QuoteGo na Androida">
+          <strong>PDF gotowy. Prowadź zlecenie dalej.</strong>
+          <a class="app-cta" data-calculator-click="calculator_play_clicked" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl&amp;referrer=utm_source%3Dquotegoapp%26utm_medium%3Dkalkulator-brukarza" target="_blank" rel="noopener">Pobierz darmowe QuoteGo <span aria-hidden="true">→</span></a>
+          <p class="app-meta">Plan FREE na zawsze · bez karty</p>
+        </div>
         <div class="pdf-head"><strong>Podgląd wyceny</strong><button type="button" class="pdf-link" id="zoomPreview" aria-pressed="false">Powiększ</button></div>
         <div class="preview-scroll"><img id="pdfPreview" alt="Podgląd wyceny PDF"></div>
       </div>
       <p id="pdfError" class="input-error" role="status" hidden></p>
+      <section class="app-promo" aria-labelledby="appPromoTitle">
+        <h2 id="appPromoTitle">Twoja wycena to dopiero początek.</h2>
+        <p>W QuoteGo ogarniesz całe zlecenie z telefonu:</p>
+        <ul class="app-benefits">
+          <li>Wyceny i własny cennik</li>
+          <li>Obmiary ze zdjęcia</li>
+          <li>Materiały, zaliczki i rozliczenia</li>
+          <li>Protokoły z podpisem klienta</li>
+        </ul>
+        <a class="app-cta" data-calculator-click="calculator_play_clicked" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl&amp;referrer=utm_source%3Dquotegoapp%26utm_medium%3Dkalkulator-brukarza" target="_blank" rel="noopener">Pobierz darmowe QuoteGo <span aria-hidden="true">→</span></a>
+        <p class="app-meta">Plan FREE na zawsze · bez karty płatniczej</p>
+      </section>
       <button type="button" class="secondary" id="shareBtn">Wyślij / kopiuj wycenę jako tekst</button>
-      <a class="btn" data-calculator-click="calculator_play_clicked" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl&amp;referrer=utm_source%3Dquotegoapp%26utm_medium%3Dkalkulator-brukarza" target="_blank" rel="noopener">Prowadź zlecenie dalej w QuoteGo</a>
       <button type="button" class="reset" id="resetBtn">Przywróć stawki startowe</button>
-      <p class="note">Ceny startowe są orientacyjne — zmień je pod własną firmę, zapiszą się na tym urządzeniu. Kalkulator liczy tylko wpisane pozycje. W aplikacji QuoteGo dodasz cennik branżowy, FotoObmiar ze zdjęcia, ofertę PDF, zlecenie, wpłaty i protokół odbioru z podpisem klienta. Plan FREE jest darmowy na zawsze, PRO możesz sprawdzić 14 dni bez karty.</p>
+      <p class="note">Ceny startowe są orientacyjne — zmień je pod własną firmę, zapiszą się na tym urządzeniu. Kalkulator liczy tylko wpisane pozycje.</p>
     </div>
 
     <details class="fold breakdown" id="breakdown"><summary>Sprawdź pozycje i kwoty</summary>    <table id="quoteTable" aria-label="Podsumowanie wyceny">
