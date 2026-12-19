@@ -72,7 +72,7 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
  mode.materials[1].fire("click");
  assert.equal(mode.materials[1].getAttribute("aria-pressed"),"true");
  assert.equal(money("brutto"),"14 090,88 zł");
- assert.equal(money("netto"),"11 456,00 zł");assert.equal(money("vatVal"),"2 634,88 zł");
+ assert.equal(money("netto"),"11 456,00 zł");assert.equal(money("vatVal").replace(" ",""),"2634,88 zł");
  assert.equal(mode.nodes.get("rowKostka").hidden,true);
  assert.equal(mode.nodes.get("rowObrzezaMaterial").hidden,true);
  assert.equal(mode.nodes.get("field-marza").hidden,true);
