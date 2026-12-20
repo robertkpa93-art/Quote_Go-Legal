@@ -136,6 +136,10 @@
     .print-sign .line{border-top:1px solid #b9b2d9;padding-top:7px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b6494}
     .print-foot{display:block!important;margin-top:30px;padding-top:13px;border-top:1px solid #e7e3f5;color:#8a84ad;font-size:11px;line-height:1.55}
   }
+  .extra-item{border:1px solid #3b3468;border-radius:12px;padding:8px 12px 12px;margin:12px 0}
+  .extra-choice{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;color:#f5f2ff;cursor:pointer}
+  .extra-choice input{width:20px;min-height:20px;accent-color:#a78bfa}
+  .extra-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:0 10px}
 </style>
 </head>
 <body>
@@ -197,6 +201,14 @@
         <div><label for="dojazd">Dojazd / inne (zł ryczałt)</label><input id="dojazd" type="text" inputmode="decimal" value="0"></div>
       </div>
       </details>
+      <details class="fold" id="optionalExtras"><summary>Dodaj opcjonalne prace (5)</summary>
+<p class="pdf-hint">Włącz tylko potrzebne pozycje i wpisz ilości. Stawki są netto.</p>
+<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="rozbiorkaOn"> Rozbiórka starej nawierzchni</label></legend><div class="extra-fields" id="rozbiorkaFields" hidden><div><label for="rozbiorkaQty">Ilość (m²)</label><input id="rozbiorkaQty" inputmode="decimal" value="0" disabled></div><div><label for="rozbiorkaLabor">Robocizna (zł/m²)</label><input id="rozbiorkaLabor" inputmode="decimal" value="35" disabled></div></div></fieldset>
+<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="geowlokninaOn"> Ułożenie geowłókniny</label></legend><div class="extra-fields" id="geowlokninaFields" hidden><div><label for="geowlokninaQty">Ilość (m²)</label><input id="geowlokninaQty" inputmode="decimal" value="0" disabled></div><div><label for="geowlokninaLabor">Robocizna (zł/m²)</label><input id="geowlokninaLabor" inputmode="decimal" value="6" disabled></div><div id="geowlokninaMaterialBox"><label for="geowlokninaMaterial">Materiał (zł/m²)</label><input id="geowlokninaMaterial" inputmode="decimal" value="5" disabled></div></div></fieldset>
+<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="odwodnienieOn"> Odwodnienie liniowe</label></legend><div class="extra-fields" id="odwodnienieFields" hidden><div><label for="odwodnienieQty">Ilość (mb)</label><input id="odwodnienieQty" inputmode="decimal" value="0" disabled></div><div><label for="odwodnienieLabor">Robocizna (zł/mb)</label><input id="odwodnienieLabor" inputmode="decimal" value="85" disabled></div><div id="odwodnienieMaterialBox"><label for="odwodnienieMaterial">Materiał (zł/mb)</label><input id="odwodnienieMaterial" inputmode="decimal" value="95" disabled></div></div></fieldset>
+<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="stopnieOn"> Montaż stopni terenowych</label></legend><div class="extra-fields" id="stopnieFields" hidden><div><label for="stopnieQty">Ilość (szt.)</label><input id="stopnieQty" inputmode="decimal" value="0" disabled></div><div><label for="stopnieLabor">Robocizna (zł/szt.)</label><input id="stopnieLabor" inputmode="decimal" value="140" disabled></div><div id="stopnieMaterialBox"><label for="stopnieMaterial">Materiał (zł/szt.)</label><input id="stopnieMaterial" inputmode="decimal" value="160" disabled></div></div></fieldset>
+<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="docinkiOn"> Cięcie i dopasowanie kostki</label></legend><div class="extra-fields" id="docinkiFields" hidden><div><label for="docinkiQty">Ilość (mb)</label><input id="docinkiQty" inputmode="decimal" value="0" disabled></div><div><label for="docinkiLabor">Robocizna (zł/mb)</label><input id="docinkiLabor" inputmode="decimal" value="25" disabled></div></div></fieldset>
+</details>
       <details class="fold" id="pdfDetails">      <summary>Dane klienta na PDF <small>opcjonalnie</small></summary>
       <div class="grid">
         <div><label for="firma">Nazwa firmy (opcjonalnie)</label><input id="firma" type="text" placeholder="np. SolidBruk" autocomplete="organization"></div>
@@ -255,6 +267,11 @@
       <tr><td id="l4"></td><td class="r" id="v4"></td></tr>
       <tr id="rowObrzezaMaterial"><td id="l6"></td><td class="r" id="v6"></td></tr>
       <tr id="rowDojazd"><td>Dojazd / inne</td><td class="r" id="v7"></td></tr>
+      <tr id="rozbiorkaRow" hidden><td id="rozbiorkaLabel"></td><td class="r" id="rozbiorkaValue"></td></tr>
+      <tr id="geowlokninaRow" hidden><td id="geowlokninaLabel"></td><td class="r" id="geowlokninaValue"></td></tr>
+      <tr id="odwodnienieRow" hidden><td id="odwodnienieLabel"></td><td class="r" id="odwodnienieValue"></td></tr>
+      <tr id="stopnieRow" hidden><td id="stopnieLabel"></td><td class="r" id="stopnieValue"></td></tr>
+      <tr id="docinkiRow" hidden><td id="docinkiLabel"></td><td class="r" id="docinkiValue"></td></tr>
       <tr class="sum first"><td>Razem netto</td><td class="r" id="netto"></td></tr>
       <tr class="sum"><td id="vatLabel">VAT 23%</td><td class="r" id="vatVal"></td></tr>
       <tr class="total"><td>Do zapłaty brutto</td><td class="r" id="brutto" aria-live="polite"></td></tr>
@@ -367,6 +384,22 @@
   var RATE_IDS = ["firma","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
   var ALL_IDS = ["firma","klient","zakres","data","metry","obrzezaMb","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
   var NUMBER_IDS = ["metry","obrzezaMb","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
+  var EXTRAS = [["rozbiorka", "Rozbiórka starej nawierzchni", "m²", 35, null], ["geowloknina", "Ułożenie geowłókniny", "m²", 6, 5], ["odwodnienie", "Odwodnienie liniowe", "mb", 85, 95], ["stopnie", "Montaż stopni terenowych", "szt.", 140, 160], ["docinki", "Cięcie i dopasowanie kostki", "mb", 25, null]];
+  var EXTRA_VALUE_IDS = [], EXTRA_CHECK_IDS = [];
+  EXTRAS.forEach(function(spec){
+    var id=spec[0], fields=[id+"Qty",id+"Labor"];
+    EXTRA_CHECK_IDS.push(id+"On");
+    DEFAULTS[id+"Qty"]="0";
+    DEFAULTS[id+"Labor"]=String(spec[3]);
+    RATE_IDS.push(id+"Labor");
+    if (spec[4]!==null) {
+      fields.push(id+"Material");
+      DEFAULTS[id+"Material"]=String(spec[4]);
+      RATE_IDS.push(id+"Material");
+    }
+    EXTRA_VALUE_IDS=EXTRA_VALUE_IDS.concat(fields);
+  });
+  NUMBER_IDS=NUMBER_IDS.concat(EXTRA_VALUE_IDS);
   var STORAGE_KEY = "quotego-kalkulator-brukarza-v1";
   var vatRate = DEFAULTS.vat;
   var materialsMode = "with";
@@ -467,6 +500,15 @@
     el("baseLaborLabel").textContent=without ? "Podbudowa — robocizna (zł/m²)" : "Podbudowa (zł/m²)";
     el("extraRatesLabel").textContent=without ? "Dodatkowe prace" : "Dodatkowe prace i materiały";
     el("printLaborOnly").hidden=!without;
+    EXTRAS.forEach(function(spec){
+      var id=spec[0], enabled=el(id+"On").checked;
+      el(id+"Fields").hidden=!enabled;
+      el(id+"Qty").disabled=el(id+"Labor").disabled=!enabled;
+      if (spec[4]!==null) {
+        el(id+"MaterialBox").hidden=without;
+        el(id+"Material").disabled=!enabled || without;
+      }
+    });
     var invalid = NUMBER_IDS.filter(function(id){
       var field = el(id), invalidValue = !field.disabled && !Number.isFinite(num(id));
       field.setAttribute("aria-invalid", invalidValue ? "true" : "false");
@@ -485,7 +527,8 @@
     syncVatButtons();
     if (hasError) {
       el("quickTotal").textContent = "Sprawdź pola";
-      if (invalid.some(function(id){ return id !== "metry"; })) el("ratesGroup").open = true;
+      if (invalid.some(function(id){return EXTRA_VALUE_IDS.indexOf(id)>=0;})) el("optionalExtras").open=true;
+      if (invalid.some(function(id){return id!=="metry" && EXTRA_VALUE_IDS.indexOf(id)<0;})) el("ratesGroup").open=true;
       lastText = "";
       return null;
     }
@@ -500,6 +543,14 @@
       {label:"Obrzeża — materiał (" + qty(mb) + " mb × " + zl(num("obrzezaMaterial")) + ")", value:round2(mb * num("obrzezaMaterial")), labelEl:"l6", valueEl:"v6", rowEl:"rowObrzezaMaterial", material:true},
       {label:"Dojazd / inne", value:round2(num("dojazd")), valueEl:"v7", rowEl:"rowDojazd"}
     ].filter(function(line){return !without || !line.material;});
+    EXTRAS.forEach(function(spec){
+      var id=spec[0], amount=num(id+"Qty"), enabled=el(id+"On").checked;
+      var rate=enabled ? num(id+"Labor") + (!without && spec[4]!==null ? num(id+"Material") : 0) : 0;
+      var value=enabled ? round2(amount*rate) : 0;
+      el(id+"Row").hidden=!(value>0);
+      if (value>0) lines.push({label:spec[1]+" ("+qty(amount)+" "+spec[2]+")",value:value,
+        labelEl:id+"Label",valueEl:id+"Value",rowEl:id+"Row"});
+    });
     var netto = round2(lines.reduce(function(sum,line){ return sum + line.value; },0));
     var vat = round2(netto * vatRate / 100);
     var brutto = round2(netto + vat);
@@ -555,11 +606,22 @@
       var draft = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0);})));
       var originalLength=ALL_IDS.length+1;
       if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0 ||
-          !(draft.length===originalLength || (draft.length===originalLength+1 && draft[originalLength]==="without")) ||
+          draft.length<originalLength || draft.length>originalLength+2 ||
           draft.slice(1,originalLength).some(function(v){return typeof v!=="string";})) throw Error();
+      var tail=draft.slice(originalLength), without=tail[0]==="without";
+      if(without) tail.shift();
+      var extra=tail[0];
+      if(tail.length>1 || (tail.length && (!Array.isArray(extra) ||
+          extra.length!==EXTRA_CHECK_IDS.length+EXTRA_VALUE_IDS.length ||
+          extra.slice(0,EXTRA_CHECK_IDS.length).some(function(v){return typeof v!=="boolean";}) ||
+          extra.slice(EXTRA_CHECK_IDS.length).some(function(v){return typeof v!=="string";})))) throw Error();
       vatRate = draft[0];
-      materialsMode = draft[originalLength]==="without" ? "without" : "with";
+      materialsMode = without ? "without" : "with";
       ALL_IDS.forEach(function(id,i){el(id).value=draft[i+1];});
+      if(extra){
+        EXTRA_CHECK_IDS.forEach(function(id,i){el(id).checked=extra[i];});
+        EXTRA_VALUE_IDS.forEach(function(id,i){el(id).value=extra[EXTRA_CHECK_IDS.length+i];});
+      }
       el("pdfError").hidden=true;
       return true;
     } catch (_) {
@@ -570,7 +632,7 @@
   }
   var restoredQuote = restoreTransferredQuote();
   if (!el("data").value) el("data").value = todayLocal();
-  ALL_IDS.forEach(function(id){
+  ALL_IDS.concat(EXTRA_VALUE_IDS).forEach(function(id){
     var field = el(id);
     if (field.type === "text" || field.type === "number") {
       var firstPointer = false;
@@ -581,6 +643,9 @@
     }
     el(id).addEventListener("input", function(){ if (calc()) saveRates(); });
     el(id).addEventListener("change", function(){ if (calc()) saveRates(); });
+  });
+  EXTRA_CHECK_IDS.forEach(function(id){
+    el(id).addEventListener("change",function(){if(calc()) saveRates();});
   });
   document.querySelectorAll("[data-materials]").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -644,10 +709,11 @@
     write("Pozycja",left+19,y+3,23,700,"#18202f","left",660);
     write("Wartość netto",right-19,y+3,23,700,"#18202f","right",300);
     y+=58;
+    var rowStep=quote.lines.length>7 ? 44 : 57;
     quote.lines.forEach(function(line){
       write(line.label,left+19,y,26,400,"#18202f","left",735);
       write(zl(line.value),right-19,y,26,600,"#18202f","right",292);
-      rect(left,y+19,right-left,2,"#e2e8f0"); y+=57;
+      rect(left,y+(rowStep===44 ? 15 : 19),right-left,2,"#e2e8f0"); y+=rowStep;
     });
     [["Razem netto",quote.netto],["VAT "+vatRate+"%",quote.vat]].forEach(function(row){
       write(row[0],left+19,y,27,700,"#18202f","left",660);
@@ -697,6 +763,10 @@
   function transferUrl(){
     var fields=[vatRate].concat(ALL_IDS.map(function(id){return el(id).value;}));
     if(materialsMode==="without") fields.push("without");
+    if(EXTRA_CHECK_IDS.some(function(id){return el(id).checked;})){
+      fields.push(EXTRA_CHECK_IDS.map(function(id){return el(id).checked;})
+        .concat(EXTRA_VALUE_IDS.map(function(id){return el(id).value;})));
+    }
     var bytes=new TextEncoder().encode(JSON.stringify(fields));
     if(bytes.length>18000) throw Error();
     var encoded=btoa(String.fromCharCode.apply(null,bytes)).replace(/\+/g,"-").replace(/\//g,"_");
@@ -803,6 +873,7 @@
     }
   });
   el("resetBtn").addEventListener("click", function(){
+    EXTRA_CHECK_IDS.forEach(function(id){el(id).checked=false;});
     Object.keys(DEFAULTS).forEach(function(id){
       if (id !== "vat" && el(id)) el(id).value = DEFAULTS[id];
     });

@@ -204,7 +204,12 @@
 <div class="task-rate"><div><label for="wneka">Wnęka prysznicowa (szt.)</label><input id="wneka" type="text" inputmode="decimal" value="0"></div><div><label for="wnekaCena">Wnęka prysznicowa (zł/szt.)</label><input id="wnekaCena" type="text" inputmode="decimal" value="350"></div></div>
 <div class="task-rate"><div><label for="cokoly">Montaż cokołów (mb)</label><input id="cokoly" type="text" inputmode="decimal" value="0"></div><div><label for="cokolyCena">Montaż cokołów (zł/mb)</label><input id="cokolyCena" type="text" inputmode="decimal" value="40"></div></div>
 <div class="task-rate"><div><label for="silikon">Silikonowanie (mb)</label><input id="silikon" type="text" inputmode="decimal" value="0"></div><div><label for="silikonCena">Silikonowanie (zł/mb)</label><input id="silikonCena" type="text" inputmode="decimal" value="18"></div></div>
-<div class="task-rate"><div><label for="dojazd">Dojazd (kpl.)</label><input id="dojazd" type="text" inputmode="decimal" value="0"></div><div><label for="dojazdCena">Dojazd (zł/kpl.)</label><input id="dojazdCena" type="text" inputmode="decimal" value="0"></div></div></div></details>
+<div class="task-rate"><div><label for="dojazd">Dojazd (kpl.)</label><input id="dojazd" type="text" inputmode="decimal" value="0"></div><div><label for="dojazdCena">Dojazd (zł/kpl.)</label><input id="dojazdCena" type="text" inputmode="decimal" value="0"></div></div></div>
+<p class="section">Dodatkowe pozycje opcjonalne</p><p class="note">Zaznacz pozycję i wpisz ilość. W trybie „Bez materiału” liczy się tylko robocizna.</p><div class="task-grid"><div class="task-rate"><label class="choose"><input type="checkbox" id="starePlytkiOn">Demontaż starych płytek</label><div><label for="starePlytkiQty">Ilość (m²)</label><input id="starePlytkiQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="starePlytkiLabor">Robocizna (zł/m²)</label><input id="starePlytkiLabor" type="text" inputmode="decimal" value="55" disabled></div></div>
+<div class="task-rate"><label class="choose"><input type="checkbox" id="mataOn">Układanie maty odsprzęgającej</label><div><label for="mataQty">Ilość (m²)</label><input id="mataQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="mataLabor">Robocizna (zł/m²)</label><input id="mataLabor" type="text" inputmode="decimal" value="30" disabled></div><div><label for="mataMat">Materiał (zł/m²)</label><input id="mataMat" type="text" inputmode="decimal" value="45" disabled></div></div>
+<div class="task-rate"><label class="choose"><input type="checkbox" id="profileOn">Montaż profili wykończeniowych</label><div><label for="profileQty">Ilość (mb)</label><input id="profileQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="profileLabor">Robocizna (zł/mb)</label><input id="profileLabor" type="text" inputmode="decimal" value="28" disabled></div><div><label for="profileMat">Materiał (zł/mb)</label><input id="profileMat" type="text" inputmode="decimal" value="24" disabled></div></div>
+<div class="task-rate"><label class="choose"><input type="checkbox" id="mozaikaOn">Dopłata za układanie mozaiki</label><div><label for="mozaikaQty">Ilość (m²)</label><input id="mozaikaQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="mozaikaLabor">Robocizna (zł/m²)</label><input id="mozaikaLabor" type="text" inputmode="decimal" value="65" disabled></div></div>
+<div class="task-rate"><label class="choose"><input type="checkbox" id="rewizjaOn">Montaż rewizji pod płytkę</label><div><label for="rewizjaQty">Ilość (szt.)</label><input id="rewizjaQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="rewizjaLabor">Robocizna (zł/szt.)</label><input id="rewizjaLabor" type="text" inputmode="decimal" value="160" disabled></div><div><label for="rewizjaMat">Materiał (zł/szt.)</label><input id="rewizjaMat" type="text" inputmode="decimal" value="95" disabled></div></div></div></details>
       </details>
       <details class="fold" id="pdfDetails">      <summary>Dane klienta na PDF <small>opcjonalnie</small></summary>
       <div class="grid">
@@ -371,6 +376,18 @@
   var EXTRAS=[["ukos","Szlifowanie 45°","mb"],["otwory","Otwory w płytkach","szt."],["odplyw","Montaż odpływu liniowego","szt."],["wanna","Obudowa wanny","szt."],["wc","Montaż stelaża WC","szt."],["wneka","Wnęka prysznicowa","szt."],["cokoly","Montaż cokołów","mb"],["silikon","Silikonowanie","mb"],["dojazd","Dojazd","kpl."]];
   var RATE_IDS=["formatTile","fugaTyp","formatPrice0","formatPrice1","formatPrice2","formatPrice3","formatPrice4","plytki","zapas","chemia","fugaStandard","fugaEpoksyd","hydro","grunt","wyrownanie","ukosCena","otworyCena","odplywCena","wannaCena","wcCena","wnekaCena","cokolyCena","silikonCena","dojazdCena"],ALL_IDS=["metry","firma","klient","zakres","formatTile","fugaTyp","formatPrice0","formatPrice1","formatPrice2","formatPrice3","formatPrice4","plytki","zapas","chemia","fugaOn","fugaStandard","fugaEpoksyd","hydroOn","hydro","gruntOn","grunt","wyrownanieOn","wyrownanie","ukos","ukosCena","otwory","otworyCena","odplyw","odplywCena","wanna","wannaCena","wc","wcCena","wneka","wnekaCena","cokoly","cokolyCena","silikon","silikonCena","dojazd","dojazdCena","data"];
   var NUMBER_IDS=["metry","formatPrice0","formatPrice1","formatPrice2","formatPrice3","formatPrice4","plytki","zapas","chemia","fugaStandard","fugaEpoksyd","hydro","grunt","wyrownanie","ukos","ukosCena","otwory","otworyCena","odplyw","odplywCena","wanna","wannaCena","wc","wcCena","wneka","wnekaCena","cokoly","cokolyCena","silikon","silikonCena","dojazd","dojazdCena"], STORAGE_KEY="quotego-kalkulator-glazurnika-v1";
+  var LEGACY_FIELD_COUNT = ALL_IDS.length;
+  var OPTIONAL = [["starePlytki","Demontaż starych płytek","m²","55",null],["mata","Układanie maty odsprzęgającej","m²","30","45"],["profile","Montaż profili wykończeniowych","mb","28","24"],["mozaika","Dopłata za układanie mozaiki","m²","65",null],["rewizja","Montaż rewizji pod płytkę","szt.","160","95"]];
+  OPTIONAL.forEach(function(spec){
+    var id=spec[0], hasMaterial=spec[4]!==null;
+    DEFAULTS[id+"On"]="0"; DEFAULTS[id+"Qty"]="0"; DEFAULTS[id+"Labor"]=spec[3];
+    ALL_IDS.push(id+"On",id+"Qty",id+"Labor"); NUMBER_IDS.push(id+"Qty",id+"Labor");
+    RATE_IDS.push(id+"Labor");
+    if (hasMaterial) {
+      DEFAULTS[id+"Mat"]=spec[4]; ALL_IDS.push(id+"Mat"); NUMBER_IDS.push(id+"Mat");
+      RATE_IDS.push(id+"Mat");
+    }
+  });
   var vatRate=23,materialsMode="with";
   var lastText = "";
 
@@ -445,6 +462,12 @@
     el("fugaEpoksyd").disabled=!fugowanie||!epoxy;
     SURFACES.slice(1).forEach(function(spec){el(spec[0]).disabled=!el(spec[0]+"On").checked;});
     EXTRAS.forEach(function(spec){el(spec[0]+"Cena").disabled=num(spec[0])===0;});
+    OPTIONAL.forEach(function(spec){
+      var id=spec[0], off=!el(id+"On").checked;
+      el(id+"Qty").disabled=off;
+      el(id+"Labor").disabled=off;
+      if(spec[4]!==null) el(id+"Mat").disabled=off||without;
+    });
     el("printLaborOnly").hidden=!without;
     var invalid = NUMBER_IDS.filter(function(id){
       var field = el(id), invalidValue = !field.disabled && !Number.isFinite(num(id));
@@ -484,6 +507,12 @@
       line("Klej i chemia",m,"m²",num("chemia"));
     }
     EXTRAS.forEach(function(spec){line(spec[1],num(spec[0]),spec[2],num(spec[0]+"Cena"));});
+    OPTIONAL.forEach(function(spec){
+      var id=spec[0];
+      if (!el(id+"On").checked) return;
+      var rate=num(id+"Labor")+(without||spec[4]===null ? 0 : num(id+"Mat"));
+      line(spec[1],num(id+"Qty"),spec[2],round2(rate));
+    });
     var netto=round2(lines.reduce(function(sum,item){return sum+item.value;},0));
     var vat=round2(netto*vatRate/100), brutto=round2(netto+vat);
     if(brutto>1000000000){
@@ -552,13 +581,14 @@
       history.replaceState(null,"",location.pathname + location.search);
       if (hash.length > 24000) throw Error();
       var draft = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0);})));
-      var originalLength=ALL_IDS.length+1;
-      if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0 ||
-          !(draft.length===originalLength || (draft.length===originalLength+1 && draft[originalLength]==="without")) ||
-          draft.slice(1,originalLength).some(function(v){return typeof v!=="string";})) throw Error();
+      if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0) throw Error();
+      var without=(draft.length===ALL_IDS.length+2 || draft.length===LEGACY_FIELD_COUNT+2) && draft[draft.length-1]==="without";
+      var end=draft.length-(without?1:0);
+      if ((end!==ALL_IDS.length+1 && end!==LEGACY_FIELD_COUNT+1) ||
+          draft.slice(1,end).some(function(v){return typeof v!=="string";})) throw Error();
       vatRate = draft[0];
-      materialsMode = draft[originalLength]==="without" ? "without" : "with";
-      ALL_IDS.forEach(function(id,i){writeField(id,draft[i+1]);});
+      materialsMode = without ? "without" : "with";
+      ALL_IDS.slice(0,end-1).forEach(function(id,i){writeField(id,draft[i+1]);});
       el("pdfError").hidden=true;
       return true;
     } catch (_) {
@@ -643,7 +673,7 @@
     write("Pozycja",left+19,y+3,23,700,"#18202f","left",660);
     write("Wartość netto",right-19,y+3,23,700,"#18202f","right",300);
     y+=47;
-    var rowStep=quote.lines.length>12 ? 41 : 53;
+    var rowStep=quote.lines.length>16 ? 37 : (quote.lines.length>12 ? 41 : 53);
     quote.lines.forEach(function(line){
       write(line.label,left+19,y,26,400,"#18202f","left",735);
       write(zl(line.value),right-19,y,26,600,"#18202f","right",292);

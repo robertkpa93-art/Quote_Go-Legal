@@ -199,7 +199,12 @@
 <fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="gladzOn" >Gładź gipsowa</label></legend><div class="task-inputs"><div><label for="gladzQty">Ilość (m²)</label><input id="gladzQty" inputmode="decimal" value="25"></div><div><label for="gladzLabor">Robocizna (zł/m²)</label><input id="gladzLabor" inputmode="decimal" value="45"></div><div data-material-rate><label for="gladzMat">Materiał (zł/m²)</label><input id="gladzMat" inputmode="decimal" value="12"></div></div></fieldset>
 <fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="gruntowanieOn" checked>Gruntowanie</label></legend><div class="task-inputs"><div><label for="gruntowanieQty">Ilość (m²)</label><input id="gruntowanieQty" inputmode="decimal" value="40"></div><div><label for="gruntowanieLabor">Robocizna (zł/m²)</label><input id="gruntowanieLabor" inputmode="decimal" value="8"></div><div data-material-rate><label for="gruntowanieMat">Materiał (zł/m²)</label><input id="gruntowanieMat" inputmode="decimal" value="3"></div></div></fieldset>
 <fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="paneleOn" >Układanie paneli podłogowych</label></legend><div class="task-inputs"><div><label for="paneleQty">Ilość (m²)</label><input id="paneleQty" inputmode="decimal" value="20"></div><div><label for="paneleLabor">Robocizna (zł/m²)</label><input id="paneleLabor" inputmode="decimal" value="38"></div><div data-material-rate><label for="paneleMat">Materiał (zł/m²)</label><input id="paneleMat" inputmode="decimal" value="70"></div></div></fieldset>
-<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="zabudowaOn" >Zabudowa z płyt g-k</label></legend><div class="task-inputs"><div><label for="zabudowaQty">Ilość (m²)</label><input id="zabudowaQty" inputmode="decimal" value="10"></div><div><label for="zabudowaLabor">Robocizna (zł/m²)</label><input id="zabudowaLabor" inputmode="decimal" value="95"></div><div data-material-rate><label for="zabudowaMat">Materiał (zł/m²)</label><input id="zabudowaMat" inputmode="decimal" value="55"></div></div></fieldset></div>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="zabudowaOn" >Zabudowa z płyt g-k</label></legend><div class="task-inputs"><div><label for="zabudowaQty">Ilość (m²)</label><input id="zabudowaQty" inputmode="decimal" value="10"></div><div><label for="zabudowaLabor">Robocizna (zł/m²)</label><input id="zabudowaLabor" inputmode="decimal" value="95"></div><div data-material-rate><label for="zabudowaMat">Materiał (zł/m²)</label><input id="zabudowaMat" inputmode="decimal" value="55"></div></div></fieldset>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="skuwanieOn">Skuwanie starych płytek</label></legend><div class="task-inputs"><div><label for="skuwanieQty">Ilość (m²)</label><input id="skuwanieQty" inputmode="decimal" value="8"></div><div><label for="skuwanieLabor">Robocizna (zł/m²)</label><input id="skuwanieLabor" inputmode="decimal" value="45"></div><div data-material-rate><label for="skuwanieMat">Materiał (zł/m²)</label><input id="skuwanieMat" inputmode="decimal" value="5"></div></div></fieldset>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="wylewkaOn">Wylewka samopoziomująca</label></legend><div class="task-inputs"><div><label for="wylewkaQty">Ilość (m²)</label><input id="wylewkaQty" inputmode="decimal" value="20"></div><div><label for="wylewkaLabor">Robocizna (zł/m²)</label><input id="wylewkaLabor" inputmode="decimal" value="35"></div><div data-material-rate><label for="wylewkaMat">Materiał (zł/m²)</label><input id="wylewkaMat" inputmode="decimal" value="25"></div></div></fieldset>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="tapetaOn">Tapetowanie ścian</label></legend><div class="task-inputs"><div><label for="tapetaQty">Ilość (m²)</label><input id="tapetaQty" inputmode="decimal" value="12"></div><div><label for="tapetaLabor">Robocizna (zł/m²)</label><input id="tapetaLabor" inputmode="decimal" value="55"></div><div data-material-rate><label for="tapetaMat">Materiał (zł/m²)</label><input id="tapetaMat" inputmode="decimal" value="30"></div></div></fieldset>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="wykladzinaOn">Montaż wykładziny podłogowej</label></legend><div class="task-inputs"><div><label for="wykladzinaQty">Ilość (m²)</label><input id="wykladzinaQty" inputmode="decimal" value="16"></div><div><label for="wykladzinaLabor">Robocizna (zł/m²)</label><input id="wykladzinaLabor" inputmode="decimal" value="35"></div><div data-material-rate><label for="wykladzinaMat">Materiał (zł/m²)</label><input id="wykladzinaMat" inputmode="decimal" value="55"></div></div></fieldset>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="hydroOn">Hydroizolacja podpłytkowa</label></legend><div class="task-inputs"><div><label for="hydroQty">Ilość (m²)</label><input id="hydroQty" inputmode="decimal" value="8"></div><div><label for="hydroLabor">Robocizna (zł/m²)</label><input id="hydroLabor" inputmode="decimal" value="36"></div><div data-material-rate><label for="hydroMat">Materiał (zł/m²)</label><input id="hydroMat" inputmode="decimal" value="18"></div></div></fieldset></div>
 </section>
 <details class="fold" id="pdfDetails">      <summary>Dane klienta na PDF <small>opcjonalnie</small></summary>
       <div class="grid">
@@ -360,10 +365,10 @@
 <script>
 (function(){
   "use strict";
-  var DEFAULTS={"firma":"","klient":"","zakres":"Remont mieszkania","malowanieOn":"1","malowanieQty":"40","malowanieLabor":"25","malowanieMat":"8","gladzOn":"0","gladzQty":"25","gladzLabor":"45","gladzMat":"12","gruntowanieOn":"1","gruntowanieQty":"40","gruntowanieLabor":"8","gruntowanieMat":"3","paneleOn":"0","paneleQty":"20","paneleLabor":"38","paneleMat":"70","zabudowaOn":"0","zabudowaQty":"10","zabudowaLabor":"95","zabudowaMat":"55"};
-  var TASKS=[["malowanie","Malowanie ścian i sufitów"],["gladz","Gładź gipsowa"],["gruntowanie","Gruntowanie"],["panele","Układanie paneli podłogowych"],["zabudowa","Zabudowa z płyt g-k"]];
-  var RATE_IDS=["malowanieLabor","malowanieMat","gladzLabor","gladzMat","gruntowanieLabor","gruntowanieMat","paneleLabor","paneleMat","zabudowaLabor","zabudowaMat"], ALL_IDS=["firma","klient","zakres","data","malowanieOn","malowanieQty","malowanieLabor","malowanieMat","gladzOn","gladzQty","gladzLabor","gladzMat","gruntowanieOn","gruntowanieQty","gruntowanieLabor","gruntowanieMat","paneleOn","paneleQty","paneleLabor","paneleMat","zabudowaOn","zabudowaQty","zabudowaLabor","zabudowaMat"];
-  var NUMBER_IDS=["malowanieQty","malowanieLabor","malowanieMat","gladzQty","gladzLabor","gladzMat","gruntowanieQty","gruntowanieLabor","gruntowanieMat","paneleQty","paneleLabor","paneleMat","zabudowaQty","zabudowaLabor","zabudowaMat"], STORAGE_KEY="quotego-kalkulator-remontow-v1";
+  var DEFAULTS={"firma":"","klient":"","zakres":"Remont mieszkania","malowanieOn":"1","malowanieQty":"40","malowanieLabor":"25","malowanieMat":"8","gladzOn":"0","gladzQty":"25","gladzLabor":"45","gladzMat":"12","gruntowanieOn":"1","gruntowanieQty":"40","gruntowanieLabor":"8","gruntowanieMat":"3","paneleOn":"0","paneleQty":"20","paneleLabor":"38","paneleMat":"70","zabudowaOn":"0","zabudowaQty":"10","zabudowaLabor":"95","zabudowaMat":"55","skuwanieOn":"0","skuwanieQty":"8","skuwanieLabor":"45","skuwanieMat":"5","wylewkaOn":"0","wylewkaQty":"20","wylewkaLabor":"35","wylewkaMat":"25","tapetaOn":"0","tapetaQty":"12","tapetaLabor":"55","tapetaMat":"30","wykladzinaOn":"0","wykladzinaQty":"16","wykladzinaLabor":"35","wykladzinaMat":"55","hydroOn":"0","hydroQty":"8","hydroLabor":"36","hydroMat":"18"};
+  var TASKS=[["malowanie","Malowanie ścian i sufitów"],["gladz","Gładź gipsowa"],["gruntowanie","Gruntowanie"],["panele","Układanie paneli podłogowych"],["zabudowa","Zabudowa z płyt g-k"],["skuwanie","Skuwanie starych płytek"],["wylewka","Wylewka samopoziomująca"],["tapeta","Tapetowanie ścian"],["wykladzina","Montaż wykładziny podłogowej"],["hydro","Hydroizolacja podpłytkowa"]];
+  var RATE_IDS=["malowanieLabor","malowanieMat","gladzLabor","gladzMat","gruntowanieLabor","gruntowanieMat","paneleLabor","paneleMat","zabudowaLabor","zabudowaMat","skuwanieLabor","skuwanieMat","wylewkaLabor","wylewkaMat","tapetaLabor","tapetaMat","wykladzinaLabor","wykladzinaMat","hydroLabor","hydroMat"], ALL_IDS=["firma","klient","zakres","data","malowanieOn","malowanieQty","malowanieLabor","malowanieMat","gladzOn","gladzQty","gladzLabor","gladzMat","gruntowanieOn","gruntowanieQty","gruntowanieLabor","gruntowanieMat","paneleOn","paneleQty","paneleLabor","paneleMat","zabudowaOn","zabudowaQty","zabudowaLabor","zabudowaMat","skuwanieOn","skuwanieQty","skuwanieLabor","skuwanieMat","wylewkaOn","wylewkaQty","wylewkaLabor","wylewkaMat","tapetaOn","tapetaQty","tapetaLabor","tapetaMat","wykladzinaOn","wykladzinaQty","wykladzinaLabor","wykladzinaMat","hydroOn","hydroQty","hydroLabor","hydroMat"];
+  var NUMBER_IDS=["malowanieQty","malowanieLabor","malowanieMat","gladzQty","gladzLabor","gladzMat","gruntowanieQty","gruntowanieLabor","gruntowanieMat","paneleQty","paneleLabor","paneleMat","zabudowaQty","zabudowaLabor","zabudowaMat","skuwanieQty","skuwanieLabor","skuwanieMat","wylewkaQty","wylewkaLabor","wylewkaMat","tapetaQty","tapetaLabor","tapetaMat","wykladzinaQty","wykladzinaLabor","wykladzinaMat","hydroQty","hydroLabor","hydroMat"], STORAGE_KEY="quotego-kalkulator-remontow-v1";
   var vatRate=23,materialsMode="with";
   var lastText = "";
 
@@ -529,13 +534,18 @@
       history.replaceState(null,"",location.pathname + location.search);
       if (hash.length > 24000) throw Error();
       var draft = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0);})));
-      var originalLength=ALL_IDS.length+1;
-      if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0 ||
-          !(draft.length===originalLength || (draft.length===originalLength+1 && draft[originalLength]==="without")) ||
-          draft.slice(1,originalLength).some(function(v){return typeof v!=="string";})) throw Error();
+      if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0) throw Error();
+      // Keep older Messenger handoff links usable after adding optional items.
+      var without=draft[draft.length-1]==="without";
+      var count=draft.length-1-Number(without), legacyCount=24;
+      if ((count!==legacyCount && count!==ALL_IDS.length) ||
+          draft.slice(1,count+1).some(function(v){return typeof v!=="string";})) throw Error();
       vatRate = draft[0];
-      materialsMode = draft[originalLength]==="without" ? "without" : "with";
-      ALL_IDS.forEach(function(id,i){writeField(id,draft[i+1]);});
+      materialsMode = without ? "without" : "with";
+      ALL_IDS.forEach(function(id,i){
+        if(i<count) writeField(id,draft[i+1]);
+        else if(id.endsWith("On")) el(id).checked=false;
+      });
       el("pdfError").hidden=true;
       return true;
     } catch (_) {
@@ -797,4 +807,5 @@
 <script defer src="/expertbud-qr.js"></script>
 </body>
 </html>
+
 

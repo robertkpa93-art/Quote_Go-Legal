@@ -144,6 +144,13 @@
   .task-rate .choose{display:flex;align-items:center;gap:8px;min-height:42px}
   .choose input{width:20px;min-height:20px;accent-color:#a78bfa}
   .extras{margin-top:12px}
+  .fence-extra{border:1px solid #554283;border-radius:12px;padding:8px 10px 12px;min-width:0;margin:0 0 9px}
+  .fence-extra legend{padding:0 5px}
+  .fence-extra legend label{margin:0;min-height:44px}
+  .fence-extra .extra-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .fence-extra .extra-fields label{font-size:12px;line-height:1.25;min-height:2.5em;margin:0 0 3px}
+  .fence-extra .extra-fields input{padding:8px 6px}
+  .fence-extra [hidden]{display:none}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   @media(max-width:460px){.task-grid{grid-template-columns:1fr}}
   .fence-quick{align-items:end;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -221,6 +228,14 @@
 <div class="grid"><div><label for="modul">Rozstaw modułu panelu (m)</label><input id="modul" type="text" inputmode="decimal" value="2,50" maxlength="18" ></div><div><label for="panele">Panele do wyceny (szt.)</label><input id="panele" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="slupki">Słupki panelowe do wyceny (szt.)</label><input id="slupki" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="podmurowki">Podmurówki do wyceny (szt.)</label><input id="podmurowki" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="bramyIle">Liczba bram (szt.)</label><input id="bramyIle" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="furtkiIle">Liczba furtek (szt.)</label><input id="furtkiIle" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div></div>
 <p class="note" id="countPreview"></p>
 </details>
+<details class="fold" id="extrasGroup"><summary>Prace dodatkowe <small>5 opcjonalnych</small></summary>
+<p class="note">Zaznacz tylko prace poza zakresem standardowego montażu. Wpisz ilość i własną stawkę netto.</p>
+<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="demontazOn"> Demontaż starego ogrodzenia</label></legend><div class="extra-fields" id="demontazFields" hidden><div><label for="demontazQty">Ilość (mb)</label><input id="demontazQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="demontazLabor">Robocizna (zł/mb)</label><input id="demontazLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="oczyszczenieOn"> Oczyszczenie pasa z krzewów</label></legend><div class="extra-fields" id="oczyszczenieFields" hidden><div><label for="oczyszczenieQty">Ilość (mb)</label><input id="oczyszczenieQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="oczyszczenieLabor">Robocizna (zł/mb)</label><input id="oczyszczenieLabor" type="text" inputmode="decimal" value="18" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="tasmyOn"> Montaż taśmy osłonowej</label></legend><div class="extra-fields" id="tasmyFields" hidden><div><label for="tasmyQty">Ilość (mb)</label><input id="tasmyQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="tasmyLabor">Robocizna (zł/mb)</label><input id="tasmyLabor" type="text" inputmode="decimal" value="25" maxlength="18"></div><div data-extra-material><label for="tasmyMat">Materiał (zł/mb)</label><input id="tasmyMat" type="text" inputmode="decimal" value="25" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="napedOn"> Montaż automatyki do bramy</label></legend><div class="extra-fields" id="napedFields" hidden><div><label for="napedQty">Ilość (kpl.)</label><input id="napedQty" type="text" inputmode="decimal" value="1" maxlength="18"></div><div><label for="napedLabor">Robocizna (zł/kpl.)</label><input id="napedLabor" type="text" inputmode="decimal" value="650" maxlength="18"></div><div data-extra-material><label for="napedMat">Materiał (zł/kpl.)</label><input id="napedMat" type="text" inputmode="decimal" value="1450" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="przepustOn"> Przepust pod okablowanie bramy</label></legend><div class="extra-fields" id="przepustFields" hidden><div><label for="przepustQty">Ilość (mb)</label><input id="przepustQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="przepustLabor">Robocizna (zł/mb)</label><input id="przepustLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div><div data-extra-material><label for="przepustMat">Materiał (zł/mb)</label><input id="przepustMat" type="text" inputmode="decimal" value="15" maxlength="18"></div></div></fieldset>
+</details>
 <details class="fold" id="pdfDetails">      <summary>Dane klienta na PDF <small>opcjonalnie</small></summary>
       <div class="grid">
         <div><label for="firma">Nazwa firmy (opcjonalnie)</label><input id="firma" type="text" maxlength="120" placeholder="np. Ogrodzenia Kowalski" autocomplete="organization"></div>
@@ -273,8 +288,28 @@
   "use strict";
   var DEFAULTS={"metry":"40","brama":"4","furtka":"1","modul":"2,50","panele":"","slupki":"","podmurowki":"","bramyIle":"","furtkiIle":"","montaz":"95","montazPod":"25","montazBramy":"550","montazFurtki":"250","transport":"0","cenaPanel":"130","cenaSlup":"75","cenaPod":"90","cenaBrama":"2400","cenaFurtka":"820","beton":"0","podOn":"1","firma":"","klient":"","zakres":"Montaż ogrodzenia panelowego"};
   var RATE_IDS=["montaz","montazPod","montazBramy","montazFurtki","transport","cenaPanel","cenaSlup","cenaPod","cenaBrama","cenaFurtka","beton","modul"];
-  var ALL_IDS=Object.keys(DEFAULTS).concat("data");
+  var LEGACY_IDS=Object.keys(DEFAULTS).concat("data");
   var NUMBER_IDS=["metry","brama","furtka","modul","panele","slupki","podmurowki","bramyIle","furtkiIle","montaz","montazPod","montazBramy","montazFurtki","transport","cenaPanel","cenaSlup","cenaPod","cenaBrama","cenaFurtka","beton"];
+  var EXTRAS=[["demontaz","Demontaż starego ogrodzenia","mb","35",null],["oczyszczenie","Oczyszczenie pasa z krzewów","mb","18",null],["tasmy","Montaż taśmy osłonowej","mb","25","25"],["naped","Montaż automatyki do bramy","kpl.","650","1450"],["przepust","Przepust pod okablowanie bramy","mb","35","15"]];
+  var EXTRA_QTY_IDS=EXTRAS.map(function(item){return item[0]+"Qty";});
+  var EXTRA_NUMBER_IDS=[];
+  var ALL_IDS=LEGACY_IDS.slice();
+  EXTRAS.forEach(function(item){
+    var id=item[0], hasMaterial=item[4]!==null;
+    DEFAULTS[id+"On"]="0";
+    DEFAULTS[id+"Qty"]=item[2]==="kpl."?"1":"";
+    DEFAULTS[id+"Labor"]=item[3];
+    ALL_IDS.push(id+"On",id+"Qty",id+"Labor");
+    EXTRA_NUMBER_IDS.push(id+"Qty",id+"Labor");
+    RATE_IDS.push(id+"Labor");
+    if(hasMaterial){
+      DEFAULTS[id+"Mat"]=item[4];
+      ALL_IDS.push(id+"Mat");
+      EXTRA_NUMBER_IDS.push(id+"Mat");
+      RATE_IDS.push(id+"Mat");
+    }
+  });
+  NUMBER_IDS=NUMBER_IDS.concat(EXTRA_NUMBER_IDS);
   var MAIN_IDS=["metry","brama","furtka"], COUNT_IDS=["panele","slupki","podmurowki","bramyIle","furtkiIle"];
   var STORAGE_KEY="quotego-kalkulator-ogrodzen-v1";
 
@@ -343,15 +378,28 @@
     materialIds.forEach(function(id){el(id).disabled=without;});
     ["montazPod","cenaPod","podmurowki"].forEach(function(id){el(id).disabled=!pod||(id!=="montazPod"&&without);});
     el("materialsFields").hidden=without;
+    EXTRAS.forEach(function(item){
+      var id=item[0], on=el(id+"On").checked;
+      el(id+"Fields").hidden=!on;
+      el(id+"Qty").disabled=el(id+"Labor").disabled=!on;
+      if(item[4]!==null){
+        var mat=el(id+"Mat");
+        mat.disabled=!on||without;
+        mat.parentElement.hidden=without;
+      }
+    });
     var m=num("metry"), gate=num("brama"), door=num("furtka"), run=round2(m-gate-door);
     var errorText="", invalid=NUMBER_IDS.filter(function(id){
       if(el(id).disabled) return false;
-      var v=num(id), limit=MAIN_IDS.includes(id)?10000:COUNT_IDS.includes(id)?10000:100000;
+      var v=num(id), extraQty=EXTRA_QTY_IDS.includes(id);
+      var limit=MAIN_IDS.includes(id)||COUNT_IDS.includes(id)||extraQty?10000:100000;
+      if(extraQty) return !(v>0&&v<=limit&&(id!=="napedQty"||Number.isInteger(v)));
       if(id==="modul") return !(v>=0.25 && v<=5);
       if(!Number.isFinite(v)||v>limit) return true;
       return COUNT_IDS.includes(id)&&!Number.isInteger(v);
     });
-    if(invalid.length) errorText="Sprawdź zaznaczone pola. Stawki i wymiary wpisuj np. 85,50, a ilości sztuk jako liczby całkowite. Rozstaw modułu: od 0,25 do 5 m.";
+    if(invalid.some(function(id){return EXTRA_NUMBER_IDS.includes(id);})) errorText="Sprawdź prace dodatkowe: ilość musi być większa od zera, a liczba kompletów całkowita. Stawki wpisz np. 25,50 zł.";
+    else if(invalid.length) errorText="Sprawdź zaznaczone pola. Stawki i wymiary wpisuj np. 85,50, a ilości sztuk jako liczby całkowite. Rozstaw modułu: od 0,25 do 5 m.";
     if(!errorText && (m<=0 || run<0)){
       errorText=m<=0?"Wpisz długość całej linii większą od zera.":"Suma szerokości bram i furtek nie może przekraczać długości całej linii.";
       invalid=m<=0?["metry"]:MAIN_IDS.slice();
@@ -379,7 +427,8 @@
       el("quickTotal").textContent="Sprawdź pola";
       el("countPreview").textContent="";
       if(invalid.some(function(id){return COUNT_IDS.includes(id)||id==="modul";})) el("countsGroup").open=true;
-      if(invalid.some(function(id){return RATE_IDS.includes(id)&&id!=="modul";})) el("ratesGroup").open=true;
+      if(invalid.some(function(id){return RATE_IDS.includes(id)&&id!=="modul"&&!EXTRA_NUMBER_IDS.includes(id);})) el("ratesGroup").open=true;
+      if(invalid.some(function(id){return EXTRA_NUMBER_IDS.includes(id);})) el("extrasGroup").open=true;
       lastText="";
       return null;
     }
@@ -406,6 +455,11 @@
       line("Beton i drobne materiały",1,"kpl.",num("beton"));
     }
 
+    EXTRAS.forEach(function(item){
+      var id=item[0];
+      if(el(id+"On").checked) line(item[1],num(id+"Qty"),item[2],
+        round2(num(id+"Labor")+(!without&&item[4]!==null?num(id+"Mat"):0)));
+    });
     var netto=round2(lines.reduce(function(sum,item){return sum+item.value;},0));
     var vat=round2(netto*vatRate/100), brutto=round2(netto+vat);
     if(brutto>1000000000){
@@ -474,13 +528,16 @@
       history.replaceState(null,"",location.pathname + location.search);
       if (hash.length > 24000) throw Error();
       var draft = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0);})));
-      var originalLength=ALL_IDS.length+1;
-      if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0 ||
-          !(draft.length===originalLength || (draft.length===originalLength+1 && draft[originalLength]==="without")) ||
-          draft.slice(1,originalLength).some(function(v){return typeof v!=="string";})) throw Error();
-      vatRate = draft[0];
-      materialsMode = draft[originalLength]==="without" ? "without" : "with";
-      ALL_IDS.forEach(function(id,i){writeField(id,draft[i+1]);});
+      if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0) throw Error();
+      var ids=[ALL_IDS,LEGACY_IDS].find(function(candidate){
+        var len=candidate.length+1;
+        return draft.length===len||(draft.length===len+1&&draft[len]==="without");
+      });
+      if(!ids || draft.slice(1,ids.length+1).some(function(v){return typeof v!=="string";})) throw Error();
+      vatRate=draft[0];
+      materialsMode=draft[ids.length+1]==="without"?"without":"with";
+      ids.forEach(function(id,i){writeField(id,draft[i+1]);});
+      if(EXTRAS.some(function(item){return el(item[0]+"On").checked;})) el("extrasGroup").open=true;
       el("pdfError").hidden=true;
       return true;
     } catch (_) {
@@ -622,7 +679,7 @@
     var bytes=new TextEncoder().encode(JSON.stringify(fields));
     if(bytes.length>18000) throw Error();
     var encoded=btoa(String.fromCharCode.apply(null,bytes)).replace(/\+/g,"-").replace(/\//g,"_");
-    return location.origin+"/kalkulator-ogrodzen.html#qg-pdf="+encoded;
+    return location.origin+"/kalkulator-ogrodzen.html"+location.search+"#qg-pdf="+encoded;
   }
   function openQuoteInBrowser(file){
     var url = transferUrl();
