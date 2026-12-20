@@ -596,10 +596,9 @@
       vatRate=draft[0];
       materialsMode=draft[ids.length+1]==="without"?"without":"with";
       ids.forEach(function(id,i){writeField(id,draft[i+1]);});
-      if(extra){
-        setCustomVisible(true,false);
-        CUSTOM_IDS.forEach(function(id,i){writeField(id,extra[i]);});
-      }
+      if(ids===LEGACY_IDS) ALL_IDS.slice(LEGACY_IDS.length).forEach(function(id){writeField(id,DEFAULTS[id]);});
+      setCustomVisible(Boolean(extra),false);
+      if(extra) CUSTOM_IDS.forEach(function(id,i){writeField(id,extra[i]);});
       if(EXTRAS.some(function(item){return el(item[0]+"On").checked;})) el("extrasGroup").open=true;
       el("pdfError").hidden=true;
       return true;

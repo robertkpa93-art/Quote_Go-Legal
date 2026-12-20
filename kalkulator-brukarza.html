@@ -677,10 +677,9 @@
         EXTRA_CHECK_IDS.forEach(function(id,i){el(id).checked=extra[i];});
         EXTRA_VALUE_IDS.forEach(function(id,i){el(id).value=extra[EXTRA_CHECK_IDS.length+i];});
       }
-      if(custom){
-        showCustom(true);
-        CUSTOM_IDS.forEach(function(id,i){el(id).value=custom.values[i];});
-      }
+      if(!extra) EXTRA_CHECK_IDS.forEach(function(id){el(id).checked=false;});
+      showCustom(!!custom);
+      if(custom) CUSTOM_IDS.forEach(function(id,i){el(id).value=custom.values[i];});
       el("pdfError").hidden=true;
       return true;
     } catch (_) {
