@@ -122,7 +122,9 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:10px 0}footer a{te
 <div class="catalog" id="catalog"></div>
 <div class="quote" id="quote"></div>
 <div class="totals" id="totals"></div>
-<button class="btn btn-yellow no-print" id="printBtn" type="button">Zapisz wycenę jako PDF</button>
+<a class="btn btn-yellow no-print" id="printBtn" href="/przykladowa-oferta.pdf" target="_blank" rel="noopener">Zobacz wycenę demo jako PDF</a>
+<a class="no-print" id="demoPdfDownload" download="QuoteGo-wycena-demo.pdf" hidden>Pobierz PDF</a>
+<p class="no-print" id="demoPdfStatus" role="status"></p>
 <a class="btn no-print" href="https://www.quotegoapp.pl/przykladowa-oferta.pdf" target="_blank" rel="noopener">Zobacz przykładową ofertę PDF</a>
 </div></div></section>
 
@@ -217,12 +219,98 @@ function renderQuote(){
   renderTotals();
 }
 function renderTotals(){
+  $('demoPdfDownload').hidden=true;
   const netto = quote.reduce((s,r)=>s+r.qty*r.price,0);
   const vat = netto*0.23;
   $("totals").innerHTML = "Netto: "+fmt(netto)+"<br>VAT 23%: "+fmt(vat)+"<br><b>Razem brutto: "+fmt(netto+vat)+"</b>";
 }
 $("search").addEventListener("input",renderCatalog);
-$("printBtn").addEventListener("click",()=>window.print());
+let demoPdfUrl = '';
+function buildDemoPdf(rows) {
+  const width = 1240, height = 1754, rowsPerPage = 19;
+  const total = rows.reduce((sum, row) => sum + row.qty * row.price, 0);
+  const pages = [];
+  for (let first = 0; first < rows.length; first += rowsPerPage) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width; canvas.height = height;
+    const g = canvas.getContext('2d', {alpha:false});
+    if (!g) throw Error('PDF canvas unavailable');
+    function box(x,y,w,h,color) { g.fillStyle=color; g.fillRect(x,y,w,h); }
+    function label(value,x,y,size,weight=400,align='left',max) {
+      g.fillStyle='#18202f'; g.font=weight+' '+size+'px Arial, sans-serif'; g.textAlign=align;
+      g.fillText(String(value),x,y,max);
+    }
+    const last = first + rowsPerPage >= rows.length;
+    box(0,0,width,height,'#fff');
+    label('QuoteGo · Wycena demo',80,122,50,700);
+    label('Dokument poglądowy',80,176,26);
+    box(80,224,1080,59,'#eef1f5');
+    label('Usługa',98,262,24,700);
+    label('Ilość',735,262,24,700,'right');
+    label('Cena netto',933,262,24,700,'right');
+    label('Wartość netto',1142,262,24,700,'right');
+    rows.slice(first,first+rowsPerPage).forEach((row,i)=>{
+      const y=323+i*53;
+      label(row.name,98,y,25,400,'left',470);
+      label(row.qty.toLocaleString('pl-PL')+' '+row.unit,735,y,25,400,'right',147);
+      label(fmt(row.price),933,y,25,400,'right',184);
+      label(fmt(row.qty*row.price),1142,y,25,700,'right',189);
+      box(80,y+16,1080,1,'#dbe1e9');
+    });
+    if(last){
+      label('Razem netto',98,1410,26,700);
+      label(fmt(total),1142,1410,26,700,'right');
+      label('VAT 23%',98,1463,26,700);
+      label(fmt(total*.23),1142,1463,26,700,'right');
+      box(80,1494,1080,74,'#ffdb68');
+      label('RAZEM BRUTTO',98,1544,30,700);
+      label(fmt(total+total*.23),1142,1544,35,700,'right');
+    }
+    label((pages.length+1)+' / '+Math.ceil(rows.length/rowsPerPage),1160,1670,24,400,'right');
+    const jpeg=canvas.toDataURL('image/jpeg',.92).split(',')[1];
+    if(!jpeg) throw Error('PDF page unavailable');
+    pages.push(Uint8Array.from(atob(jpeg),c=>c.charCodeAt(0)));
+  }
+  const encoder=new TextEncoder(), chunks=[], offsets=[0];
+  let length=0;
+  function add(data){const bytes=typeof data==='string'?encoder.encode(data):data;chunks.push(bytes);length+=bytes.length;}
+  function object(id,...parts){offsets[id]=length;add(id+' 0 obj\n');parts.forEach(add);add('\nendobj\n');}
+  add('%PDF-1.4\n%âãÏÓ\n');
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  object(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+  pages.forEach((jpeg,i)=>{
+    const id=3+i*3, draw='q\n595.276 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+    object(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.89] /Resources << /XObject << /Im0 '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>');
+    object(id+1,'<< /Type /XObject /Subtype /Image /Width '+width+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg,'\nendstream');
+    object(id+2,'<< /Length '+draw.length+' >>\nstream\n',draw,'endstream');
+  });
+  const start=length;
+  add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+  offsets.slice(1).forEach(pos=>add(String(pos).padStart(10,'0')+' 00000 n \n'));
+  add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});
+}
+$('printBtn').addEventListener('click',event=>{
+  const link=event.currentTarget, status=$('demoPdfStatus'), download=$('demoPdfDownload');
+  status.textContent='';
+  if (!quote.length) {
+    link.href='/przykladowa-oferta.pdf';
+    download.hidden=true;
+    return;
+  }
+  try {
+    const pdf=buildDemoPdf(quote);
+    if(demoPdfUrl) URL.revokeObjectURL(demoPdfUrl);
+    demoPdfUrl=URL.createObjectURL(pdf);
+    link.href=demoPdfUrl;
+    download.href=demoPdfUrl;
+    download.hidden=false;
+  } catch {
+    event.preventDefault();
+    download.hidden=true;
+    status.textContent='Nie udało się przygotować PDF. Twoja wycena jest na miejscu. Spróbuj ponownie.';
+  }
+});
 renderBranches(); renderCatalog(); renderQuote();
 </script>
 <!-- Cloudflare Web Analytics: wklej własny snippet przed publikacją -->
