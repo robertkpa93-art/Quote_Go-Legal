@@ -190,14 +190,14 @@
 <div data-format-rate="4" hidden><div><label for="formatPrice4">Układanie 120×120 (zł/m²)</label><input id="formatPrice4" type="text" inputmode="decimal" value="235"></div></div>
         <div><label id="vatLabelForm">VAT</label><div class="vatrow" role="group" aria-labelledby="vatLabelForm"><button type="button" data-vat="23" aria-pressed="true">23%</button><button type="button" data-vat="8" aria-pressed="false">8%</button><button type="button" data-vat="0" aria-pressed="false">0%</button></div></div></div>
         <div id="materialsFields"><p class="section">Płytki i chemia</p><div class="grid"><div><label for="plytki">Cena płytek dla klienta (zł/m²)</label><input id="plytki" type="text" inputmode="decimal" value="90"></div><div><label for="zapas">Zapas na docinki (%)</label><input id="zapas" type="text" inputmode="decimal" value="10"></div><div><label for="chemia">Klej i chemia (zł/m²)</label><input id="chemia" type="text" inputmode="decimal" value="22"></div></div></div>
-        <p class="section">Prace rozliczane za m²</p><div class="task-grid">
+        <p class="section">Przygotowanie podłoża i fugowanie · stawki za m²</p><div class="task-grid">
         <div class="task-rate"><label class="choose"><input type="checkbox" id="fugaOn" checked>Fugowanie</label><label class="sr-only" for="fugaTyp">Rodzaj fugi</label><select id="fugaTyp"><option value="0">Standardowa</option><option value="1">Epoksydowa</option></select><div id="fugaStdField"><div><label for="fugaStandard">Fugowanie standardowe (zł/m²)</label><input id="fugaStandard" type="text" inputmode="decimal" value="25"></div></div><div id="fugaEpoField" hidden><div><label for="fugaEpoksyd">Fugowanie epoksydowe (zł/m²)</label><input id="fugaEpoksyd" type="text" inputmode="decimal" value="55"></div></div></div>
 <div class="task-rate"><label class="choose"><input type="checkbox" id="hydroOn">Hydroizolacja</label><div><label for="hydro">Hydroizolacja (zł/m²)</label><input id="hydro" type="text" inputmode="decimal" value="35"></div></div>
 <div class="task-rate"><label class="choose"><input type="checkbox" id="gruntOn">Gruntowanie</label><div><label for="grunt">Gruntowanie (zł/m²)</label><input id="grunt" type="text" inputmode="decimal" value="8"></div></div>
 <div class="task-rate"><label class="choose"><input type="checkbox" id="wyrownanieOn">Wyrównanie podłoża</label><div><label for="wyrownanie">Wyrównanie podłoża (zł/m²)</label><input id="wyrownanie" type="text" inputmode="decimal" value="35"></div></div>
-        </div><details class="fold extras"><summary>Prace dodatkowe i dojazd</summary>
-        <p class="note">Wpisz ilość, aby dodać pozycję do wyceny. Dla kosztu dojazdu wpisz ilość 1.</p><div class="task-grid"><div class="task-rate"><div><label for="ukos">Szlifowanie 45° (mb)</label><input id="ukos" type="text" inputmode="decimal" value="0"></div><div><label for="ukosCena">Szlifowanie 45° (zł/mb)</label><input id="ukosCena" type="text" inputmode="decimal" value="100"></div></div>
-<div class="task-rate"><div><label for="otwory">Otwory w płytkach (szt.)</label><input id="otwory" type="text" inputmode="decimal" value="0"></div><div><label for="otworyCena">Otwory w płytkach (zł/szt.)</label><input id="otworyCena" type="text" inputmode="decimal" value="50"></div></div>
+        </div><details class="fold extras"><summary>Prace dodatkowe</summary><p class="section">Wykończenia, zabudowy i dojazd</p>
+        <p class="note">Wpisz ilość, aby dodać pozycję do wyceny. Dla kosztu dojazdu wpisz ilość 1.</p><div class="task-grid"><div class="task-rate"><div><label for="ukos">Szlif krawędzi płytek 45° (mb)</label><input id="ukos" type="text" inputmode="decimal" value="0"></div><div><label for="ukosCena">Szlif krawędzi płytek 45° (zł/mb)</label><input id="ukosCena" type="text" inputmode="decimal" value="100"></div></div>
+<div class="task-rate"><div><label for="otwory">Wiercenie otworów w płytkach (szt.)</label><input id="otwory" type="text" inputmode="decimal" value="0"></div><div><label for="otworyCena">Wiercenie otworów w płytkach (zł/szt.)</label><input id="otworyCena" type="text" inputmode="decimal" value="50"></div></div>
 <div class="task-rate"><div><label for="odplyw">Montaż odpływu liniowego (szt.)</label><input id="odplyw" type="text" inputmode="decimal" value="0"></div><div><label for="odplywCena">Montaż odpływu liniowego (zł/szt.)</label><input id="odplywCena" type="text" inputmode="decimal" value="300"></div></div>
 <div class="task-rate"><div><label for="wanna">Obudowa wanny (szt.)</label><input id="wanna" type="text" inputmode="decimal" value="0"></div><div><label for="wannaCena">Obudowa wanny (zł/szt.)</label><input id="wannaCena" type="text" inputmode="decimal" value="450"></div></div>
 <div class="task-rate"><div><label for="wc">Montaż stelaża WC (szt.)</label><input id="wc" type="text" inputmode="decimal" value="0"></div><div><label for="wcCena">Montaż stelaża WC (zł/szt.)</label><input id="wcCena" type="text" inputmode="decimal" value="350"></div></div>
@@ -205,7 +205,7 @@
 <div class="task-rate"><div><label for="cokoly">Montaż cokołów (mb)</label><input id="cokoly" type="text" inputmode="decimal" value="0"></div><div><label for="cokolyCena">Montaż cokołów (zł/mb)</label><input id="cokolyCena" type="text" inputmode="decimal" value="40"></div></div>
 <div class="task-rate"><div><label for="silikon">Silikonowanie (mb)</label><input id="silikon" type="text" inputmode="decimal" value="0"></div><div><label for="silikonCena">Silikonowanie (zł/mb)</label><input id="silikonCena" type="text" inputmode="decimal" value="18"></div></div>
 <div class="task-rate"><div><label for="dojazd">Dojazd (kpl.)</label><input id="dojazd" type="text" inputmode="decimal" value="0"></div><div><label for="dojazdCena">Dojazd (zł/kpl.)</label><input id="dojazdCena" type="text" inputmode="decimal" value="0"></div></div></div>
-<p class="section">Dodatkowe pozycje opcjonalne</p><p class="note">Zaznacz pozycję i wpisz ilość. W trybie „Bez materiału” liczy się tylko robocizna.</p><div class="task-grid"><div class="task-rate"><label class="choose"><input type="checkbox" id="starePlytkiOn">Demontaż starych płytek</label><div><label for="starePlytkiQty">Ilość (m²)</label><input id="starePlytkiQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="starePlytkiLabor">Robocizna (zł/m²)</label><input id="starePlytkiLabor" type="text" inputmode="decimal" value="55" disabled></div></div>
+<p class="section">Demontaż, mata i akcesoria</p><p class="note">Zaznacz pozycję i wpisz ilość. W trybie „Bez materiału” liczy się tylko robocizna.</p><div class="task-grid"><div class="task-rate"><label class="choose"><input type="checkbox" id="starePlytkiOn">Demontaż starych płytek</label><div><label for="starePlytkiQty">Ilość (m²)</label><input id="starePlytkiQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="starePlytkiLabor">Robocizna (zł/m²)</label><input id="starePlytkiLabor" type="text" inputmode="decimal" value="55" disabled></div></div>
 <div class="task-rate"><label class="choose"><input type="checkbox" id="mataOn">Układanie maty odsprzęgającej</label><div><label for="mataQty">Ilość (m²)</label><input id="mataQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="mataLabor">Robocizna (zł/m²)</label><input id="mataLabor" type="text" inputmode="decimal" value="30" disabled></div><div><label for="mataMat">Materiał (zł/m²)</label><input id="mataMat" type="text" inputmode="decimal" value="45" disabled></div></div>
 <div class="task-rate"><label class="choose"><input type="checkbox" id="profileOn">Montaż profili wykończeniowych</label><div><label for="profileQty">Ilość (mb)</label><input id="profileQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="profileLabor">Robocizna (zł/mb)</label><input id="profileLabor" type="text" inputmode="decimal" value="28" disabled></div><div><label for="profileMat">Materiał (zł/mb)</label><input id="profileMat" type="text" inputmode="decimal" value="24" disabled></div></div>
 <div class="task-rate"><label class="choose"><input type="checkbox" id="mozaikaOn">Dopłata za układanie mozaiki</label><div><label for="mozaikaQty">Ilość (m²)</label><input id="mozaikaQty" type="text" inputmode="decimal" value="0" disabled></div><div><label for="mozaikaLabor">Robocizna (zł/m²)</label><input id="mozaikaLabor" type="text" inputmode="decimal" value="65" disabled></div></div>
@@ -385,7 +385,7 @@
   var DEFAULTS={"metry":"20","firma":"","klient":"","zakres":"Łazienka – układanie płytek","formatTile":"1","fugaTyp":"0","formatPrice0":"125","formatPrice1":"140","formatPrice2":"170","formatPrice3":"195","formatPrice4":"235","plytki":"90","zapas":"10","chemia":"22","fugaOn":"1","fugaStandard":"25","fugaEpoksyd":"55","hydroOn":"0","hydro":"35","gruntOn":"0","grunt":"8","wyrownanieOn":"0","wyrownanie":"35","ukos":"0","ukosCena":"100","otwory":"0","otworyCena":"50","odplyw":"0","odplywCena":"300","wanna":"0","wannaCena":"450","wc":"0","wcCena":"350","wneka":"0","wnekaCena":"350","cokoly":"0","cokolyCena":"40","silikon":"0","silikonCena":"18","dojazd":"0","dojazdCena":"0"};
   var FORMATS=["30×60","60×60","80×80","60×120","120×120"];
   var SURFACES=[["fuga","Fugowanie"],["hydro","Hydroizolacja"],["grunt","Gruntowanie"],["wyrownanie","Wyrównanie podłoża"]];
-  var EXTRAS=[["ukos","Szlifowanie 45°","mb"],["otwory","Otwory w płytkach","szt."],["odplyw","Montaż odpływu liniowego","szt."],["wanna","Obudowa wanny","szt."],["wc","Montaż stelaża WC","szt."],["wneka","Wnęka prysznicowa","szt."],["cokoly","Montaż cokołów","mb"],["silikon","Silikonowanie","mb"],["dojazd","Dojazd","kpl."]];
+  var EXTRAS=[["ukos","Szlif krawędzi płytek 45°","mb"],["otwory","Wiercenie otworów w płytkach","szt."],["odplyw","Montaż odpływu liniowego","szt."],["wanna","Obudowa wanny","szt."],["wc","Montaż stelaża WC","szt."],["wneka","Wnęka prysznicowa","szt."],["cokoly","Montaż cokołów","mb"],["silikon","Silikonowanie","mb"],["dojazd","Dojazd","kpl."]];
   var RATE_IDS=["formatTile","fugaTyp","formatPrice0","formatPrice1","formatPrice2","formatPrice3","formatPrice4","plytki","zapas","chemia","fugaStandard","fugaEpoksyd","hydro","grunt","wyrownanie","ukosCena","otworyCena","odplywCena","wannaCena","wcCena","wnekaCena","cokolyCena","silikonCena","dojazdCena"],ALL_IDS=["metry","firma","klient","zakres","formatTile","fugaTyp","formatPrice0","formatPrice1","formatPrice2","formatPrice3","formatPrice4","plytki","zapas","chemia","fugaOn","fugaStandard","fugaEpoksyd","hydroOn","hydro","gruntOn","grunt","wyrownanieOn","wyrownanie","ukos","ukosCena","otwory","otworyCena","odplyw","odplywCena","wanna","wannaCena","wc","wcCena","wneka","wnekaCena","cokoly","cokolyCena","silikon","silikonCena","dojazd","dojazdCena","data"];
   var NUMBER_IDS=["metry","formatPrice0","formatPrice1","formatPrice2","formatPrice3","formatPrice4","plytki","zapas","chemia","fugaStandard","fugaEpoksyd","hydro","grunt","wyrownanie","ukos","ukosCena","otwory","otworyCena","odplyw","odplywCena","wanna","wannaCena","wc","wcCena","wneka","wnekaCena","cokoly","cokolyCena","silikon","silikonCena","dojazd","dojazdCena"], STORAGE_KEY="quotego-kalkulator-glazurnika-v1";
   var LEGACY_FIELD_COUNT = ALL_IDS.length;
@@ -554,23 +554,36 @@
       var total=round2(amount*rate);
       if(total>0) lines.push({label:label+" ("+qty(amount)+" "+unit+" × "+zl(rate)+")",value:total});
     }
+    function areaWork(id){
+      var spec=SURFACES.find(function(spec){return spec[0]===id;});
+      if(!el(id+"On").checked) return;
+      var grout=id==="fuga";
+      line(grout && epoxy ? "Fugowanie epoksydowe" : spec[1],m,"m²",num(grout ? (epoxy?"fugaEpoksyd":"fugaStandard") : id));
+    }
+    function optionalWork(id){
+      var spec=OPTIONAL.find(function(spec){return spec[0]===id;});
+      if (!el(id+"On").checked) return;
+      var rate=num(id+"Labor")+(without||spec[4]===null ? 0 : num(id+"Mat"));
+      line(spec[1],num(id+"Qty"),spec[2],round2(rate));
+    }
+    function extraWork(id){
+      var spec=EXTRAS.find(function(spec){return spec[0]===id;});
+      line(spec[1],num(id),spec[2],num(id+"Cena"));
+    }
+    optionalWork("starePlytki");
+    ["grunt","wyrownanie","hydro"].forEach(areaWork);
+    ["odplyw","wc","wanna","wneka"].forEach(extraWork);
+    optionalWork("mata");
     line("Układanie płytek "+FORMATS[format],m,"m²",num("formatPrice"+format));
-    SURFACES.forEach(function(spec){
-      if(!el(spec[0]+"On").checked) return;
-      var isGrout=spec[0]==="fuga";
-      line(isGrout && epoxy ? "Fugowanie epoksydowe" : spec[1],m,"m²",num(isGrout ? (epoxy?"fugaEpoksyd":"fugaStandard") : spec[0]));
-    });
+    ["mozaika","profile","rewizja"].forEach(optionalWork);
+    ["ukos","otwory","cokoly"].forEach(extraWork);
+    areaWork("fuga");
+    extraWork("silikon");
     if(!without){
       line("Płytki "+FORMATS[format],round2(m*(1+num("zapas")/100)),"m²",num("plytki"));
       line("Klej i chemia",m,"m²",num("chemia"));
     }
-    EXTRAS.forEach(function(spec){line(spec[1],num(spec[0]),spec[2],num(spec[0]+"Cena"));});
-    OPTIONAL.forEach(function(spec){
-      var id=spec[0];
-      if (!el(id+"On").checked) return;
-      var rate=num(id+"Labor")+(without||spec[4]===null ? 0 : num(id+"Mat"));
-      line(spec[1],num(id+"Qty"),spec[2],round2(rate));
-    });
+    extraWork("dojazd");
     if(customOpen) line(custom.name,custom.quantity,custom.unit,custom.rate);
     var netto=round2(lines.reduce(function(sum,item){return sum+item.value;},0));
     var vat=round2(netto*vatRate/100), brutto=round2(netto+vat);

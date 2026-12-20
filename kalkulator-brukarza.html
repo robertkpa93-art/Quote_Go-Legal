@@ -200,18 +200,18 @@
       <p id="laborHint" class="pdf-hint" hidden>Jeśli stawka podbudowy obejmuje kruszywo, wpisz tu cenę samej robocizny.</p>
       <p class="section" id="extraRatesLabel">Dodatkowe prace i materiały</p>
       <div class="grid">
-        <div><label for="korytowanie">Korytowanie i wywóz (zł/m²)</label><input id="korytowanie" type="text" inputmode="decimal" value="0"></div>
+        <div><label for="korytowanie">Korytowanie i wywóz urobku (zł/m²)</label><input id="korytowanie" type="text" inputmode="decimal" value="0"></div>
         <div id="field-obrzezaMaterial"><label for="obrzezaMaterial">Obrzeża — materiał (zł/mb)</label><input id="obrzezaMaterial" type="text" inputmode="decimal" value="0"></div>
         <div><label for="dojazd">Dojazd / inne (zł ryczałt)</label><input id="dojazd" type="text" inputmode="decimal" value="0"></div>
       </div>
       </details>
-      <details class="fold" id="optionalExtras"><summary>Dodaj opcjonalne prace (5)</summary>
+      <details class="fold" id="optionalExtras"><summary>Prace dodatkowe</summary><p class="note">Rozbiórka, geowłóknina, odwodnienie, stopnie i docinki. Włącz tylko prace wyceniane osobno.</p>
 <p class="pdf-hint">Włącz tylko potrzebne pozycje i wpisz ilości. Stawki są netto.</p>
 <fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="rozbiorkaOn"> Rozbiórka starej nawierzchni</label></legend><div class="extra-fields" id="rozbiorkaFields" hidden><div><label for="rozbiorkaQty">Ilość (m²)</label><input id="rozbiorkaQty" inputmode="decimal" value="0" disabled></div><div><label for="rozbiorkaLabor">Robocizna (zł/m²)</label><input id="rozbiorkaLabor" inputmode="decimal" value="35" disabled></div></div></fieldset>
 <fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="geowlokninaOn"> Ułożenie geowłókniny</label></legend><div class="extra-fields" id="geowlokninaFields" hidden><div><label for="geowlokninaQty">Ilość (m²)</label><input id="geowlokninaQty" inputmode="decimal" value="0" disabled></div><div><label for="geowlokninaLabor">Robocizna (zł/m²)</label><input id="geowlokninaLabor" inputmode="decimal" value="6" disabled></div><div id="geowlokninaMaterialBox"><label for="geowlokninaMaterial">Materiał (zł/m²)</label><input id="geowlokninaMaterial" inputmode="decimal" value="5" disabled></div></div></fieldset>
 <fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="odwodnienieOn"> Odwodnienie liniowe</label></legend><div class="extra-fields" id="odwodnienieFields" hidden><div><label for="odwodnienieQty">Ilość (mb)</label><input id="odwodnienieQty" inputmode="decimal" value="0" disabled></div><div><label for="odwodnienieLabor">Robocizna (zł/mb)</label><input id="odwodnienieLabor" inputmode="decimal" value="85" disabled></div><div id="odwodnienieMaterialBox"><label for="odwodnienieMaterial">Materiał (zł/mb)</label><input id="odwodnienieMaterial" inputmode="decimal" value="95" disabled></div></div></fieldset>
 <fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="stopnieOn"> Montaż stopni terenowych</label></legend><div class="extra-fields" id="stopnieFields" hidden><div><label for="stopnieQty">Ilość (szt.)</label><input id="stopnieQty" inputmode="decimal" value="0" disabled></div><div><label for="stopnieLabor">Robocizna (zł/szt.)</label><input id="stopnieLabor" inputmode="decimal" value="140" disabled></div><div id="stopnieMaterialBox"><label for="stopnieMaterial">Materiał (zł/szt.)</label><input id="stopnieMaterial" inputmode="decimal" value="160" disabled></div></div></fieldset>
-<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="docinkiOn"> Cięcie i dopasowanie kostki</label></legend><div class="extra-fields" id="docinkiFields" hidden><div><label for="docinkiQty">Ilość (mb)</label><input id="docinkiQty" inputmode="decimal" value="0" disabled></div><div><label for="docinkiLabor">Robocizna (zł/mb)</label><input id="docinkiLabor" inputmode="decimal" value="25" disabled></div></div></fieldset>
+<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="docinkiOn"> Docinanie kostki przy obrzeżach</label></legend><div class="extra-fields" id="docinkiFields" hidden><div><label for="docinkiQty">Ilość (mb)</label><input id="docinkiQty" inputmode="decimal" value="0" disabled></div><div><label for="docinkiLabor">Robocizna (zł/mb)</label><input id="docinkiLabor" inputmode="decimal" value="25" disabled></div></div></fieldset>
 </details>
       <div class="no-print">
         <button type="button" class="secondary" id="addCustomPosition" aria-controls="customPositionFields" aria-expanded="false">+ Dodaj własną pozycję</button>
@@ -276,18 +276,18 @@
     <details class="fold breakdown" id="breakdown"><summary>Sprawdź pozycje i kwoty</summary>    <table id="quoteTable" aria-label="Podsumowanie wyceny">
       <thead class="print-only"><tr><th scope="col">Pozycja</th><th scope="col" class="r">Wartość netto</th></tr></thead>
       <tbody>
-      <tr id="rowKostka"><td id="l1"></td><td class="r" id="v1"></td></tr>
-      <tr><td id="l2"></td><td class="r" id="v2"></td></tr>
-      <tr><td id="l3"></td><td class="r" id="v3"></td></tr>
-      <tr id="rowKorytowanie"><td id="l5"></td><td class="r" id="v5"></td></tr>
-      <tr><td id="l4"></td><td class="r" id="v4"></td></tr>
-      <tr id="rowObrzezaMaterial"><td id="l6"></td><td class="r" id="v6"></td></tr>
-      <tr id="rowDojazd"><td>Dojazd / inne</td><td class="r" id="v7"></td></tr>
       <tr id="rozbiorkaRow" hidden><td id="rozbiorkaLabel"></td><td class="r" id="rozbiorkaValue"></td></tr>
+      <tr id="rowKorytowanie"><td id="l5"></td><td class="r" id="v5"></td></tr>
       <tr id="geowlokninaRow" hidden><td id="geowlokninaLabel"></td><td class="r" id="geowlokninaValue"></td></tr>
       <tr id="odwodnienieRow" hidden><td id="odwodnienieLabel"></td><td class="r" id="odwodnienieValue"></td></tr>
+      <tr><td id="l3"></td><td class="r" id="v3"></td></tr>
+      <tr><td id="l4"></td><td class="r" id="v4"></td></tr>
       <tr id="stopnieRow" hidden><td id="stopnieLabel"></td><td class="r" id="stopnieValue"></td></tr>
+      <tr><td id="l2"></td><td class="r" id="v2"></td></tr>
       <tr id="docinkiRow" hidden><td id="docinkiLabel"></td><td class="r" id="docinkiValue"></td></tr>
+      <tr id="rowKostka"><td id="l1"></td><td class="r" id="v1"></td></tr>
+      <tr id="rowObrzezaMaterial"><td id="l6"></td><td class="r" id="v6"></td></tr>
+      <tr id="rowDojazd"><td>Dojazd / inne</td><td class="r" id="v7"></td></tr>
       <tr id="customPositionRow" hidden><td id="customPositionLabel"></td><td class="r" id="customPositionValue"></td></tr>
       <tr class="sum first"><td>Razem netto</td><td class="r" id="netto"></td></tr>
       <tr class="sum"><td id="vatLabel">VAT 23%</td><td class="r" id="vatVal"></td></tr>
@@ -401,7 +401,7 @@
   var RATE_IDS = ["firma","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
   var ALL_IDS = ["firma","klient","zakres","data","metry","obrzezaMb","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
   var NUMBER_IDS = ["metry","obrzezaMb","kostka","marza","ukladanie","podbudowa","obrzeza","korytowanie","obrzezaMaterial","dojazd"];
-  var EXTRAS = [["rozbiorka", "Rozbiórka starej nawierzchni", "m²", 35, null], ["geowloknina", "Ułożenie geowłókniny", "m²", 6, 5], ["odwodnienie", "Odwodnienie liniowe", "mb", 85, 95], ["stopnie", "Montaż stopni terenowych", "szt.", 140, 160], ["docinki", "Cięcie i dopasowanie kostki", "mb", 25, null]];
+  var EXTRAS = [["rozbiorka", "Rozbiórka starej nawierzchni", "m²", 35, null], ["geowloknina", "Ułożenie geowłókniny", "m²", 6, 5], ["odwodnienie", "Odwodnienie liniowe", "mb", 85, 95], ["stopnie", "Montaż stopni terenowych", "szt.", 140, 160], ["docinki", "Docinanie kostki przy obrzeżach", "mb", 25, null]];
   var EXTRA_VALUE_IDS = [], EXTRA_CHECK_IDS = [];
   EXTRAS.forEach(function(spec){
     var id=spec[0], fields=[id+"Qty",id+"Labor"];
@@ -588,7 +588,7 @@
       {label:"Kostka brukowa (" + qty(m) + " m² × " + zl(kostkaZNarzutem) + ")", value:round2(m * kostkaZNarzutem), labelEl:"l1", valueEl:"v1", material:true},
       {label:"Układanie kostki (" + qty(m) + " m² × " + zl(num("ukladanie")) + ")", value:round2(m * num("ukladanie")), labelEl:"l2", valueEl:"v2"},
       {label:(without ? "Podbudowa — robocizna (" : "Wykonanie podbudowy (") + qty(m) + " m² × " + zl(num("podbudowa")) + ")", value:round2(m * num("podbudowa")), labelEl:"l3", valueEl:"v3"},
-      {label:"Korytowanie i wywóz (" + qty(m) + " m² × " + zl(num("korytowanie")) + ")", value:round2(m * num("korytowanie")), labelEl:"l5", valueEl:"v5", rowEl:"rowKorytowanie"},
+      {label:"Korytowanie i wywóz urobku (" + qty(m) + " m² × " + zl(num("korytowanie")) + ")", value:round2(m * num("korytowanie")), labelEl:"l5", valueEl:"v5", rowEl:"rowKorytowanie"},
       {label:"Montaż obrzeży (" + qty(mb) + " mb × " + zl(num("obrzeza")) + ")", value:round2(mb * num("obrzeza")), labelEl:"l4", valueEl:"v4"},
       {label:"Obrzeża — materiał (" + qty(mb) + " mb × " + zl(num("obrzezaMaterial")) + ")", value:round2(mb * num("obrzezaMaterial")), labelEl:"l6", valueEl:"v6", rowEl:"rowObrzezaMaterial", material:true},
       {label:"Dojazd / inne", value:round2(num("dojazd")), valueEl:"v7", rowEl:"rowDojazd"}
@@ -604,6 +604,9 @@
     if(customActive) lines.push({label:custom[0].trim()+" ("+qty(parseValue(custom[1]))+" "+custom[2]+")",
       value:round2(parseValue(custom[1])*parseValue(custom[3])),labelEl:"customPositionLabel",valueEl:"customPositionValue",
       rowEl:"customPositionRow",custom:true});
+    var displayOrder=["rozbiorkaRow","rowKorytowanie","geowlokninaRow","odwodnienieRow","v3","v4","stopnieRow","v2","docinkiRow","v1","rowObrzezaMaterial","rowDojazd","customPositionRow"];
+    function positionIndex(item){return displayOrder.indexOf(item.rowEl || item.valueEl);}
+    lines.sort(function(a,b){return positionIndex(a)-positionIndex(b);});
     var netto = round2(lines.reduce(function(sum,line){ return sum + line.value; },0));
     var vat = round2(netto * vatRate / 100);
     var brutto = round2(netto + vat);
