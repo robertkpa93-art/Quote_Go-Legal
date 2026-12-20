@@ -604,7 +604,7 @@
     if(customActive) lines.push({label:custom[0].trim()+" ("+qty(parseValue(custom[1]))+" "+custom[2]+")",
       value:round2(parseValue(custom[1])*parseValue(custom[3])),labelEl:"customPositionLabel",valueEl:"customPositionValue",
       rowEl:"customPositionRow",custom:true});
-    var displayOrder=["rozbiorkaRow","rowKorytowanie","geowlokninaRow","odwodnienieRow","v3","v4","stopnieRow","v2","docinkiRow","rowKostka","rowObrzezaMaterial","rowDojazd","customPositionRow"];
+    var displayOrder=["rozbiorkaRow","rowKorytowanie","geowlokninaRow","odwodnienieRow","v3","v4","stopnieRow","v2","docinkiRow","v1","rowObrzezaMaterial","rowDojazd","customPositionRow"];
     function positionIndex(item){return displayOrder.indexOf(item.rowEl || item.valueEl);}
     lines.sort(function(a,b){return positionIndex(a)-positionIndex(b);});
     var netto = round2(lines.reduce(function(sum,line){ return sum + line.value; },0));
