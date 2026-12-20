@@ -37,7 +37,7 @@ SELECT traffic_source,utm_source,utm_medium,utm_campaign,device_type,
   count(*) FILTER (WHERE event='calculator_pdf_generated') AS pdf_generated,
   count(*) FILTER (WHERE event='calculator_play_clicked') AS play_clicks
 FROM public.demo_quote_events
-WHERE session_id IS NOT NULL AND traffic_source <> 'qa'
+WHERE session_id IS NOT NULL AND traffic_source NOT IN ('qa','expertbud')
 GROUP BY traffic_source,utm_source,utm_medium,utm_campaign,device_type ORDER BY visits DESC;
 
 -- Preserve pre-v2 data without inventing a conversion rate from old clicks.
@@ -46,11 +46,11 @@ WHERE session_id IS NULL AND event IN ('calculator_pdf_clicked','calculator_play
 GROUP BY event ORDER BY event;
 
 -- Compare each calculator separately; old rows belong to the paver calculator.
-SELECT CASE WHEN utm_campaign='kalkulator_glazurnika' THEN 'glazurnik' ELSE 'brukarz' END AS calculator,
+SELECT CASE WHEN utm_campaign='kalkulator_glazurnika' THEN 'glazurnik' WHEN utm_campaign='kalkulator_remontow' THEN 'remonty' ELSE 'brukarz' END AS calculator,
   count(DISTINCT session_id) FILTER (WHERE event='calculator_opened') AS visits,
   count(*) FILTER (WHERE event='calculator_pdf_clicked') AS pdf_clicks,
   count(*) FILTER (WHERE event='calculator_pdf_generated') AS pdf_generated,
   count(*) FILTER (WHERE event='calculator_play_clicked') AS play_clicks
 FROM public.demo_quote_events
-WHERE session_id IS NOT NULL AND traffic_source <> 'qa'
+WHERE session_id IS NOT NULL AND traffic_source NOT IN ('qa','expertbud')
 GROUP BY 1 ORDER BY 1;

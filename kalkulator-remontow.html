@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator remontów — bez rejestracji | QuoteGo</title>
+<meta name="description" content="Darmowy kalkulator remontów: malowanie, gładź, gruntowanie, panele i zabudowa g-k. Wyceń z materiałem lub bez i pobierz PDF bez rejestracji.">
+<link rel="canonical" href="https://www.quotegoapp.pl/kalkulator-remontow.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Kalkulator remontów — QuoteGo">
+<meta property="og:description" content="Wpisz metry i swoje stawki. Wycena liczy się sama, bez rejestracji. Pobierz PDF dla klienta.">
+<meta property="og:url" content="https://www.quotegoapp.pl/kalkulator-remontow.html">
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#14111f;color:#f4f1ff;line-height:1.45}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .logo{color:#fff;text-decoration:none;font-size:22px;font-weight:900;letter-spacing:-.02em}
+  .logo span{color:#a78bfa}
+  .home{color:#c9c2e8;text-decoration:none;font-size:14px;font-weight:700}
+  h1{font-size:clamp(26px,6vw,36px);line-height:1.12;margin:8px 0 6px;letter-spacing:-.02em}
+  .sub{color:#c9c2e8;margin:0 0 20px;font-size:16px}
+  .card{background:#1e1b2e;border:1px solid #2a2545;border-radius:20px;padding:20px}
+  .section{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin:22px 0 2px}
+  .section:first-child{margin-top:0}
+  label{display:block;font-size:13px;font-weight:700;color:#c9c2e8;margin:14px 0 6px}
+  input{width:100%;min-height:48px;padding:12px;border-radius:12px;border:1px solid #3b3468;background:#17142a;color:#fff;font-size:16px}
+  input:focus{outline:2px solid #7c5cff;outline-offset:1px;border-color:#7c5cff}
+  #data{color-scheme:dark;min-width:0}
+  #data::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer}
+  input[aria-invalid="true"]{border-color:#fca5a5}
+  .input-error{color:#fca5a5;margin:16px 0 0}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:380px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+  .vatrow{display:flex;gap:8px;margin-top:6px}
+  .vatrow button{flex:1;margin:0;padding:12px 6px;background:#241c4d;border:1px solid #453a85;color:#e9e4ff}
+  .vatrow button[aria-pressed="true"]{background:#6c2bd9;border-color:#8b5cf6;color:#fff}
+  table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+  td{padding:9px 0;border-bottom:1px solid #2c2560;vertical-align:top}
+  td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+  .total{font-size:clamp(20px,5vw,24px);font-weight:900}
+  .total td{border-bottom:none;padding-top:16px}
+  .per{color:#c9c2e8;font-size:14px}
+  button,a.btn{display:block;width:100%;text-align:center;padding:15px 14px;border-radius:14px;border:0;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;margin-top:14px;font-family:inherit}
+  button.primary{background:#6c2bd9;color:#fff}
+  button.secondary,a.btn{background:#241c4d;color:#fff;border:1px solid #453a85}
+  .reset{display:inline-block;margin-top:14px;color:#9d94c9;font-size:13px;background:none;border:0;width:auto;padding:0;font-weight:700;text-decoration:underline}
+  .note{color:#9d94c9;font-size:13px;margin-top:18px;line-height:1.55}
+  footer{margin-top:22px;color:#8f87b8;font-size:13px;text-align:center}
+  footer a{color:#c9c2e8}
+  .pdf-help{margin-top:12px;padding:12px;border:1px solid #554283;border-radius:12px;background:#231b3d;color:#fff}
+  .pdf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .pdf-head strong{font-size:14px}
+  #pdfPreview{display:block;width:100%;height:auto}
+  #pdfPreview.zoom{width:850px;max-width:none}
+  .preview-scroll{overflow:auto}
+  [hidden]{display:none!important}
+  button.pdf-link{width:auto;margin:0;padding:10px 0;min-height:44px;background:none;color:#dacbff;font-size:13px;text-decoration:underline}
+  .pdf-hint{margin:4px 0 0;color:#c9c2e8;font-size:12px}
+  #fileStatus:not(:empty){margin:0 0 6px;font-size:13px}
+  #chromeHelp{margin:0 0 4px}
+  #chromeHelp small{display:block;color:#c9c2e8;font-size:12px}
+  #chromeHelp[open]{margin-bottom:10px}
+  #chromeHelp summary{cursor:pointer;padding:8px 0;color:#dacbff;font-size:13px}
+  .print-head,.print-sign,.print-only{display:none}
+  .print-foot{display:none}
+  .eyebrow{display:inline-block;margin:0 0 6px;color:#d4beff;font-size:12px;letter-spacing:.11em;font-weight:800;text-transform:uppercase}
+  .quick{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:10px;align-items:end;background:#261e43;border:1px solid #554283;border-radius:16px;padding:14px}
+  .quick .scope-options{grid-column:1/-1;margin-top:0}
+  .quick .scope-options button{font-size:14px;padding:10px 6px;min-height:44px}
+  .quick label,.estimate-label{font-size:13px;font-weight:750;color:#e5ddff;display:block;margin:0 0 6px}
+  .quick strong{display:block;color:#fff;font-size:clamp(17px,5vw,25px);line-height:1.28;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .area{position:relative}
+  .area input{padding-right:36px;font-weight:800}
+  .area span{position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:#dfd3ff;font-size:13px}
+  .fold{border-bottom:1px solid #403565;padding:0 0 8px;margin-top:8px}
+  .fold summary{min-height:44px;padding:11px 0;cursor:pointer;font-size:15px;font-weight:750;color:#f1eaff}
+  .fold summary small{color:#c9c2e8;font-size:12px;font-weight:600;margin-left:4px}
+  .fold[open]{padding-bottom:14px}
+  .breakdown{margin-top:16px}
+  .actions .btn{font-size:14px}
+  .app-promo{margin-top:16px;padding:18px;border:1px solid #8a713c;border-radius:16px;background:#282135;color:#f4f1ff}
+  .app-promo h2{margin:0 0 7px;font-size:clamp(19px,4.5vw,24px);line-height:1.2;letter-spacing:-.02em;color:#fff}
+  .app-promo p{font-size:14px;color:#ded6ef;margin:0}
+  .app-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;list-style:none;padding:0;margin:12px 0 14px}
+  .app-benefits li{display:flex;align-items:flex-start;gap:6px;font-size:13px;font-weight:650;line-height:1.35}
+  .app-benefits li::before{content:"✓";color:#ffc32b;font-weight:900;flex:none}
+  a.app-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:12px 14px;margin:12px 0 8px;border-radius:12px;background:#ffc32b;color:#17111f;font-size:16px;line-height:1.35;font-weight:850;text-align:center;text-decoration:none}
+  a.app-cta:hover{background:#ffda69}
+  a.app-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  a.app-cta span{font-size:20px;line-height:1}
+  .app-promo .app-meta{font-size:12px;text-align:center;color:#e3daf2}
+  .app-promo-compact{margin:10px 0 12px;padding:12px 14px}
+  .app-promo-compact strong{display:block;color:#fff;font-size:14px}
+  .app-promo-compact a.app-cta{margin-top:9px}
+  @media(max-width:400px){.app-benefits{grid-template-columns:1fr;gap:6px}.app-promo{padding:14px}}
+  @media(max-width:330px){.quick{grid-template-columns:1fr}}
+  @media print{
+    .eyebrow,.breakdown summary{display:none!important}
+    details.breakdown::details-content{content-visibility:visible!important}
+    .breakdown{border:0;padding:0}
+
+    @page{size:A4;margin:16mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{background:#fff;color:#17142a;font-size:13.5px;line-height:1.5}
+    .wrap{max-width:none;padding:0}
+    header,h1,.sub,.form,.actions,.note,footer{display:none!important}
+    .card{border:none;background:#fff;padding:0;border-radius:0}
+    /* Nagłówek dokumentu */
+    .print-head{display:block;border-top:7px solid #6c2bd9;padding-top:20px;margin-bottom:24px}
+    .print-eyebrow{font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#6c2bd9}
+    .print-head .firm{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-top:6px;color:#17142a}
+    .print-head .firm:empty{display:none}
+    .print-meta{display:grid;grid-template-columns:1.2fr 1.6fr .8fr;gap:14px;margin-top:20px;background:#f6f4ff;border:1px solid #e3ddfb;border-radius:12px;padding:14px 16px}
+    .print-meta .k{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#6c2bd9;margin-bottom:3px}
+    .print-meta .v{font-size:14.5px;font-weight:700;color:#17142a;overflow-wrap:anywhere}
+    /* Tabela pozycji */
+    thead.print-only{display:table-header-group}
+    thead th{font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#6c2bd9;text-align:left;padding:0 0 9px;border-bottom:2px solid #17142a}
+    thead th.r{text-align:right}
+    table{margin-top:4px;font-size:14px}
+    td{padding:11px 0;border-bottom:1px solid #e7e3f5;color:#262040}
+    td.r{font-weight:700;color:#17142a}
+    tr.sum td{border-bottom:none;padding:7px 0 0;color:#4a4370}
+    tr.sum.first td{padding-top:16px}
+    tr.total td{background:#1e1b2e;color:#fff;border:none;padding:17px 16px;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    tr.total td:first-child{border-radius:12px 0 0 12px}
+    tr.total td.r{border-radius:0 12px 12px 0;font-size:27px;font-weight:900;letter-spacing:-.01em;text-transform:none}
+    .total{margin-top:0}
+    tr.per-row{display:none!important}
+    /* Podpisy i stopka */
+    .print-sign{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:52px}
+    .print-sign .line{border-top:1px solid #b9b2d9;padding-top:7px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b6494}
+    .print-foot{display:block!important;margin-top:30px;padding-top:13px;border-top:1px solid #e7e3f5;color:#8a84ad;font-size:11px;line-height:1.55}
+  }
+  [hidden]{display:none!important}
+  select{width:100%;min-height:48px;color:#fff;background:#17142a;border:1px solid #3b3468;border-radius:12px;padding:8px 12px;font:inherit;color-scheme:dark}
+  .task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+  .task-rate{padding:10px 12px 12px;border:1px solid #3b3468;border-radius:12px}
+  .task-rate label{margin-top:5px}
+  .task-rate .choose{display:flex;align-items:center;gap:8px;min-height:42px}
+  .choose input{width:20px;min-height:20px;accent-color:#a78bfa}
+  .extras{margin-top:12px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  @media(max-width:460px){.task-grid{grid-template-columns:1fr}}
+  .quick{grid-template-columns:1fr}
+  .rates-group{margin-top:20px}
+  .rates-group h2{font-size:19px;margin:0}
+  .rates-group .note{margin:4px 0 12px}
+  .task-grid{grid-template-columns:1fr;gap:12px}
+  .task-rate{min-width:0;margin:0}
+  .task-rate legend{max-width:100%;padding:0 6px}
+  .task-rate .choose{margin:0;color:#f1eaff;cursor:pointer}
+  .task-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .task-inputs label{min-height:2.6em;line-height:1.26;display:flex;align-items:end}
+  .task-inputs input{padding:10px 8px}
+  .task-inputs input:disabled{opacity:.55}
+  @media(max-width:370px){.task-inputs label{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/">Quote<span>Go</span></a>
+    <a class="home" href="/kalkulatory">Wszystkie kalkulatory</a>
+  </header>
+
+  <span class="eyebrow">Darmowy kalkulator remontowy</span>
+  <h1>Policz wycenę remontu</h1>
+  <p class="sub">Wybierz prace, wpisz metraż i swoje stawki. Pobierz wycenę PDF dla klienta bez zakładania konta.</p>
+
+
+  <div class="card">
+    <div class="print-head">
+      <div class="print-eyebrow">Wycena · remonty i wykończenia<span id="printLaborOnly" hidden> · bez materiału</span></div>
+      <div class="firm" id="printFirm"></div>
+      <div class="print-meta">
+        <div><div class="k">Klient</div><div class="v" id="printKlient">—</div></div>
+        <div><div class="k">Zakres / obiekt</div><div class="v" id="printZakres">—</div></div>
+        <div><div class="k">Data</div><div class="v" id="printData">—</div></div>
+      </div>
+    </div>
+
+    <div class="form">
+      <section class="quick" aria-label="Szybka wycena">
+<div><span class="estimate-label">Szacunkowo brutto</span><strong id="quickTotal" aria-live="polite"></strong></div>
+        <div class="vatrow scope-options" role="group" aria-label="Zakres wyceny">
+          <button type="button" data-materials="with" aria-pressed="true">Z materiałem</button>
+          <button type="button" data-materials="without" aria-pressed="false">Bez materiału</button>
+        </div>
+      <div class="vatrow scope-options" role="group" aria-label="Stawka VAT"><button type="button" data-vat="23" aria-pressed="true">VAT 23%</button><button type="button" data-vat="8" aria-pressed="false">VAT 8%</button><button type="button" data-vat="0" aria-pressed="false">VAT 0%</button></div>
+</section>
+<section id="ratesGroup" class="rates-group" aria-labelledby="rateHeading">
+<h2 id="rateHeading">Zakres prac i stawki netto</h2><p class="note">Włącz tylko potrzebne prace i wpisz własne ilości oraz ceny.</p>
+<div class="task-grid"><fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="malowanieOn" checked>Malowanie ścian i sufitów</label></legend><div class="task-inputs"><div><label for="malowanieQty">Ilość (m²)</label><input id="malowanieQty" inputmode="decimal" value="40"></div><div><label for="malowanieLabor">Robocizna (zł/m²)</label><input id="malowanieLabor" inputmode="decimal" value="25"></div><div data-material-rate><label for="malowanieMat">Materiał (zł/m²)</label><input id="malowanieMat" inputmode="decimal" value="8"></div></div></fieldset>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="gladzOn" >Gładź gipsowa</label></legend><div class="task-inputs"><div><label for="gladzQty">Ilość (m²)</label><input id="gladzQty" inputmode="decimal" value="25"></div><div><label for="gladzLabor">Robocizna (zł/m²)</label><input id="gladzLabor" inputmode="decimal" value="45"></div><div data-material-rate><label for="gladzMat">Materiał (zł/m²)</label><input id="gladzMat" inputmode="decimal" value="12"></div></div></fieldset>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="gruntowanieOn" checked>Gruntowanie</label></legend><div class="task-inputs"><div><label for="gruntowanieQty">Ilość (m²)</label><input id="gruntowanieQty" inputmode="decimal" value="40"></div><div><label for="gruntowanieLabor">Robocizna (zł/m²)</label><input id="gruntowanieLabor" inputmode="decimal" value="8"></div><div data-material-rate><label for="gruntowanieMat">Materiał (zł/m²)</label><input id="gruntowanieMat" inputmode="decimal" value="3"></div></div></fieldset>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="paneleOn" >Układanie paneli podłogowych</label></legend><div class="task-inputs"><div><label for="paneleQty">Ilość (m²)</label><input id="paneleQty" inputmode="decimal" value="20"></div><div><label for="paneleLabor">Robocizna (zł/m²)</label><input id="paneleLabor" inputmode="decimal" value="38"></div><div data-material-rate><label for="paneleMat">Materiał (zł/m²)</label><input id="paneleMat" inputmode="decimal" value="70"></div></div></fieldset>
+<fieldset class="task-rate"><legend><label class="choose"><input type="checkbox" id="zabudowaOn" >Zabudowa z płyt g-k</label></legend><div class="task-inputs"><div><label for="zabudowaQty">Ilość (m²)</label><input id="zabudowaQty" inputmode="decimal" value="10"></div><div><label for="zabudowaLabor">Robocizna (zł/m²)</label><input id="zabudowaLabor" inputmode="decimal" value="95"></div><div data-material-rate><label for="zabudowaMat">Materiał (zł/m²)</label><input id="zabudowaMat" inputmode="decimal" value="55"></div></div></fieldset></div>
+</section>
+<details class="fold" id="pdfDetails">      <summary>Dane klienta na PDF <small>opcjonalnie</small></summary>
+      <div class="grid">
+        <div><label for="firma">Nazwa firmy (opcjonalnie)</label><input id="firma" type="text" placeholder="np. Remonty Nowak" autocomplete="organization"></div>
+        <div><label for="klient">Klient (opcjonalnie)</label><input id="klient" type="text" placeholder="np. Jan Kowalski" autocomplete="off"></div>
+        <div><label for="zakres">Zakres / obiekt</label><input id="zakres" type="text" value="Remont mieszkania" autocomplete="off"></div>
+        <div><label for="data">Data</label><input id="data" type="date"></div>
+      </div>
+
+</details>
+    </div>
+
+    <p id="numberError" class="input-error" role="status" hidden></p>
+    <div class="actions">
+      <button type="button" class="primary" id="printBtn" data-calculator-click="calculator_pdf_clicked" aria-controls="pdfHelp" aria-expanded="false">Pobierz PDF</button>
+      <p class="pdf-hint" id="pdfRelayNotice" hidden>W Messengerze użyj zapisu pliku lub otwórz tę samą wycenę w przeglądarce.</p>
+      <div id="pdfHelp" class="pdf-help" hidden>
+        <p id="fileStatus" role="status"></p>
+        <details id="chromeHelp" hidden>
+          <summary>Nie możesz zapisać?</summary>
+          <button type="button" class="pdf-link" id="chromePdf">Otwórz w przeglądarce</button>
+          <small>Kliknij „Pobierz PDF” po otwarciu wyceny w przeglądarce.</small>
+        </details>
+        <div class="app-promo app-promo-compact" aria-label="QuoteGo na Androida">
+          <strong>PDF gotowy. Prowadź zlecenie dalej.</strong>
+          <a class="app-cta" data-calculator-click="calculator_play_clicked" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl&amp;referrer=utm_source%3Dquotegoapp%26utm_medium%3Dcalculator%26utm_campaign%3Dkalkulator_remontow" target="_blank" rel="noopener">Pobierz QuoteGo na Androida <span aria-hidden="true">→</span></a>
+          <p class="app-meta">Pobierz za darmo. FREE działa z limitami, PRO jest opcjonalne.</p>
+        </div>
+        <div class="pdf-head"><strong>Podgląd wyceny</strong><button type="button" class="pdf-link" id="zoomPreview" aria-pressed="false">Powiększ</button></div>
+        <div class="preview-scroll"><img id="pdfPreview" alt="Podgląd wyceny PDF"></div>
+      </div>
+      <p id="pdfError" class="input-error" role="status" hidden></p>
+      <section class="app-promo" aria-labelledby="appPromoTitle">
+        <h2 id="appPromoTitle">Twoja wycena to dopiero początek.</h2>
+        <p>W QuoteGo ogarniesz całe zlecenie z telefonu:</p>
+        <ul class="app-benefits">
+          <li>Wyceny i własny cennik</li>
+          <li>Obmiary ze zdjęcia</li>
+          <li>Materiały, zaliczki i rozliczenia</li>
+          <li>Protokoły z podpisem klienta</li>
+        </ul>
+        <a class="app-cta" data-calculator-click="calculator_play_clicked" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl&amp;referrer=utm_source%3Dquotegoapp%26utm_medium%3Dcalculator%26utm_campaign%3Dkalkulator_remontow" target="_blank" rel="noopener">Pobierz QuoteGo na Androida <span aria-hidden="true">→</span></a>
+        <p class="app-meta">Pobierz za darmo. FREE działa z limitami, PRO jest opcjonalne.</p>
+      </section>
+      <button type="button" class="secondary" id="shareBtn">Wyślij / kopiuj wycenę jako tekst</button>
+      <button type="button" class="reset" id="resetBtn">Przywróć stawki startowe</button>
+      <p class="note">Ceny startowe są orientacyjne — zmień je pod własną firmę, zapiszą się na tym urządzeniu. Kalkulator liczy tylko wpisane pozycje.</p>
+    </div>
+
+    <details class="fold breakdown" id="breakdown"><summary>Sprawdź pozycje i kwoty</summary>    <table id="quoteTable" aria-label="Podsumowanie wyceny">
+      <thead class="print-only"><tr><th scope="col">Pozycja</th><th scope="col" class="r">Wartość netto</th></tr></thead>
+      <tbody id="quoteLines"></tbody><tbody>
+      <tr class="sum first"><td>Razem netto</td><td class="r" id="netto"></td></tr>
+      <tr class="sum"><td id="vatLabel">VAT 23%</td><td class="r" id="vatVal"></td></tr>
+      <tr class="total"><td>Do zapłaty brutto</td><td class="r" id="brutto" aria-live="polite"></td></tr>
+      </tbody>
+    </table>
+
+</details>
+    <div class="print-sign"><div class="line">Podpis wykonawcy</div><div class="line">Podpis klienta</div></div>
+
+    <p class="print-foot" id="pdfFoot">Wycena orientacyjna na podstawie wpisanych stawek. Zakres i cena końcowa do potwierdzenia po pomiarze na miejscu. Przygotowano w kalkulatorze QuoteGo — quotegoapp.pl</p>
+  </div>
+
+  <footer><a href="/">QuoteGo</a> · <a href="/#demo">Demo bez rejestracji</a> · <a href="/polityka-prywatnosci.html">Prywatność</a> · <a href="/regulamin.html">Regulamin</a></footer>
+</div>
+
+<script>
+/* calculator-analytics-v2: one random visit ID per document, no cookies or browser storage. */
+(function(){
+  "use strict";
+  var endpoint = "https://clqeibngdznayvwdernj.supabase.co/rest/v1/demo_quote_events";
+  var publishableKey = "sb_publishable_2ux3pLbbbW5xYqeCQaYFKA_J5JMDolY";
+  var visitId, context;
+  var sent = Object.create(null);
+  var eventNames = ["calculator_opened","calculator_started","calculator_pdf_clicked","calculator_pdf_generated","calculator_pdf_error","calculator_pdf_blocked","calculator_play_clicked"];
+  function randomId(){
+    if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    var bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+    var hex = Array.from(bytes, function(value){ return value.toString(16).padStart(2,"0"); }).join("");
+    return hex.slice(0,8)+"-"+hex.slice(8,12)+"-"+hex.slice(12,16)+"-"+hex.slice(16,20)+"-"+hex.slice(20);
+  }
+  function allowed(value, map){
+    if (!value) return null;
+    var key = value.toLowerCase().trim();
+    return Object.prototype.hasOwnProperty.call(map,key) ? map[key] : "other";
+  }
+  function getContext(){
+    var params = new URLSearchParams(location.search);
+    var ua = navigator.userAgent || "";
+    var source = allowed(params.get("utm_source"), {
+      fb:"facebook",facebook:"facebook",meta:"facebook",messenger:"messenger",instagram:"instagram",ig:"instagram",google:"google",tiktok:"tiktok",quotegoapp:"quotegoapp",qa:"qa"
+    });
+    var medium = allowed(params.get("utm_medium"), {
+      social:"social",organic:"organic",paid:"paid",cpc:"cpc",paid_social:"paid_social",referral:"referral",messenger:"messenger","kalkulator-remontow":"kalkulator-remontow",test:"test"
+    });
+    var campaign = allowed(params.get("utm_campaign"), {
+      kalkulator_remontow:"kalkulator_remontow","kalkulator-remontow":"kalkulator_remontow",calculator_qa:"calculator_qa",quotego:"quotego"
+    });
+    var host = "";
+    try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (_) {}
+    function isHost(domain){ return host === domain || host.endsWith("."+domain); }
+    // Never send full URLs, raw query parameters, referrers or device fingerprints.
+    var channel = "direct_or_unknown";
+    if (source === "qa" && (campaign === "calculator_qa" || medium === "test")) channel = "qa";
+    else if (/\bMessenger\b|FBAN\/Messenger|FBAN\/Orca|FB_IAB\/MESSENGER/i.test(ua) || isHost("messenger.com") || source === "messenger") channel = "messenger";
+    else if (source && source !== "other" && source !== "qa") channel = source;
+    else if (/Instagram/i.test(ua) || isHost("instagram.com")) channel = "instagram";
+    else if (/FBAN\/|FBAV\/|FB_IAB\//i.test(ua) || isHost("facebook.com") || params.has("fbclid")) channel = "facebook";
+    else if (isHost("google.com") || isHost("google.pl") || params.has("gclid")) channel = "google";
+    else if (isHost("tiktok.com")) channel = "tiktok";
+    else if (isHost("quotegoapp.pl")) channel = "quotegoapp";
+    else if (host || source === "other") channel = "other";
+    var device = /iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? "tablet" :
+      (/Android|iPhone|iPod|Mobile/i.test(ua) ? "mobile" : "desktop");
+    return {traffic_source:channel,utm_source:source,utm_medium:medium,utm_campaign:"kalkulator_remontow",device_type:device};
+  }
+  function track(name, once){
+    try {
+      if (!visitId || eventNames.indexOf(name) === -1 || (once && sent[name])) return;
+      var payload = Object.assign({event:name, session_id:visitId, event_id:randomId()},context);
+      if (once) sent[name] = true;
+      fetch(endpoint,{
+        method:"POST",
+        headers:{apikey:publishableKey,"Content-Type":"application/json",Prefer:"return=minimal"},
+        body:JSON.stringify(payload),
+        credentials:"omit",referrerPolicy:"no-referrer",keepalive:true
+      }).catch(function(){});
+    } catch (_) { /* Analytics must never interrupt the calculator. */ }
+  }
+  // Narrow interface for the actual PDF path, not a second click handler.
+  window.quoteGoCalculatorAnalytics = {track:track};
+  try {
+    visitId=randomId(); context=getContext();
+    track("calculator_opened",true);
+    function start(event){
+      if (event.isTrusted && event.target instanceof Element && event.target.matches("input[inputmode=decimal], input[type=checkbox]")) track("calculator_started",true);
+    }
+    function click(event){
+      if (!event.isTrusted || (event.type === "auxclick" ? event.button !== 1 : event.button !== 0)) return;
+      var control = event.target instanceof Element ? event.target.closest("[data-calculator-click], [data-vat], [data-materials], #shareBtn") : null;
+      if (!control || control.disabled) return;
+      var name = control.dataset.calculatorClick;
+      if (name === "calculator_play_clicked") track(name,false);
+      else if (event.type === "click" && (name === "calculator_pdf_clicked" || control.hasAttribute("data-vat") || control.hasAttribute("data-materials") || control.id === "shareBtn")) {
+        track("calculator_started",true);
+        if (name === "calculator_pdf_clicked") track(name,false);
+      }
+    }
+    document.addEventListener("input",start,true);
+    document.addEventListener("change",start,true);
+    document.addEventListener("click",click,true);
+    document.addEventListener("auxclick",click,true);
+  } catch (_) {}
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var DEFAULTS={"firma":"","klient":"","zakres":"Remont mieszkania","malowanieOn":"1","malowanieQty":"40","malowanieLabor":"25","malowanieMat":"8","gladzOn":"0","gladzQty":"25","gladzLabor":"45","gladzMat":"12","gruntowanieOn":"1","gruntowanieQty":"40","gruntowanieLabor":"8","gruntowanieMat":"3","paneleOn":"0","paneleQty":"20","paneleLabor":"38","paneleMat":"70","zabudowaOn":"0","zabudowaQty":"10","zabudowaLabor":"95","zabudowaMat":"55"};
+  var TASKS=[["malowanie","Malowanie ścian i sufitów"],["gladz","Gładź gipsowa"],["gruntowanie","Gruntowanie"],["panele","Układanie paneli podłogowych"],["zabudowa","Zabudowa z płyt g-k"]];
+  var RATE_IDS=["malowanieLabor","malowanieMat","gladzLabor","gladzMat","gruntowanieLabor","gruntowanieMat","paneleLabor","paneleMat","zabudowaLabor","zabudowaMat"], ALL_IDS=["firma","klient","zakres","data","malowanieOn","malowanieQty","malowanieLabor","malowanieMat","gladzOn","gladzQty","gladzLabor","gladzMat","gruntowanieOn","gruntowanieQty","gruntowanieLabor","gruntowanieMat","paneleOn","paneleQty","paneleLabor","paneleMat","zabudowaOn","zabudowaQty","zabudowaLabor","zabudowaMat"];
+  var NUMBER_IDS=["malowanieQty","malowanieLabor","malowanieMat","gladzQty","gladzLabor","gladzMat","gruntowanieQty","gruntowanieLabor","gruntowanieMat","paneleQty","paneleLabor","paneleMat","zabudowaQty","zabudowaLabor","zabudowaMat"], STORAGE_KEY="quotego-kalkulator-remontow-v1";
+  var vatRate=23,materialsMode="with";
+  var lastText = "";
+
+  function el(id){ return document.getElementById(id); }
+  function readField(id){ var f=el(id); return f.type==="checkbox" ? (f.checked?"1":"0") : f.value; }
+  function writeField(id,value){ var f=el(id); if(f.type==="checkbox") f.checked=value==="1"; else f.value=value; }
+  function num(id){ return parseValue(el(id).value); }
+  function parseValue(value){
+    var raw = String(value || "").trim();
+    if (!raw) return 0;
+    // Akceptuj przecinek, kropkę i poprawnie pogrupowane tysiące, ale nie obcinaj liter ani symboli.
+    if (!/^(?:(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.]\d{0,2})?|[,.]\d{1,2})$/.test(raw)) return NaN;
+    var v = Number(raw.replace(/[ \u00a0\u202f]/g,"").replace(",","."));
+    return Number.isFinite(v) && v <= 10000000 ? v : NaN;
+  }
+  function cents(value){ return Math.round(value * 100); }
+  function zl(v){ return v.toLocaleString("pl-PL",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:"always"}) + " zł"; }
+  function qty(v){ return v.toLocaleString("pl-PL",{maximumFractionDigits:2}); }
+
+  function saveRates(){
+    try{
+      var data = {vat: vatRate};
+      RATE_IDS.forEach(function(id){ var value=el(id).value; if(value.trim() && Number.isFinite(parseValue(value))) data[id]=value; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  function loadRates(){
+    try{
+      var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!data) return;
+      RATE_IDS.forEach(function(id){
+        if (typeof data[id] === "string" && data[id].trim() && Number.isFinite(parseValue(data[id]))) el(id).value = data[id];
+      });
+      if ([23,8,0].indexOf(data.vat) !== -1) vatRate = data.vat;
+    }catch(e){}
+  }
+  function syncVatButtons(){
+    document.querySelectorAll("[data-vat]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", Number(btn.getAttribute("data-vat")) === vatRate ? "true" : "false");
+    });
+  }
+
+  var currentFile = null;
+  var ua = navigator.userAgent || "";
+  var embedded = /FBAN\/|FBAV\/|FB_IAB\/|\bMessenger\b|\bInstagram\b|;\s*wv\b/i.test(ua);
+  var handoff = embedded && /^(?:www\.)?quotegoapp\.pl$|(?:^|\.)quotego\.pages\.dev$/i.test(location.hostname);
+  el("pdfRelayNotice").hidden = !handoff;
+  if (handoff) el("printBtn").setAttribute("aria-describedby","pdfRelayNotice");
+  function calc(){
+    currentFile = null;
+    el("fileStatus").textContent = "";
+    el("chromeHelp").open = false;
+    el("pdfHelp").hidden = true;
+    el("pdfPreview").removeAttribute("src");
+    el("printBtn").setAttribute("aria-expanded","false");
+    var without = materialsMode === "without";
+    document.querySelectorAll("[data-materials]").forEach(function(btn){
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-materials") === materialsMode));
+    });
+    document.querySelectorAll("[data-material-rate]").forEach(function(group){ group.hidden=without; });
+    TASKS.forEach(function(spec){
+      var id=spec[0], enabled=el(id+"On").checked;
+      el(id+"Qty").disabled=!enabled;
+      el(id+"Labor").disabled=!enabled;
+      el(id+"Mat").disabled=!enabled||without;
+    });
+    el("printLaborOnly").hidden=!without;
+    var invalid = NUMBER_IDS.filter(function(id){
+      var field = el(id), invalidValue = !field.disabled && !Number.isFinite(num(id));
+      field.setAttribute("aria-invalid", invalidValue ? "true" : "false");
+      if (invalidValue) field.setAttribute("aria-describedby", "numberError");
+      else field.removeAttribute("aria-describedby");
+      return invalidValue;
+    });
+    var hasError = invalid.length > 0;
+    el("quoteTable").hidden = hasError;
+    el("numberError").hidden = !hasError;
+    var errorText = hasError ? "Sprawdź zaznaczone pola. Wpisz liczbę od 0 do 10 000 000, z maks. dwoma miejscami po przecinku." : "";
+    if (el("numberError").textContent !== errorText) el("numberError").textContent = errorText;
+    el("printBtn").disabled = hasError;
+    el("shareBtn").disabled = hasError;
+    syncVatButtons();
+    if (hasError) {
+      el("quickTotal").textContent = "Sprawdź pola";
+      lastText = "";
+      return null;
+    }
+    var lines=[];
+    TASKS.forEach(function(spec){
+      var id=spec[0];
+      if(!el(id+"On").checked) return;
+      var amount=num(id+"Qty"), unitPrice=num(id+"Labor")+(without?0:num(id+"Mat"));
+      if(!amount||!unitPrice) return;
+      var total=Math.round(cents(amount)*cents(unitPrice)/100)/100;
+      if(total>0) lines.push({label:spec[1]+" ("+qty(amount)+" m²)",value:total});
+    });
+    var netCents=lines.reduce(function(sum,item){return sum+cents(item.value);},0);
+    var vatCents=Math.round(netCents*vatRate/100);
+    var netto=netCents/100, vat=vatCents/100, brutto=(netCents+vatCents)/100;
+    if(brutto>1000000000){
+      el("quickTotal").textContent="Sprawdź kwotę";
+      el("numberError").textContent="Wycena przekracza maksymalną kwotę 1 mld zł.";
+      el("numberError").hidden=false;
+      el("quoteTable").hidden=true;
+      el("printBtn").disabled=true;
+      el("shareBtn").disabled=true;
+      lastText="";
+      return null;
+    }
+    var fragment=document.createDocumentFragment();
+    lines.forEach(function(item){
+      var row=document.createElement("tr"), name=document.createElement("td"), value=document.createElement("td");
+      name.textContent=item.label;
+      value.className="r";
+      value.textContent=zl(item.value);
+      row.append(name,value);
+      fragment.append(row);
+    });
+    el("quoteLines").replaceChildren(fragment);
+    el("printBtn").disabled=!lines.length;
+    el("shareBtn").disabled=!lines.length;
+    el("netto").textContent = zl(netto);
+    el("vatLabel").textContent = "VAT " + vatRate + "%";
+    el("vatVal").textContent = zl(vat);
+    el("brutto").textContent = zl(brutto);
+    el("quickTotal").textContent = zl(brutto);
+    syncVatButtons();
+
+    var firma = el("firma").value.trim();
+    var klient = el("klient").value.trim();
+    var zakres = el("zakres").value.trim();
+    var data = el("data").value;
+    var dataPl = data ? data.split("-").reverse().join(".") : "";
+    el("printFirm").textContent = firma;
+    el("printKlient").textContent = klient || "—";
+    el("printZakres").textContent = zakres || "—";
+    el("printData").textContent = dataPl || "—";
+
+    var textLines = [];
+    if (firma) textLines.push(firma);
+    textLines.push("Wycena — remonty i wykończenia" + (without ? " · bez materiału" : "") + (zakres ? ": " + zakres : ""));
+    if (klient) textLines.push("Klient: " + klient);
+    lines.forEach(function(line){ if (line.value > 0) textLines.push("- " + line.label + " = " + zl(line.value)); });
+    textLines.push("Razem netto: " + zl(netto));
+    textLines.push("VAT " + vatRate + "%: " + zl(vat));
+    textLines.push("DO ZAPŁATY BRUTTO: " + zl(brutto));
+    lastText = textLines.join("\n");
+    return {lines:lines, netto:netto, vat:vat, brutto:brutto};
+  }
+
+  function todayLocal(){
+    var d = new Date();
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+  }
+  window.addEventListener && window.addEventListener("beforeprint", function(){ el("breakdown").open = true; });
+  loadRates();
+  // Restore a draft only from the URL fragment. Never use query parameters or persist imported rates.
+  function restoreTransferredQuote(){
+    if ((location.hash || "").indexOf("#qg-pdf=") !== 0) return false;
+    var hash = location.hash.slice(8);
+    try {
+      history.replaceState(null,"",location.pathname + location.search);
+      if (hash.length > 24000) throw Error();
+      var draft = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0);})));
+      var originalLength=ALL_IDS.length+1;
+      if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0 ||
+          !(draft.length===originalLength || (draft.length===originalLength+1 && draft[originalLength]==="without")) ||
+          draft.slice(1,originalLength).some(function(v){return typeof v!=="string";})) throw Error();
+      vatRate = draft[0];
+      materialsMode = draft[originalLength]==="without" ? "without" : "with";
+      ALL_IDS.forEach(function(id,i){writeField(id,draft[i+1]);});
+      el("pdfError").hidden=true;
+      return true;
+    } catch (_) {
+      el("pdfError").textContent="Nie udało się przenieść wyceny. Sprawdź dane przed pobraniem.";
+      el("pdfError").hidden=false;
+      return false;
+    }
+  }
+  var restoredQuote = restoreTransferredQuote();
+  if (!el("data").value) el("data").value = todayLocal();
+  ALL_IDS.forEach(function(id){
+    var field = el(id);
+    if (field.type === "text" || field.type === "number") {
+      var firstPointer = false;
+      field.addEventListener("pointerdown", function(){ firstPointer = document.activeElement !== field; });
+      field.addEventListener("focus", function(){ field.select(); });
+      field.addEventListener("click", function(){ if (firstPointer) { firstPointer = false; field.select(); } });
+      field.addEventListener("blur", function(){ firstPointer = false; });
+    }
+    el(id).addEventListener("input", function(){ if (calc()) saveRates(); });
+    el(id).addEventListener("change", function(){ if (calc()) saveRates(); });
+  });
+  document.querySelectorAll("[data-materials]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      materialsMode = btn.getAttribute("data-materials")==="without" ? "without" : "with";
+      calc();
+    });
+  });
+  document.querySelectorAll("[data-vat]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      vatRate = Number(btn.getAttribute("data-vat"));
+      if (calc()) saveRates();
+    });
+  });
+  // Draw only the same customer-facing content as the print view. No uploads or external PDF service.
+  function quotePdf(quote){
+    var canvas = document.createElement("canvas");
+    canvas.width = 1240; canvas.height = 1754; // A4 at approximately 150 dpi
+    var g = canvas.getContext("2d", {alpha:false});
+    if (!g) throw Error("Canvas unavailable");
+    var left = 73, right = 1167, y = 93;
+    function rect(x,y,w,h,color){ g.fillStyle=color; g.fillRect(x,y,w,h); }
+    function write(str,x,y,size,weight,color,align,max){
+      g.font = weight + " " + size + "px Arial, sans-serif"; g.textAlign = align;
+      g.fillStyle=color; g.fillText(String(str),x,y,max);
+    }
+    function wrapped(str,x,y,width,size,weight,color,maxLines){
+      g.font = weight + " " + size + "px Arial, sans-serif";
+      var rest = Array.from(String(str || "—").replace(/\s+/g," ").trim().slice(0,1000));
+      var used = 0;
+      while(rest.length && used < maxLines){
+        var len = 0, lastSpace = 0;
+        while(len < rest.length && g.measureText(rest.slice(0,len+1).join("")).width <= width-26){
+          if (rest[len] === " ") lastSpace = len;
+          len++;
+        }
+        if(len < rest.length && lastSpace > len/2) len=lastSpace;
+        if(!len) len=1;
+        var line = rest.splice(0,len).join("").trim();
+        if(rest[0] === " ") rest.shift();
+        write(line + (rest.length && used+1===maxLines ? "…" : ""),x,y+used*(size+9),size,weight,color,"left",width);
+        used++;
+      }
+      return y+used*(size+9);
+    }
+    rect(0,0,1240,1754,"#fff");
+    write("WYCENA · REMONTY I WYKOŃCZENIA"+(materialsMode==="without" ? " · BEZ MATERIAŁU" : ""),left,y,25,700,"#475569","left",1094); y+=55;
+    var firm = el("printFirm").textContent;
+    if(firm) y=wrapped(firm,left,y,1094,48,700,"#18202f",2)+20;
+    var meta = [
+      ["Klient",el("printKlient").textContent,320,left],
+      ["Zakres / obiekt",el("printZakres").textContent,460,410],
+      ["Data",el("printData").textContent,230,912]
+    ];
+    var nextY = y;
+    meta.forEach(function(a){
+      write(a[0],a[3],y,22,700,"#475569","left",a[2]);
+      nextY=Math.max(nextY,wrapped(a[1],a[3],y+37,a[2],28,600,"#18202f",3));
+    });
+    y=nextY+32;
+    rect(left,y-32,right-left,54,"#eef1f5");
+    write("Pozycja",left+19,y+3,23,700,"#18202f","left",660);
+    write("Wartość netto",right-19,y+3,23,700,"#18202f","right",300);
+    y+=47;
+    var rowStep=quote.lines.length>12 ? 41 : 53;
+    quote.lines.forEach(function(line){
+      write(line.label,left+19,y,26,400,"#18202f","left",735);
+      write(zl(line.value),right-19,y,26,600,"#18202f","right",292);
+      rect(left,y+19,right-left,2,"#e2e8f0"); y+=rowStep;
+    });
+    [["Razem netto",quote.netto],["VAT "+vatRate+"%",quote.vat]].forEach(function(row){
+      write(row[0],left+19,y,27,700,"#18202f","left",660);
+      write(zl(row[1]),right-19,y,27,700,"#18202f","right",292); y+=51;
+    });
+    rect(left,y-30,right-left,94,"#18202f");
+    write("DO ZAPŁATY BRUTTO",left+23,y+27,29,700,"#fff","left",510);
+    write(zl(quote.brutto),right-23,y+29,41,700,"#fff","right",510);
+    y+=129;
+    rect(left,y,420,2,"#64748b"); rect(right-420,y,420,2,"#64748b");
+    write("Podpis wykonawcy",left,y+34,22,400,"#475569","left",420);
+    write("Podpis klienta",right-420,y+34,22,400,"#475569","left",420);
+    wrapped(el("pdfFoot").textContent,left,1640,right-left,20,400,"#475569",3);
+
+    var image = canvas.toDataURL("image/jpeg",.96);
+    var jpeg = Uint8Array.from(atob(image.split(",")[1]),function(c){return c.charCodeAt(0);});
+    var blocks = [], offsets = [0], size = 0, encoder = new TextEncoder();
+    function add(value){ var bytes = typeof value === "string" ? encoder.encode(value) : value; blocks.push(bytes); size+=bytes.length; }
+    function object(num,parts){ offsets[num]=size; add(num+" 0 obj\n"); parts.forEach(add); add("\nendobj\n"); }
+    add("%PDF-1.4\n%âãÏÓ\n");
+    object(1,["<< /Type /Catalog /Pages 2 0 R >>"]);
+    object(2,["<< /Type /Pages /Kids [3 0 R] /Count 1 >>"]);
+    object(3,["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.276 841.890] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>"]);
+    object(4,["<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpeg.length+" >>\nstream\n",jpeg,"\nendstream"]);
+    var drawing="q\n595.276 0 0 841.890 0 0 cm\n/Im0 Do\nQ\n";
+    object(5,["<< /Length "+drawing.length+" >>\nstream\n"+drawing+"endstream"]);
+    var xref = size;
+    add("xref\n0 6\n0000000000 65535 f \n");
+    offsets.slice(1).forEach(function(pos){add(String(pos).padStart(10,"0")+" 00000 n \n");});
+    add("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+    return {image:image, pdf:new Blob(blocks,{type:"application/pdf"})};
+  }
+  function trackPdf(name){
+    try { if (window.quoteGoCalculatorAnalytics) window.quoteGoCalculatorAnalytics.track(name,false); } catch (_) {}
+  }
+  function zoomPreview(zoom){
+    el("pdfPreview").className = zoom ? "zoom" : "";
+    el("zoomPreview").setAttribute("aria-pressed",String(zoom));
+    el("zoomPreview").textContent = zoom ? "Dopasuj do ekranu" : "Powiększ";
+  }
+  el("zoomPreview").addEventListener("click",function(){
+    zoomPreview(el("pdfPreview").className !== "zoom");
+  });
+  function statusFor(file,message){
+    if (file===currentFile) el("fileStatus").textContent=message;
+  }
+  function transferUrl(){
+    var fields=[vatRate].concat(ALL_IDS.map(readField));
+    if(materialsMode==="without") fields.push("without");
+    var bytes=new TextEncoder().encode(JSON.stringify(fields));
+    if(bytes.length>18000) throw Error();
+    var encoded=btoa(String.fromCharCode.apply(null,bytes)).replace(/\+/g,"-").replace(/\//g,"_");
+    return location.origin+"/kalkulator-remontow.html"+location.search+"#qg-pdf="+encoded;
+  }
+  function openQuoteInBrowser(file){
+    var url = transferUrl();
+    statusFor(file,"Po otwarciu wyceny kliknij „Pobierz PDF”.");
+    if (/Android/i.test(ua)) {
+      // Send a real calculator URL, not a POST-only download endpoint, to Android.
+      location.href="intent://"+url.slice(8)+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end";
+    } else {
+      window.open(url,"_blank","noopener,noreferrer");
+    }
+  }
+  el("chromePdf").addEventListener("click",function(){
+    if(!currentFile) return;
+    try{openQuoteInBrowser(currentFile);}
+    catch(_){statusFor(currentFile,"Nie udało się otworzyć wyceny w przeglądarce.");}
+  });
+  async function saveFromEmbedded(file){
+    var payload;
+    try {
+      if(typeof File==="function" && navigator.share && navigator.canShare) {
+        var candidate={files:[new File([file.page.pdf],file.name,{type:"application/pdf"})]};
+        if(navigator.canShare(candidate)) payload=candidate;
+      }
+    } catch(_){}
+    if (payload) {
+      try { await navigator.share(payload); return true; }
+      catch(error) {
+        if(error && error.name==="AbortError") return false;
+        if(file!==currentFile) return false;
+        statusFor(file,"Nie udało się otworzyć zapisu pliku. Spróbuj w przeglądarce.");
+        el("chromeHelp").open=true;
+        trackPdf("calculator_pdf_blocked");
+        return false;
+      }
+    }
+    openQuoteInBrowser(file);
+    return true;
+  }
+  function downloadLocal(file) {
+    var link=document.createElement("a");
+    if (!("download" in link) || typeof URL.createObjectURL!=="function") return false;
+    var url=URL.createObjectURL(file.page.pdf.slice(0,file.page.pdf.size,"application/octet-stream"));
+    link.href=url;
+    link.download=file.name;
+    document.body.appendChild(link);
+    try{link.click();}
+    finally{link.remove();setTimeout(function(){URL.revokeObjectURL(url);},60000);}
+    return true;
+  }
+  el("printBtn").addEventListener("click", async function(){
+    var quote=calc();
+    if(!quote || !quote.lines.length) return;
+    el("pdfError").hidden=true;
+    var page;
+    try{page=quotePdf(quote);}
+    catch(_){
+      trackPdf("calculator_pdf_error");
+      el("pdfError").textContent="Nie udało się utworzyć PDF. Spróbuj ponownie.";
+      el("pdfError").hidden=false;
+      return;
+    }
+    var name="Wycena-remont-"+(el("data").value||todayLocal())+".pdf";
+    var file=currentFile={page:page,name:name};
+    el("chromeHelp").hidden=!handoff;
+    zoomPreview(false);
+    el("pdfPreview").src=page.image;
+    el("printBtn").setAttribute("aria-expanded","true");
+    el("pdfHelp").hidden=false;
+    try{
+      el("printBtn").disabled=true;
+      var attempted=handoff ? await saveFromEmbedded(file) : downloadLocal(file);
+      if (file!==currentFile) return;
+      if (!attempted && handoff) return;
+      if (!attempted) throw Error("Download unavailable");
+      trackPdf("calculator_pdf_generated");
+    }catch(_){
+      if (file!==currentFile) return;
+      trackPdf("calculator_pdf_blocked");
+      statusFor(file,"Nie udało się rozpocząć pobierania.");
+    }finally{
+      if(file===currentFile) el("printBtn").disabled=false;
+    }
+  });
+  el("shareBtn").addEventListener("click", function(){
+    var quote=calc();
+    if (!quote || !quote.lines.length) return;
+    if (navigator.share) {
+      navigator.share({title:"Wycena — remonty i wykończenia", text:lastText}).catch(function(){});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastText).then(function(){
+        el("shareBtn").textContent = "Skopiowano wycenę";
+        setTimeout(function(){ el("shareBtn").textContent = "Wyślij / kopiuj wycenę jako tekst"; }, 2000);
+      }).catch(function(){});
+    }
+  });
+  el("resetBtn").addEventListener("click", function(){
+    Object.keys(DEFAULTS).forEach(function(id){
+      writeField(id,DEFAULTS[id]);
+    });
+    vatRate = 23;
+    materialsMode = "with";
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    calc();
+  });
+  calc();
+  function revealPdfButton(){
+    if (el("printBtn").scrollIntoView) el("printBtn").scrollIntoView({block:"center"});
+  }
+  if(restoredQuote) revealPdfButton();
+  if(window.addEventListener) window.addEventListener("hashchange",function(){
+    if(restoreTransferredQuote()){calc();revealPdfButton();}
+  });
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9f43d0d974c02b9cabaa3e88415da"}'></script>
+
+<script defer src="/expertbud-qr.js"></script>
+</body>
+</html>
+
