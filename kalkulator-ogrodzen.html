@@ -170,6 +170,28 @@
   #spanTotal{font-size:clamp(20px,5vw,25px)}
   @media(max-width:420px){.fence-quick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fence-quick input{padding:9px}.fence-quick label{font-size:12px}}
 
+
+/* Układ kart jak w kalkulatorze remontowym. */
+.quick{grid-template-columns:1fr}
+.quick .fence-total{border:0;padding:0}
+.trade-block{margin-top:20px}
+.trade-block>summary{font-size:19px}
+.trade-card{min-width:0;margin:10px 0 0;padding:10px 12px 12px;border:1px solid #3b3468;border-radius:12px}
+.trade-card legend{max-width:100%;padding:0 6px;font-weight:750;color:#f1eaff}
+.trade-card>.grid,.trade-card>.extra-fields,.trade-card>.trade-fields{gap:7px}
+.trade-card input:not([type=checkbox]){padding:10px 8px}
+.trade-card .choose,.trade-card .extra-choice{margin:0;color:#f1eaff;min-height:42px}
+.trade-card .trade-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.trade-card .trade-fields>div{min-width:0}
+.trade-card .trade-fence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.trade-card .trade-fence-grid>p,.trade-card .trade-fence-grid>label{grid-column:1/-1}
+.trade-card .fence-check{display:flex;align-items:center;gap:8px;min-height:42px}
+.trade-card .fence-check input{width:20px;min-height:20px}
+.trade-block .task-grid{grid-template-columns:1fr;gap:7px}
+.trade-block .task-grid .trade-card{margin-top:0}
+.trade-card .section{margin-top:4px}
+@media(max-width:370px){.trade-card label{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -196,55 +218,44 @@
     </div>
 
     <div class="form">
-      <section class="quick fence-quick" aria-label="Szybka wycena">
+      <section class="quick" aria-label="Szybka wycena">
+<div class="fence-total"><span class="estimate-label">Szacunkowo brutto</span><strong id="quickTotal" aria-live="polite"></strong><small>Stawki z przykładu. Możesz wpisać własne.</small></div>
+<div class="vatrow scope-options" role="group" aria-label="Zakres wyceny">
+<button type="button" data-materials="with" aria-pressed="true">Z materiałem</button>
+<button type="button" data-materials="without" aria-pressed="false">Bez materiału</button>
+</div>
+<div class="vatrow scope-options" role="group" aria-label="Stawka VAT"><button type="button" data-vat="23" aria-pressed="true">VAT 23%</button><button type="button" data-vat="8" aria-pressed="false">VAT 8%</button><button type="button" data-vat="0" aria-pressed="false">VAT 0%</button></div>
+</section>
+    <p id="numberError" class="input-error" role="status" hidden></p>
+    
+<details class="fold trade-block" id="ratesGroup" open><summary>Zakres prac i stawki netto</summary>
+<fieldset class="trade-card"><legend>Wymiary ogrodzenia</legend><div class="trade-fence-grid">
 <div><label for="metry">Cała linia ogrodzenia (mb)</label><input id="metry" type="text" inputmode="decimal" value="40" maxlength="18" ></div>
 <div aria-live="polite"><span class="estimate-label">Odcinki z panelami</span><strong id="spanTotal">35 mb</strong></div>
 <div><label for="brama">Łączna szerokość bram (m)</label><input id="brama" type="text" inputmode="decimal" value="4" maxlength="18" aria-describedby="measureNote"></div><div><label for="furtka">Łączna szerokość furtek (m)</label><input id="furtka" type="text" inputmode="decimal" value="1" maxlength="18" aria-describedby="measureNote"></div>
 <p class="measure-note" id="measureNote">Wpisz szerokości otworów, które zajmują bramy i furtki w całej linii. Wpisz 0, jeśli ich nie ma.</p>
-<div class="vatrow scope-options" role="group" aria-label="Zakres wyceny">
-<button type="button" data-materials="with" aria-pressed="true">Z materiałem</button>
-<button type="button" data-materials="without" aria-pressed="false">Sama robocizna</button>
-</div>
 <label class="fence-check"><input id="podOn" type="checkbox" checked> Z podmurówką</label>
-<div class="fence-total"><span class="estimate-label">Szacunkowo brutto</span><strong id="quickTotal" aria-live="polite"></strong><small>Stawki z przykładu. Możesz wpisać własne.</small></div>
-</section>
-    <p id="numberError" class="input-error" role="status" hidden></p>
-    <div class="actions">
-      <button type="button" class="primary" id="printBtn" data-calculator-click="calculator_pdf_clicked" aria-controls="pdfHelp" aria-expanded="false">Pobierz PDF</button>
-      <p class="pdf-hint" id="pdfRelayNotice" hidden>W Messengerze użyj zapisu pliku lub otwórz tę samą wycenę w przeglądarce.</p>
-      <div id="pdfHelp" class="pdf-help" hidden>
-        <p id="fileStatus" role="status"></p>
-        <details id="chromeHelp" hidden>
-          <summary>Nie możesz zapisać?</summary>
-          <button type="button" class="pdf-link" id="chromePdf">Otwórz w przeglądarce</button>
-          <small>Kliknij „Pobierz PDF” po otwarciu wyceny w przeglądarce.</small>
-        </details>
-        <div class="pdf-head"><strong>Podgląd wyceny</strong><button type="button" class="pdf-link" id="zoomPreview" aria-pressed="false">Powiększ</button></div>
-        <div class="preview-scroll"><img id="pdfPreview" alt="Podgląd wyceny PDF"></div>
-      </div>
-      <p id="pdfError" class="input-error" role="status" hidden></p>
-    </div>
-<details class="fold" id="ratesGroup"><summary>Zmień stawki i VAT</summary>
-<p class="section">Robocizna i dojazd · netto</p><div class="grid"><div><label for="montaz">Montaż paneli ze słupkami (zł/mb)</label><input id="montaz" type="text" inputmode="decimal" value="95" maxlength="18" ></div><div><label for="montazPod">Montaż podmurówki (zł/mb)</label><input id="montazPod" type="text" inputmode="decimal" value="25" maxlength="18" ></div><div><label for="montazBramy">Montaż bramy (zł/kpl.)</label><input id="montazBramy" type="text" inputmode="decimal" value="550" maxlength="18" ></div><div><label for="montazFurtki">Montaż furtki (zł/kpl.)</label><input id="montazFurtki" type="text" inputmode="decimal" value="250" maxlength="18" ></div><div><label for="transport">Transport / dojazd (zł/kpl.)</label><input id="transport" type="text" inputmode="decimal" value="0" maxlength="18" ></div></div>
-<p class="section" id="vatLabelForm">VAT dla tej wyceny</p><div class="vatrow" role="group" aria-labelledby="vatLabelForm"><button type="button" data-vat="23" aria-pressed="true">23%</button><button type="button" data-vat="8" aria-pressed="false">8%</button><button type="button" data-vat="0" aria-pressed="false">0%</button></div>
-<div id="materialsFields"><p class="section">Materiały · netto</p><div class="grid"><div><label for="cenaPanel">Panel (zł/szt.)</label><input id="cenaPanel" type="text" inputmode="decimal" value="130" maxlength="18" ></div><div><label for="cenaSlup">Słupek panelowy (zł/szt.)</label><input id="cenaSlup" type="text" inputmode="decimal" value="75" maxlength="18" ></div><div><label for="cenaPod">Podmurówka z łącznikami (zł/szt.)</label><input id="cenaPod" type="text" inputmode="decimal" value="90" maxlength="18" ></div><div><label for="cenaBrama">Brama ze słupkami osadczymi (zł/kpl.)</label><input id="cenaBrama" type="text" inputmode="decimal" value="2400" maxlength="18" ></div><div><label for="cenaFurtka">Furtka ze słupkami (zł/kpl.)</label><input id="cenaFurtka" type="text" inputmode="decimal" value="820" maxlength="18" ></div><div><label for="beton">Beton i drobne materiały (zł/kpl.)</label><input id="beton" type="text" inputmode="decimal" value="0" maxlength="18" ></div></div></div>
+</div></fieldset>
+<fieldset class="trade-card"><legend>Robocizna i dojazd · netto</legend><div class="grid"><div><label for="montaz">Montaż paneli ze słupkami (zł/mb)</label><input id="montaz" type="text" inputmode="decimal" value="95" maxlength="18" ></div><div><label for="montazPod">Montaż podmurówki (zł/mb)</label><input id="montazPod" type="text" inputmode="decimal" value="25" maxlength="18" ></div><div><label for="montazBramy">Montaż bramy (zł/kpl.)</label><input id="montazBramy" type="text" inputmode="decimal" value="550" maxlength="18" ></div><div><label for="montazFurtki">Montaż furtki (zł/kpl.)</label><input id="montazFurtki" type="text" inputmode="decimal" value="250" maxlength="18" ></div><div><label for="transport">Transport / dojazd (zł/kpl.)</label><input id="transport" type="text" inputmode="decimal" value="0" maxlength="18" ></div></div></fieldset>
+
+<div id="materialsFields"><fieldset class="trade-card"><legend>Materiały · netto</legend><div class="grid"><div><label for="cenaPanel">Panel (zł/szt.)</label><input id="cenaPanel" type="text" inputmode="decimal" value="130" maxlength="18" ></div><div><label for="cenaSlup">Słupek panelowy (zł/szt.)</label><input id="cenaSlup" type="text" inputmode="decimal" value="75" maxlength="18" ></div><div><label for="cenaPod">Podmurówka z łącznikami (zł/szt.)</label><input id="cenaPod" type="text" inputmode="decimal" value="90" maxlength="18" ></div><div><label for="cenaBrama">Brama ze słupkami osadczymi (zł/kpl.)</label><input id="cenaBrama" type="text" inputmode="decimal" value="2400" maxlength="18" ></div><div><label for="cenaFurtka">Furtka ze słupkami (zł/kpl.)</label><input id="cenaFurtka" type="text" inputmode="decimal" value="820" maxlength="18" ></div><div><label for="beton">Beton i drobne materiały (zł/kpl.)</label><input id="beton" type="text" inputmode="decimal" value="0" maxlength="18" ></div></div></fieldset></div>
 </details>
-<details class="fold" id="countsGroup"><summary>Ilość paneli i słupków <small>możesz poprawić</small></summary>
+<details class="fold trade-block" id="countsGroup"><summary>Ilość paneli i słupków <small>możesz poprawić</small></summary>
 <p class="note">Podpowiedź liczona jak dla jednego prostego odcinka. Brama, furtka, narożniki, uskoki i osobne odcinki zmieniają liczbę sztuk. Przed zamówieniem wpisz ilości z pomiaru. Słupki bramy i furtki są osobno, w cenie kompletów.</p>
 <div class="grid"><div><label for="modul">Rozstaw modułu panelu (m)</label><input id="modul" type="text" inputmode="decimal" value="2,50" maxlength="18" ></div><div><label for="panele">Panele do wyceny (szt.)</label><input id="panele" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="slupki">Słupki panelowe do wyceny (szt.)</label><input id="slupki" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="podmurowki">Podmurówki do wyceny (szt.)</label><input id="podmurowki" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="bramyIle">Liczba bram (szt.)</label><input id="bramyIle" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="furtkiIle">Liczba furtek (szt.)</label><input id="furtkiIle" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div></div>
 <p class="note" id="countPreview"></p>
 </details>
-<details class="fold" id="extrasGroup"><summary>Prace dodatkowe</summary><p class="note">Przygotowanie trasy, przepust kablowy i wyposażenie ogrodzenia. Montaż paneli i podmurówki ustawisz w stawkach podstawowych.</p>
+<details class="fold trade-block" id="extrasGroup"><summary>Prace dodatkowe</summary><p class="note">Przygotowanie trasy, przepust kablowy i wyposażenie ogrodzenia. Montaż paneli i podmurówki ustawisz w stawkach podstawowych.</p>
 <p class="note">Zaznacz tylko prace poza zakresem standardowego montażu. Wpisz ilość i własną stawkę netto.</p>
-<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="oczyszczenieOn"> Oczyszczenie pasa z krzewów</label></legend><div class="extra-fields" id="oczyszczenieFields" hidden><div><label for="oczyszczenieQty">Ilość (mb)</label><input id="oczyszczenieQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="oczyszczenieLabor">Robocizna (zł/mb)</label><input id="oczyszczenieLabor" type="text" inputmode="decimal" value="18" maxlength="18"></div></div></fieldset>
-<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="demontazOn"> Demontaż starego ogrodzenia</label></legend><div class="extra-fields" id="demontazFields" hidden><div><label for="demontazQty">Ilość (mb)</label><input id="demontazQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="demontazLabor">Robocizna (zł/mb)</label><input id="demontazLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div></div></fieldset>
-<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="przepustOn"> Przepust kablowy do bramy</label></legend><div class="extra-fields" id="przepustFields" hidden><div><label for="przepustQty">Ilość (mb)</label><input id="przepustQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="przepustLabor">Robocizna (zł/mb)</label><input id="przepustLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div><div data-extra-material><label for="przepustMat">Materiał (zł/mb)</label><input id="przepustMat" type="text" inputmode="decimal" value="15" maxlength="18"></div></div></fieldset>
-<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="tasmyOn"> Montaż taśmy osłonowej</label></legend><div class="extra-fields" id="tasmyFields" hidden><div><label for="tasmyQty">Ilość (mb)</label><input id="tasmyQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="tasmyLabor">Robocizna (zł/mb)</label><input id="tasmyLabor" type="text" inputmode="decimal" value="25" maxlength="18"></div><div data-extra-material><label for="tasmyMat">Materiał (zł/mb)</label><input id="tasmyMat" type="text" inputmode="decimal" value="25" maxlength="18"></div></div></fieldset>
-<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="napedOn"> Montaż napędu bramy</label></legend><div class="extra-fields" id="napedFields" hidden><div><label for="napedQty">Ilość (kpl.)</label><input id="napedQty" type="text" inputmode="decimal" value="1" maxlength="18"></div><div><label for="napedLabor">Robocizna (zł/kpl.)</label><input id="napedLabor" type="text" inputmode="decimal" value="650" maxlength="18"></div><div data-extra-material><label for="napedMat">Materiał (zł/kpl.)</label><input id="napedMat" type="text" inputmode="decimal" value="1450" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra trade-card"><legend><label class="choose"><input type="checkbox" id="oczyszczenieOn"> Oczyszczenie pasa z krzewów</label></legend><div class="extra-fields" id="oczyszczenieFields" hidden><div><label for="oczyszczenieQty">Ilość (mb)</label><input id="oczyszczenieQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="oczyszczenieLabor">Robocizna (zł/mb)</label><input id="oczyszczenieLabor" type="text" inputmode="decimal" value="18" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra trade-card"><legend><label class="choose"><input type="checkbox" id="demontazOn"> Demontaż starego ogrodzenia</label></legend><div class="extra-fields" id="demontazFields" hidden><div><label for="demontazQty">Ilość (mb)</label><input id="demontazQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="demontazLabor">Robocizna (zł/mb)</label><input id="demontazLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra trade-card"><legend><label class="choose"><input type="checkbox" id="przepustOn"> Przepust kablowy do bramy</label></legend><div class="extra-fields" id="przepustFields" hidden><div><label for="przepustQty">Ilość (mb)</label><input id="przepustQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="przepustLabor">Robocizna (zł/mb)</label><input id="przepustLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div><div data-extra-material><label for="przepustMat">Materiał (zł/mb)</label><input id="przepustMat" type="text" inputmode="decimal" value="15" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra trade-card"><legend><label class="choose"><input type="checkbox" id="tasmyOn"> Montaż taśmy osłonowej</label></legend><div class="extra-fields" id="tasmyFields" hidden><div><label for="tasmyQty">Ilość (mb)</label><input id="tasmyQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="tasmyLabor">Robocizna (zł/mb)</label><input id="tasmyLabor" type="text" inputmode="decimal" value="25" maxlength="18"></div><div data-extra-material><label for="tasmyMat">Materiał (zł/mb)</label><input id="tasmyMat" type="text" inputmode="decimal" value="25" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra trade-card"><legend><label class="choose"><input type="checkbox" id="napedOn"> Montaż napędu bramy</label></legend><div class="extra-fields" id="napedFields" hidden><div><label for="napedQty">Ilość (kpl.)</label><input id="napedQty" type="text" inputmode="decimal" value="1" maxlength="18"></div><div><label for="napedLabor">Robocizna (zł/kpl.)</label><input id="napedLabor" type="text" inputmode="decimal" value="650" maxlength="18"></div><div data-extra-material><label for="napedMat">Materiał (zł/kpl.)</label><input id="napedMat" type="text" inputmode="decimal" value="1450" maxlength="18"></div></div></fieldset>
 </details>
 <div class="custom-line">
   <button type="button" class="custom-add" id="addCustom" aria-expanded="false" aria-controls="customFields">+ Dodaj własną pozycję</button>
-  <fieldset class="fence-extra" id="customFields" hidden><legend>Własna pozycja</legend>
+  <fieldset class="fence-extra trade-card" id="customFields" hidden><legend>Własna pozycja</legend>
     <div><label for="customName">Nazwa pozycji</label><input id="customName" type="text" maxlength="80" placeholder="np. Dodatkowy słupek narożny" autocomplete="off"></div>
     <div class="grid">
       <div><label for="customQty">Ilość</label><input id="customQty" type="text" inputmode="decimal" maxlength="18" value="1"></div>
@@ -265,7 +276,22 @@
 </details>
     </div>
 
-    <details class="fold breakdown" id="breakdown"><summary>Sprawdź pozycje i kwoty</summary>    <table id="quoteTable" aria-label="Podsumowanie wyceny">
+    <div class="actions">
+      <button type="button" class="primary" id="printBtn" data-calculator-click="calculator_pdf_clicked" aria-controls="pdfHelp" aria-expanded="false">Pobierz PDF</button>
+      <p class="pdf-hint" id="pdfRelayNotice" hidden>W Messengerze użyj zapisu pliku lub otwórz tę samą wycenę w przeglądarce.</p>
+      <div id="pdfHelp" class="pdf-help" hidden>
+        <p id="fileStatus" role="status"></p>
+        <details id="chromeHelp" hidden>
+          <summary>Nie możesz zapisać?</summary>
+          <button type="button" class="pdf-link" id="chromePdf">Otwórz w przeglądarce</button>
+          <small>Kliknij „Pobierz PDF” po otwarciu wyceny w przeglądarce.</small>
+        </details>
+        <div class="pdf-head"><strong>Podgląd wyceny</strong><button type="button" class="pdf-link" id="zoomPreview" aria-pressed="false">Powiększ</button></div>
+        <div class="preview-scroll"><img id="pdfPreview" alt="Podgląd wyceny PDF"></div>
+      </div>
+      <p id="pdfError" class="input-error" role="status" hidden></p>
+    </div>
+<details class="fold breakdown" id="breakdown"><summary>Sprawdź pozycje i kwoty</summary>    <table id="quoteTable" aria-label="Podsumowanie wyceny">
       <thead class="print-only"><tr><th scope="col">Pozycja</th><th scope="col" class="r">Wartość netto</th></tr></thead>
       <tbody id="quoteLines"></tbody><tbody>
       <tr class="sum first"><td>Razem netto</td><td class="r" id="netto"></td></tr>
