@@ -144,6 +144,28 @@
   #customPositionFields{margin-top:12px;padding:12px;border:1px solid #3b3468;border-radius:12px}
   #customPositionFields select{width:100%;min-height:48px;padding:12px;border-radius:12px;border:1px solid #3b3468;background:#17142a;color:#fff;font-size:16px}
   #removeCustomPosition{margin:8px 0 0;min-height:44px}
+
+/* Układ kart jak w kalkulatorze remontowym. */
+.quick{grid-template-columns:1fr}
+.quick .fence-total{border:0;padding:0}
+.trade-block{margin-top:20px}
+.trade-block>summary{font-size:19px}
+.trade-card{min-width:0;margin:10px 0 0;padding:10px 12px 12px;border:1px solid #3b3468;border-radius:12px}
+.trade-card legend{max-width:100%;padding:0 6px;font-weight:750;color:#f1eaff}
+.trade-card>.grid,.trade-card>.extra-fields,.trade-card>.trade-fields{gap:7px}
+.trade-card input:not([type=checkbox]){padding:10px 8px}
+.trade-card .choose,.trade-card .extra-choice{margin:0;color:#f1eaff;min-height:42px}
+.trade-card .trade-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.trade-card .trade-fields>div{min-width:0}
+.trade-card .trade-fence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.trade-card .trade-fence-grid>p,.trade-card .trade-fence-grid>label{grid-column:1/-1}
+.trade-card .fence-check{display:flex;align-items:center;gap:8px;min-height:42px}
+.trade-card .fence-check input{width:20px;min-height:20px}
+.trade-block .task-grid{grid-template-columns:1fr;gap:7px}
+.trade-block .task-grid .trade-card{margin-top:0}
+.trade-card .section{margin-top:4px}
+@media(max-width:370px){.trade-card label{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -171,47 +193,40 @@
 
     <div class="form">
       <section class="quick" aria-label="Szybka wycena">
-        <div><label for="metry">Powierzchnia</label><div class="area"><input id="metry" type="text" inputmode="decimal" value="64" aria-describedby="unit"><span id="unit">m²</span></div></div>
         <div><span class="estimate-label">Szacunkowo brutto</span><strong id="quickTotal" aria-live="polite"></strong></div>
         <div class="vatrow scope-options" role="group" aria-label="Zakres wyceny">
           <button type="button" data-materials="with" aria-pressed="true">Z materiałem</button>
           <button type="button" data-materials="without" aria-pressed="false">Bez materiału</button>
         </div>
-      </section>
-      <details class="fold" id="ratesGroup"><summary>Zmień stawki, obrzeża i VAT</summary>
-      <p class="section">Ilości i Twoje stawki netto</p>
-      <div class="grid">
+      <div class="vatrow scope-options" role="group" aria-label="Stawka VAT"><button type="button" data-vat="23" aria-pressed="true">VAT 23%</button><button type="button" data-vat="8" aria-pressed="false">VAT 8%</button><button type="button" data-vat="0" aria-pressed="false">VAT 0%</button></div>
+</section>
+      <details class="fold trade-block" id="ratesGroup" open><summary>Zakres prac i stawki netto</summary>
+<fieldset class="trade-card"><legend>Wymiary</legend><div><label for="metry">Powierzchnia</label><div class="area"><input id="metry" type="text" inputmode="decimal" value="64" aria-describedby="unit"><span id="unit">m²</span></div></div>
+        </fieldset>
+      <fieldset class="trade-card"><legend>Ilości i Twoje stawki netto</legend><div class="grid">
         <div><label for="obrzezaMb">Obrzeża (mb)</label><input id="obrzezaMb" type="text" inputmode="decimal" value="32"></div>
         <div id="field-kostka"><label for="kostka">Kostka — zakup (zł/m²)</label><input id="kostka" type="text" inputmode="decimal" value="68"></div>
         <div id="field-marza"><label for="marza">Narzut na kostkę (%)</label><input id="marza" type="text" inputmode="decimal" value="18"></div>
         <div><label for="ukladanie">Układanie (zł/m²)</label><input id="ukladanie" type="text" inputmode="decimal" value="115"></div>
         <div><label for="podbudowa" id="baseLaborLabel">Podbudowa (zł/m²)</label><input id="podbudowa" type="text" inputmode="decimal" value="45"></div>
         <div><label for="obrzeza">Obrzeża — montaż (zł/mb)</label><input id="obrzeza" type="text" inputmode="decimal" value="38"></div>
-        <div>
-          <label id="vatLabelForm">VAT</label>
-          <div class="vatrow" role="group" aria-labelledby="vatLabelForm">
-            <button type="button" data-vat="23" aria-pressed="true">23%</button>
-            <button type="button" data-vat="8" aria-pressed="false">8%</button>
-            <button type="button" data-vat="0" aria-pressed="false">0%</button>
-          </div>
-        </div>
-      </div>
+        
+      </div></fieldset>
 
       <p id="laborHint" class="pdf-hint" hidden>Jeśli stawka podbudowy obejmuje kruszywo, wpisz tu cenę samej robocizny.</p>
-      <p class="section" id="extraRatesLabel">Dodatkowe prace i materiały</p>
-      <div class="grid">
+      <fieldset class="trade-card"><legend id="extraRatesLabel">Dodatkowe prace i materiały</legend><div class="grid">
         <div><label for="korytowanie">Korytowanie i wywóz urobku (zł/m²)</label><input id="korytowanie" type="text" inputmode="decimal" value="0"></div>
         <div id="field-obrzezaMaterial"><label for="obrzezaMaterial">Obrzeża — materiał (zł/mb)</label><input id="obrzezaMaterial" type="text" inputmode="decimal" value="0"></div>
         <div><label for="dojazd">Dojazd / inne (zł ryczałt)</label><input id="dojazd" type="text" inputmode="decimal" value="0"></div>
-      </div>
+      </div></fieldset>
       </details>
-      <details class="fold" id="optionalExtras"><summary>Prace dodatkowe</summary><p class="note">Rozbiórka, geowłóknina, odwodnienie, stopnie i docinki. Włącz tylko prace wyceniane osobno.</p>
+      <details class="fold trade-block" id="optionalExtras"><summary>Prace dodatkowe</summary><p class="note">Rozbiórka, geowłóknina, odwodnienie, stopnie i docinki. Włącz tylko prace wyceniane osobno.</p>
 <p class="pdf-hint">Włącz tylko potrzebne pozycje i wpisz ilości. Stawki są netto.</p>
-<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="rozbiorkaOn"> Rozbiórka starej nawierzchni</label></legend><div class="extra-fields" id="rozbiorkaFields" hidden><div><label for="rozbiorkaQty">Ilość (m²)</label><input id="rozbiorkaQty" inputmode="decimal" value="0" disabled></div><div><label for="rozbiorkaLabor">Robocizna (zł/m²)</label><input id="rozbiorkaLabor" inputmode="decimal" value="35" disabled></div></div></fieldset>
-<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="geowlokninaOn"> Ułożenie geowłókniny</label></legend><div class="extra-fields" id="geowlokninaFields" hidden><div><label for="geowlokninaQty">Ilość (m²)</label><input id="geowlokninaQty" inputmode="decimal" value="0" disabled></div><div><label for="geowlokninaLabor">Robocizna (zł/m²)</label><input id="geowlokninaLabor" inputmode="decimal" value="6" disabled></div><div id="geowlokninaMaterialBox"><label for="geowlokninaMaterial">Materiał (zł/m²)</label><input id="geowlokninaMaterial" inputmode="decimal" value="5" disabled></div></div></fieldset>
-<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="odwodnienieOn"> Odwodnienie liniowe</label></legend><div class="extra-fields" id="odwodnienieFields" hidden><div><label for="odwodnienieQty">Ilość (mb)</label><input id="odwodnienieQty" inputmode="decimal" value="0" disabled></div><div><label for="odwodnienieLabor">Robocizna (zł/mb)</label><input id="odwodnienieLabor" inputmode="decimal" value="85" disabled></div><div id="odwodnienieMaterialBox"><label for="odwodnienieMaterial">Materiał (zł/mb)</label><input id="odwodnienieMaterial" inputmode="decimal" value="95" disabled></div></div></fieldset>
-<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="stopnieOn"> Montaż stopni terenowych</label></legend><div class="extra-fields" id="stopnieFields" hidden><div><label for="stopnieQty">Ilość (szt.)</label><input id="stopnieQty" inputmode="decimal" value="0" disabled></div><div><label for="stopnieLabor">Robocizna (zł/szt.)</label><input id="stopnieLabor" inputmode="decimal" value="140" disabled></div><div id="stopnieMaterialBox"><label for="stopnieMaterial">Materiał (zł/szt.)</label><input id="stopnieMaterial" inputmode="decimal" value="160" disabled></div></div></fieldset>
-<fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="docinkiOn"> Docinanie kostki przy obrzeżach</label></legend><div class="extra-fields" id="docinkiFields" hidden><div><label for="docinkiQty">Ilość (mb)</label><input id="docinkiQty" inputmode="decimal" value="0" disabled></div><div><label for="docinkiLabor">Robocizna (zł/mb)</label><input id="docinkiLabor" inputmode="decimal" value="25" disabled></div></div></fieldset>
+<fieldset class="extra-item trade-card"><legend><label class="extra-choice"><input type="checkbox" id="rozbiorkaOn"> Rozbiórka starej nawierzchni</label></legend><div class="extra-fields" id="rozbiorkaFields" hidden><div><label for="rozbiorkaQty">Ilość (m²)</label><input id="rozbiorkaQty" inputmode="decimal" value="0" disabled></div><div><label for="rozbiorkaLabor">Robocizna (zł/m²)</label><input id="rozbiorkaLabor" inputmode="decimal" value="35" disabled></div></div></fieldset>
+<fieldset class="extra-item trade-card"><legend><label class="extra-choice"><input type="checkbox" id="geowlokninaOn"> Ułożenie geowłókniny</label></legend><div class="extra-fields" id="geowlokninaFields" hidden><div><label for="geowlokninaQty">Ilość (m²)</label><input id="geowlokninaQty" inputmode="decimal" value="0" disabled></div><div><label for="geowlokninaLabor">Robocizna (zł/m²)</label><input id="geowlokninaLabor" inputmode="decimal" value="6" disabled></div><div id="geowlokninaMaterialBox"><label for="geowlokninaMaterial">Materiał (zł/m²)</label><input id="geowlokninaMaterial" inputmode="decimal" value="5" disabled></div></div></fieldset>
+<fieldset class="extra-item trade-card"><legend><label class="extra-choice"><input type="checkbox" id="odwodnienieOn"> Odwodnienie liniowe</label></legend><div class="extra-fields" id="odwodnienieFields" hidden><div><label for="odwodnienieQty">Ilość (mb)</label><input id="odwodnienieQty" inputmode="decimal" value="0" disabled></div><div><label for="odwodnienieLabor">Robocizna (zł/mb)</label><input id="odwodnienieLabor" inputmode="decimal" value="85" disabled></div><div id="odwodnienieMaterialBox"><label for="odwodnienieMaterial">Materiał (zł/mb)</label><input id="odwodnienieMaterial" inputmode="decimal" value="95" disabled></div></div></fieldset>
+<fieldset class="extra-item trade-card"><legend><label class="extra-choice"><input type="checkbox" id="stopnieOn"> Montaż stopni terenowych</label></legend><div class="extra-fields" id="stopnieFields" hidden><div><label for="stopnieQty">Ilość (szt.)</label><input id="stopnieQty" inputmode="decimal" value="0" disabled></div><div><label for="stopnieLabor">Robocizna (zł/szt.)</label><input id="stopnieLabor" inputmode="decimal" value="140" disabled></div><div id="stopnieMaterialBox"><label for="stopnieMaterial">Materiał (zł/szt.)</label><input id="stopnieMaterial" inputmode="decimal" value="160" disabled></div></div></fieldset>
+<fieldset class="extra-item trade-card"><legend><label class="extra-choice"><input type="checkbox" id="docinkiOn"> Docinanie kostki przy obrzeżach</label></legend><div class="extra-fields" id="docinkiFields" hidden><div><label for="docinkiQty">Ilość (mb)</label><input id="docinkiQty" inputmode="decimal" value="0" disabled></div><div><label for="docinkiLabor">Robocizna (zł/mb)</label><input id="docinkiLabor" inputmode="decimal" value="25" disabled></div></div></fieldset>
 </details>
       <div class="no-print">
         <button type="button" class="secondary" id="addCustomPosition" aria-controls="customPositionFields" aria-expanded="false">+ Dodaj własną pozycję</button>
