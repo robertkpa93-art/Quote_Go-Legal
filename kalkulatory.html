@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141320">
+<meta name="description" content="Darmowe kalkulatory wycen: kostka brukowa, ogrodzenia panelowe, płytki i remonty. Własne ceny i PDF bez konta.">
+<link rel="canonical" href="https://www.quotegoapp.pl/kalkulatory">
+<title>Darmowe kalkulatory wycen dla fachowców | QuoteGo</title>
+<style>
+:root{color-scheme:dark;--bg:#141320;--card:#211e32;--text:#f7f5ff;--muted:#c9c4d6;--accent:#ffd454;--border:#504663}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100%,52rem);margin:auto;padding:1.75rem 1rem 2.5rem}header{margin-bottom:1.35rem}
+.brand{font-weight:850;font-size:1.2rem;color:var(--text);text-decoration:none}.brand span,.overline{color:var(--accent)}
+h1{font-size:clamp(1.95rem,6.6vw,3rem);line-height:1.08;letter-spacing:-.03em;max-width:16ch;margin:.75rem 0}
+h2{font-size:1.3rem;line-height:1.2;margin:.35rem 0 .55rem}p{margin:.5rem 0;color:var(--muted)}
+.tiles{list-style:none;padding:0;margin:0;display:grid;gap:.65rem}
+.tile{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;min-height:70px;height:100%;padding:.85rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:.9rem;color:var(--text);text-decoration:none;font-weight:750;font-size:1.12rem}
+.tile small{display:block;color:var(--muted);font-size:.875rem;font-weight:450}.tile .arrow{color:var(--accent);font-size:1.25rem}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.tile:hover{border-color:var(--accent)}
+.app{margin-top:1.65rem;padding:1.15rem;border:1px solid var(--border);border-radius:.9rem}.overline{font-size:.79rem;font-weight:700;letter-spacing:.045em}
+.play{background:var(--accent);color:#171421;display:inline-flex;align-items:center;min-height:48px;padding:.65rem 1rem;border-radius:.65rem;margin-top:.7rem;font-weight:800;text-decoration:none}
+footer{padding-top:1.35rem;font-size:.84rem}footer a{color:var(--muted)}
+@media(min-width:42rem){main{padding:2.6rem 1.5rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.tile{min-height:84px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="brand" href="/">Quote<span>Go</span></a>
+<h1>Darmowe kalkulatory wycen dla fachowców</h1>
+<p>Wybierz branżę. Bez rejestracji, ceny zmieniasz pod siebie, wycena PDF dla klienta.</p>
+</header>
+<nav aria-label="Wybierz branżę">
+<ul class="tiles">
+<li><a class="tile" data-industry-link href="/kalkulator-brukarza"><span>Kostka brukowa<small>Podjazdy, tarasy i obrzeża</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="tile" data-industry-link href="/kalkulator-ogrodzen"><span>Ogrodzenia panelowe<small>Panele, podmurówki, bramy i furtki</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="tile" data-industry-link href="/kalkulator-glazurnika"><span>Płytki i glazura<small>Układanie, materiały i prace dodatkowe</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+<li><a class="tile" data-industry-link href="/kalkulator-remontow"><span>Remonty i wykończenia<small>Malowanie, gładź, panele i zabudowa g-k</small></span><span class="arrow" aria-hidden="true">→</span></a></li>
+</ul>
+</nav>
+<section class="app" aria-labelledby="app-title">
+<span class="overline">OSOBNA APLIKACJA NA ANDROIDA</span>
+<h2 id="app-title">QuoteGo do prowadzenia zleceń</h2>
+<p>Wyceny, materiały, zaliczki i protokół odbioru z podpisem. Obsługuje 6 branż: brukarstwo, ogrodzenia, glazurnictwo, stolarstwo, remonty i roboty ziemne.</p>
+<p>Pobierz za darmo. FREE działa z limitami, PRO jest opcjonalne. Kalkulatory na tej stronie są darmowe i nie wymagają konta ani aplikacji.</p>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.quotego.standalone&amp;hl=pl">Pobierz z Google Play</a>
+</section>
+<footer><p>Liczymy wejścia z kodu QR i otwarcia kalkulatorów, bez danych z wyceny.</p><a href="/polityka-prywatnosci">Polityka prywatności</a></footer>
+</main>
+<script>
+  (function(){
+    var params = new URLSearchParams(location.search);
+    var allowed = ["utm_source","utm_medium","utm_campaign"];
+    var attribution = new URLSearchParams();
+    allowed.forEach(function(key){
+      var value = params.get(key);
+      if (value && /^[a-z0-9_-]{1,60}$/i.test(value)) attribution.set(key,value);
+    });
+    if (params.get("qg_qr_test") === "1" && attribution.get("utm_source") === "expertbud" &&
+        attribution.get("utm_medium") === "qr" && attribution.get("utm_campaign") === "kalkulatory-qr") attribution.set("qg_qr_test","1");
+    if (attribution.size) document.querySelectorAll("[data-industry-link]").forEach(function(link){
+      var url = new URL(link.getAttribute("href"),location.origin);
+      url.search = attribution.toString();
+      link.setAttribute("href",url.pathname+url.search);
+    });
+  })();
+</script>
+<script defer src="/expertbud-qr.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9f43d0d974c02b9cabaa3e88415da"}'></script>
+</body>
+</html>
