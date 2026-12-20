@@ -140,6 +140,10 @@
   .extra-choice{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;color:#f5f2ff;cursor:pointer}
   .extra-choice input{width:20px;min-height:20px;accent-color:#a78bfa}
   .extra-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:0 10px}
+  #addCustomPosition{margin-top:12px;min-height:44px}
+  #customPositionFields{margin-top:12px;padding:12px;border:1px solid #3b3468;border-radius:12px}
+  #customPositionFields select{width:100%;min-height:48px;padding:12px;border-radius:12px;border:1px solid #3b3468;background:#17142a;color:#fff;font-size:16px}
+  #removeCustomPosition{margin:8px 0 0;min-height:44px}
 </style>
 </head>
 <body>
@@ -209,6 +213,18 @@
 <fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="stopnieOn"> Montaż stopni terenowych</label></legend><div class="extra-fields" id="stopnieFields" hidden><div><label for="stopnieQty">Ilość (szt.)</label><input id="stopnieQty" inputmode="decimal" value="0" disabled></div><div><label for="stopnieLabor">Robocizna (zł/szt.)</label><input id="stopnieLabor" inputmode="decimal" value="140" disabled></div><div id="stopnieMaterialBox"><label for="stopnieMaterial">Materiał (zł/szt.)</label><input id="stopnieMaterial" inputmode="decimal" value="160" disabled></div></div></fieldset>
 <fieldset class="extra-item"><legend><label class="extra-choice"><input type="checkbox" id="docinkiOn"> Cięcie i dopasowanie kostki</label></legend><div class="extra-fields" id="docinkiFields" hidden><div><label for="docinkiQty">Ilość (mb)</label><input id="docinkiQty" inputmode="decimal" value="0" disabled></div><div><label for="docinkiLabor">Robocizna (zł/mb)</label><input id="docinkiLabor" inputmode="decimal" value="25" disabled></div></div></fieldset>
 </details>
+      <div class="no-print">
+        <button type="button" class="secondary" id="addCustomPosition" aria-controls="customPositionFields" aria-expanded="false">+ Dodaj własną pozycję</button>
+        <div id="customPositionFields" role="group" aria-label="Własna pozycja" hidden>
+          <div class="grid">
+            <div><label for="customName">Nazwa pozycji</label><input id="customName" type="text" maxlength="80" autocomplete="off"></div>
+            <div><label for="customQty">Ilość</label><input id="customQty" type="text" inputmode="decimal"></div>
+            <div><label for="customUnit">Jednostka</label><select id="customUnit"><option>m²</option><option>mb</option><option>szt.</option><option>kpl.</option><option>godz.</option><option>m³</option></select></div>
+            <div><label for="customPrice">Cena jednostkowa netto (zł)</label><input id="customPrice" type="text" inputmode="decimal"></div>
+          </div>
+          <button type="button" class="secondary" id="removeCustomPosition">Usuń pozycję</button>
+        </div>
+      </div>
       <details class="fold" id="pdfDetails">      <summary>Dane klienta na PDF <small>opcjonalnie</small></summary>
       <div class="grid">
         <div><label for="firma">Nazwa firmy (opcjonalnie)</label><input id="firma" type="text" placeholder="np. SolidBruk" autocomplete="organization"></div>
@@ -272,6 +288,7 @@
       <tr id="odwodnienieRow" hidden><td id="odwodnienieLabel"></td><td class="r" id="odwodnienieValue"></td></tr>
       <tr id="stopnieRow" hidden><td id="stopnieLabel"></td><td class="r" id="stopnieValue"></td></tr>
       <tr id="docinkiRow" hidden><td id="docinkiLabel"></td><td class="r" id="docinkiValue"></td></tr>
+      <tr id="customPositionRow" hidden><td id="customPositionLabel"></td><td class="r" id="customPositionValue"></td></tr>
       <tr class="sum first"><td>Razem netto</td><td class="r" id="netto"></td></tr>
       <tr class="sum"><td id="vatLabel">VAT 23%</td><td class="r" id="vatVal"></td></tr>
       <tr class="total"><td>Do zapłaty brutto</td><td class="r" id="brutto" aria-live="polite"></td></tr>
@@ -405,6 +422,27 @@
   var materialsMode = "with";
   var MATERIAL_RATE_IDS = ["kostka","marza","obrzezaMaterial"];
   var lastText = "";
+  var CUSTOM_IDS = ["customName","customQty","customUnit","customPrice"];
+  var CUSTOM_UNITS = ["m²","mb","szt.","kpl.","godz.","m³"];
+  var customActive = false;
+  function showCustom(active){
+    customActive=active;
+    el("addCustomPosition").hidden=active;
+    el("addCustomPosition").setAttribute("aria-expanded",String(active));
+    el("customPositionFields").hidden=!active;
+    if(!active) CUSTOM_IDS.forEach(function(id,i){el(id).value=i===2 ? "m²" : "";});
+  }
+  function customValues(){
+    return CUSTOM_IDS.map(function(id){return el(id).value;});
+  }
+  function validCustom(values){
+    return Array.isArray(values) && values.length===4 &&
+      values.every(function(v){return typeof v==="string";}) &&
+      values[0].trim().length>0 && values[0].length<=80 &&
+      parseValue(values[1])>0 && parseValue(values[3])>0 &&
+      round2(parseValue(values[1])*parseValue(values[3]))>0 &&
+      CUSTOM_UNITS.indexOf(values[2])>=0;
+  }
 
   function el(id){ return document.getElementById(id); }
   function num(id){ return parseValue(el(id).value); }
@@ -516,10 +554,22 @@
       else field.removeAttribute("aria-describedby");
       return invalidValue;
     });
-    var hasError = invalid.length > 0;
+    var custom=customValues();
+    var customInvalid=customActive && !validCustom(custom);
+    CUSTOM_IDS.forEach(function(id,i){
+      var bad=customInvalid && (i===0 ? (!custom[0].trim() || custom[0].length>80) :
+        (i===2 ? CUSTOM_UNITS.indexOf(custom[2])<0 :
+         !(parseValue(custom[i])>0) || !(round2(parseValue(custom[1])*parseValue(custom[3]))>0)));
+      el(id).setAttribute("aria-invalid",String(bad));
+      if(bad) el(id).setAttribute("aria-describedby","numberError");
+      else el(id).removeAttribute("aria-describedby");
+    });
+    el("customPositionRow").hidden=!customActive || customInvalid;
+    var hasError = invalid.length > 0 || customInvalid;
     el("quoteTable").hidden = hasError;
     el("numberError").hidden = !hasError;
-    var errorText = hasError ? "Sprawdź zaznaczone pola. Wpisz liczbę od 0 do 10 000 000, np. 85,5." : "";
+    var errorText = invalid.length ? "Sprawdź zaznaczone pola. Wpisz liczbę od 0 do 10 000 000, np. 85,5." : "";
+    if(customInvalid) errorText+=(errorText?" ":"")+"Uzupełnij własną pozycję: nazwa do 80 znaków, ilość i cena większe od zera oraz wartość co najmniej 0,01 zł.";
     if (el("numberError").textContent !== errorText) el("numberError").textContent = errorText;
     el("printBtn").disabled = hasError;
     updateRelay(hasError);
@@ -551,6 +601,9 @@
       if (value>0) lines.push({label:spec[1]+" ("+qty(amount)+" "+spec[2]+")",value:value,
         labelEl:id+"Label",valueEl:id+"Value",rowEl:id+"Row"});
     });
+    if(customActive) lines.push({label:custom[0].trim()+" ("+qty(parseValue(custom[1]))+" "+custom[2]+")",
+      value:round2(parseValue(custom[1])*parseValue(custom[3])),labelEl:"customPositionLabel",valueEl:"customPositionValue",
+      rowEl:"customPositionRow",custom:true});
     var netto = round2(lines.reduce(function(sum,line){ return sum + line.value; },0));
     var vat = round2(netto * vatRate / 100);
     var brutto = round2(netto + vat);
@@ -606,12 +659,14 @@
       var draft = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0);})));
       var originalLength=ALL_IDS.length+1;
       if (!Array.isArray(draft) || [0,8,23].indexOf(draft[0])<0 ||
-          draft.length<originalLength || draft.length>originalLength+2 ||
+          draft.length<originalLength || draft.length>originalLength+3 ||
           draft.slice(1,originalLength).some(function(v){return typeof v!=="string";})) throw Error();
       var tail=draft.slice(originalLength), without=tail[0]==="without";
       if(without) tail.shift();
-      var extra=tail[0];
-      if(tail.length>1 || (tail.length && (!Array.isArray(extra) ||
+      var extra=Array.isArray(tail[0]) ? tail.shift() : null;
+      var custom=tail.length ? tail[0] : null;
+      if(tail.length>1 || (tail.length && (!custom || custom.type!=="custom-line-v1" || !validCustom(custom.values))) ||
+          (extra && (
           extra.length!==EXTRA_CHECK_IDS.length+EXTRA_VALUE_IDS.length ||
           extra.slice(0,EXTRA_CHECK_IDS.length).some(function(v){return typeof v!=="boolean";}) ||
           extra.slice(EXTRA_CHECK_IDS.length).some(function(v){return typeof v!=="string";})))) throw Error();
@@ -621,6 +676,10 @@
       if(extra){
         EXTRA_CHECK_IDS.forEach(function(id,i){el(id).checked=extra[i];});
         EXTRA_VALUE_IDS.forEach(function(id,i){el(id).value=extra[EXTRA_CHECK_IDS.length+i];});
+      }
+      if(custom){
+        showCustom(true);
+        CUSTOM_IDS.forEach(function(id,i){el(id).value=custom.values[i];});
       }
       el("pdfError").hidden=true;
       return true;
@@ -643,6 +702,16 @@
     }
     el(id).addEventListener("input", function(){ if (calc()) saveRates(); });
     el(id).addEventListener("change", function(){ if (calc()) saveRates(); });
+  });
+  el("addCustomPosition").addEventListener("click",function(){
+    showCustom(true); calc(); el("customName").focus();
+  });
+  el("removeCustomPosition").addEventListener("click",function(){
+    showCustom(false); calc(); el("addCustomPosition").focus();
+  });
+  CUSTOM_IDS.forEach(function(id){
+    el(id).addEventListener("input",calc);
+    el(id).addEventListener("change",calc);
   });
   EXTRA_CHECK_IDS.forEach(function(id){
     el(id).addEventListener("change",function(){if(calc()) saveRates();});
@@ -711,9 +780,13 @@
     y+=58;
     var rowStep=quote.lines.length>7 ? 44 : 57;
     quote.lines.forEach(function(line){
-      write(line.label,left+19,y,26,400,"#18202f","left",735);
+      var sep=rowStep===44 ? 15 : 19, step=rowStep;
+      if(line.custom){
+        var next=wrapped(line.label,left+19,y,735,22,400,"#18202f",2);
+        if(next-y>31){sep+=31;step+=31;}
+      } else write(line.label,left+19,y,26,400,"#18202f","left",735);
       write(zl(line.value),right-19,y,26,600,"#18202f","right",292);
-      rect(left,y+(rowStep===44 ? 15 : 19),right-left,2,"#e2e8f0"); y+=rowStep;
+      rect(left,y+sep,right-left,2,"#e2e8f0"); y+=step;
     });
     [["Razem netto",quote.netto],["VAT "+vatRate+"%",quote.vat]].forEach(function(row){
       write(row[0],left+19,y,27,700,"#18202f","left",660);
@@ -767,6 +840,7 @@
       fields.push(EXTRA_CHECK_IDS.map(function(id){return el(id).checked;})
         .concat(EXTRA_VALUE_IDS.map(function(id){return el(id).value;})));
     }
+    if(customActive) fields.push({type:"custom-line-v1", values:customValues()});
     var bytes=new TextEncoder().encode(JSON.stringify(fields));
     if(bytes.length>18000) throw Error();
     var encoded=btoa(String.fromCharCode.apply(null,bytes)).replace(/\+/g,"-").replace(/\//g,"_");
@@ -873,6 +947,7 @@
     }
   });
   el("resetBtn").addEventListener("click", function(){
+    showCustom(false);
     EXTRA_CHECK_IDS.forEach(function(id){el(id).checked=false;});
     Object.keys(DEFAULTS).forEach(function(id){
       if (id !== "vat" && el(id)) el(id).value = DEFAULTS[id];
