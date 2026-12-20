@@ -234,13 +234,13 @@
 <div class="grid"><div><label for="modul">Rozstaw modułu panelu (m)</label><input id="modul" type="text" inputmode="decimal" value="2,50" maxlength="18" ></div><div><label for="panele">Panele do wyceny (szt.)</label><input id="panele" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="slupki">Słupki panelowe do wyceny (szt.)</label><input id="slupki" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="podmurowki">Podmurówki do wyceny (szt.)</label><input id="podmurowki" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="bramyIle">Liczba bram (szt.)</label><input id="bramyIle" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div><div><label for="furtkiIle">Liczba furtek (szt.)</label><input id="furtkiIle" type="text" inputmode="decimal" value="" maxlength="18" placeholder="Automatycznie"></div></div>
 <p class="note" id="countPreview"></p>
 </details>
-<details class="fold" id="extrasGroup"><summary>Prace dodatkowe <small>5 opcjonalnych</small></summary>
+<details class="fold" id="extrasGroup"><summary>Prace dodatkowe</summary><p class="note">Przygotowanie trasy, przepust kablowy i wyposażenie ogrodzenia. Montaż paneli i podmurówki ustawisz w stawkach podstawowych.</p>
 <p class="note">Zaznacz tylko prace poza zakresem standardowego montażu. Wpisz ilość i własną stawkę netto.</p>
-<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="demontazOn"> Demontaż starego ogrodzenia</label></legend><div class="extra-fields" id="demontazFields" hidden><div><label for="demontazQty">Ilość (mb)</label><input id="demontazQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="demontazLabor">Robocizna (zł/mb)</label><input id="demontazLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div></div></fieldset>
 <fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="oczyszczenieOn"> Oczyszczenie pasa z krzewów</label></legend><div class="extra-fields" id="oczyszczenieFields" hidden><div><label for="oczyszczenieQty">Ilość (mb)</label><input id="oczyszczenieQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="oczyszczenieLabor">Robocizna (zł/mb)</label><input id="oczyszczenieLabor" type="text" inputmode="decimal" value="18" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="demontazOn"> Demontaż starego ogrodzenia</label></legend><div class="extra-fields" id="demontazFields" hidden><div><label for="demontazQty">Ilość (mb)</label><input id="demontazQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="demontazLabor">Robocizna (zł/mb)</label><input id="demontazLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="przepustOn"> Przepust kablowy do bramy</label></legend><div class="extra-fields" id="przepustFields" hidden><div><label for="przepustQty">Ilość (mb)</label><input id="przepustQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="przepustLabor">Robocizna (zł/mb)</label><input id="przepustLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div><div data-extra-material><label for="przepustMat">Materiał (zł/mb)</label><input id="przepustMat" type="text" inputmode="decimal" value="15" maxlength="18"></div></div></fieldset>
 <fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="tasmyOn"> Montaż taśmy osłonowej</label></legend><div class="extra-fields" id="tasmyFields" hidden><div><label for="tasmyQty">Ilość (mb)</label><input id="tasmyQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="tasmyLabor">Robocizna (zł/mb)</label><input id="tasmyLabor" type="text" inputmode="decimal" value="25" maxlength="18"></div><div data-extra-material><label for="tasmyMat">Materiał (zł/mb)</label><input id="tasmyMat" type="text" inputmode="decimal" value="25" maxlength="18"></div></div></fieldset>
-<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="napedOn"> Montaż automatyki do bramy</label></legend><div class="extra-fields" id="napedFields" hidden><div><label for="napedQty">Ilość (kpl.)</label><input id="napedQty" type="text" inputmode="decimal" value="1" maxlength="18"></div><div><label for="napedLabor">Robocizna (zł/kpl.)</label><input id="napedLabor" type="text" inputmode="decimal" value="650" maxlength="18"></div><div data-extra-material><label for="napedMat">Materiał (zł/kpl.)</label><input id="napedMat" type="text" inputmode="decimal" value="1450" maxlength="18"></div></div></fieldset>
-<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="przepustOn"> Przepust pod okablowanie bramy</label></legend><div class="extra-fields" id="przepustFields" hidden><div><label for="przepustQty">Ilość (mb)</label><input id="przepustQty" type="text" inputmode="decimal" value="" maxlength="18"></div><div><label for="przepustLabor">Robocizna (zł/mb)</label><input id="przepustLabor" type="text" inputmode="decimal" value="35" maxlength="18"></div><div data-extra-material><label for="przepustMat">Materiał (zł/mb)</label><input id="przepustMat" type="text" inputmode="decimal" value="15" maxlength="18"></div></div></fieldset>
+<fieldset class="fence-extra"><legend><label class="choose"><input type="checkbox" id="napedOn"> Montaż napędu bramy</label></legend><div class="extra-fields" id="napedFields" hidden><div><label for="napedQty">Ilość (kpl.)</label><input id="napedQty" type="text" inputmode="decimal" value="1" maxlength="18"></div><div><label for="napedLabor">Robocizna (zł/kpl.)</label><input id="napedLabor" type="text" inputmode="decimal" value="650" maxlength="18"></div><div data-extra-material><label for="napedMat">Materiał (zł/kpl.)</label><input id="napedMat" type="text" inputmode="decimal" value="1450" maxlength="18"></div></div></fieldset>
 </details>
 <div class="custom-line">
   <button type="button" class="custom-add" id="addCustom" aria-expanded="false" aria-controls="customFields">+ Dodaj własną pozycję</button>
@@ -308,7 +308,7 @@
   var RATE_IDS=["montaz","montazPod","montazBramy","montazFurtki","transport","cenaPanel","cenaSlup","cenaPod","cenaBrama","cenaFurtka","beton","modul"];
   var LEGACY_IDS=Object.keys(DEFAULTS).concat("data");
   var NUMBER_IDS=["metry","brama","furtka","modul","panele","slupki","podmurowki","bramyIle","furtkiIle","montaz","montazPod","montazBramy","montazFurtki","transport","cenaPanel","cenaSlup","cenaPod","cenaBrama","cenaFurtka","beton"];
-  var EXTRAS=[["demontaz","Demontaż starego ogrodzenia","mb","35",null],["oczyszczenie","Oczyszczenie pasa z krzewów","mb","18",null],["tasmy","Montaż taśmy osłonowej","mb","25","25"],["naped","Montaż automatyki do bramy","kpl.","650","1450"],["przepust","Przepust pod okablowanie bramy","mb","35","15"]];
+  var EXTRAS=[["demontaz","Demontaż starego ogrodzenia","mb","35",null],["oczyszczenie","Oczyszczenie pasa z krzewów","mb","18",null],["tasmy","Montaż taśmy osłonowej","mb","25","25"],["naped","Montaż napędu bramy","kpl.","650","1450"],["przepust","Przepust kablowy do bramy","mb","35","15"]];
   var EXTRA_QTY_IDS=EXTRAS.map(function(item){return item[0]+"Qty";});
   var EXTRA_NUMBER_IDS=[];
   var ALL_IDS=LEGACY_IDS.slice();
@@ -493,11 +493,18 @@
       var total=round2(amount*rate);
       if(total>0) lines.push({label:label+" ("+qty(amount)+" "+unit+" × "+zl(rate)+")",value:total});
     }
+    function extra(item){
+      var id=item[0];
+      if(el(id+"On").checked) line(item[1],num(id+"Qty"),item[2],
+        round2(num(id+"Labor")+(!without&&item[4]!==null?num(id+"Mat"):0)));
+    }
+    var preparation=["oczyszczenie","demontaz","przepust"];
+    preparation.forEach(function(id){extra(EXTRAS.find(function(item){return item[0]===id;}));});
     line("Montaż paneli ze słupkami",run,"mb",num("montaz"));
     if(pod) line("Montaż podmurówki",run,"mb",num("montazPod"));
     line("Montaż bramy",nGate,"kpl.",num("montazBramy"));
     line("Montaż furtki",nDoor,"kpl.",num("montazFurtki"));
-    line("Transport / dojazd",1,"kpl.",num("transport"));
+    EXTRAS.filter(function(item){return !preparation.includes(item[0]);}).forEach(extra);
     if(!without){
       line("Panele",panels,"szt.",num("cenaPanel"));
       line("Słupki panelowe",posts,"szt.",num("cenaSlup"));
@@ -507,11 +514,7 @@
       line("Beton i drobne materiały",1,"kpl.",num("beton"));
     }
 
-    EXTRAS.forEach(function(item){
-      var id=item[0];
-      if(el(id+"On").checked) line(item[1],num(id+"Qty"),item[2],
-        round2(num(id+"Labor")+(!without&&item[4]!==null?num(id+"Mat"):0)));
-    });
+    line("Transport / dojazd",1,"kpl.",num("transport"));
     if(custom) line(custom.name,custom.amount,custom.unit,custom.rate);
     var netto=round2(lines.reduce(function(sum,item){return sum+item.value;},0));
     var vat=round2(netto*vatRate/100), brutto=round2(netto+vat);
