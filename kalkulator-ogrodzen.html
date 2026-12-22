@@ -193,6 +193,33 @@
 @media(max-width:370px){.trade-card label{font-size:12px}}
 
 </style>
+<style>
+/* QuoteGo: kompaktowy wybór prac, bez zmian wyliczeń. */
+.qg-ux-choice:not(.qg-ux-selected)>:not(legend),.qg-ux-hidden{display:none!important}
+.qg-ux-choice legend .choose,.qg-ux-choice legend .extra-choice{cursor:pointer;min-height:44px;font-size:15px;line-height:1.35}
+.qg-ux-choice legend input[type=checkbox]{width:22px;height:22px;min-height:22px;flex-shrink:0;margin-right:5px}
+.qg-ux-choice:not(.qg-ux-selected){padding:0;border:0;min-width:0;margin:0}
+.qg-ux-choice:not(.qg-ux-selected)>legend{width:100%;padding:0}
+.qg-ux-choice:not(.qg-ux-selected)>legend>label{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border:1px solid #554283;border-radius:12px;background:#211b37;margin:0}
+.qg-ux-choice.qg-ux-selected{border-color:#7055a1}
+.qg-ux-shared{grid-column:1/-1;background:#211b37;border:1px solid #554283;border-radius:12px;padding:12px;margin:10px 0;min-width:0}
+.qg-ux-shared label{font-size:14px;margin:0 0 6px}
+.qg-ux-shared p{font-size:12px;margin:6px 0 0;color:#c9c2e8}
+.qg-ux-shared button{margin:8px 0 0;padding:10px 12px;min-height:44px;font-size:14px}
+.qg-ux-shared[hidden]{display:none!important}
+.qg-ux-shared summary{font-weight:750;color:#f1eaff;cursor:pointer;min-height:38px;display:flex;align-items:center}
+.qg-ux-shared summary::before{content:'+';font-size:19px;color:#a78bfa;margin-right:8px}
+.qg-ux-shared[open] summary::before{content:'−'}
+.qg-ux-pdf-total{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;color:#c9c2e8;margin:6px 0 -7px}
+.qg-ux-pdf-total strong{font-size:22px;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+  input[inputmode=decimal],select{min-height:48px;font-size:17px;padding:10px 9px}
+  .task-inputs,.fence-extra .extra-fields,.trade-card>.extra-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .qg-ux-choice .task-inputs>div:first-child,.qg-ux-choice .extra-fields>div:first-child{grid-column:1/-1}
+  .qg-ux-choice label,.qg-ux-choice .task-inputs label,.fence-extra .extra-fields label{font-size:13px;min-height:0;line-height:1.35}
+}
+@media print{.qg-ux-shared,.qg-ux-pdf-total{display:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -901,5 +928,59 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aac9f43d0d974c02b9cabaa3e88415da"}'></script>
 
 <script defer src="/expertbud-qr.js"></script>
+<script>
+(function(){
+  "use strict";
+  const config={"source": "metry", "unit": "mb", "max": 10000, "targets": ["oczyszczenie", "demontaz"], "zeroRates": [], "note": "Skopiuj długość całej linii tylko do zaznaczonego oczyszczania lub demontażu."};
+  const byId=id=>document.getElementById(id);
+  const choiceFields=Array.from(document.querySelectorAll('fieldset')).map(field=>({field,on:field.querySelector('legend input[type="checkbox"]')})).filter(item=>item.on);
+  choiceFields.forEach(({field})=>field.classList.add('qg-ux-choice'));
+  const validQuantity=value=>{const s=String(value||'').trim();if(!/^(?:(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:[,.]\d{1,2})?|[,.]\d{1,2})$/.test(s))return false;const n=Number(s.replace(/[ \u00a0\u202f]/g,'').replace(',','.'));return Number.isFinite(n)&&n>0&&n<=config.max;};
+  const targets=config.targets.map(id=>({qty:byId(id+'Qty'),on:byId(id+'On')})).filter(item=>item.qty&&item.on);
+  const selected=()=>targets.filter(({on,qty})=>on.checked&&!qty.disabled);
+  const gate=byId('printBtn'), total=byId('quickTotal');
+  if(gate&&total){
+    const row=document.createElement('div');row.className='qg-ux-pdf-total';
+    row.appendChild(Object.assign(document.createElement('span'),{textContent:'Razem brutto'}));
+    const amount=document.createElement('strong');row.appendChild(amount);gate.before(row);
+    function updateTotal(){amount.textContent=total.textContent;}
+    new MutationObserver(updateTotal).observe(total,{childList:true,subtree:true,characterData:true});updateTotal();
+  }
+  let shared=null,apply=null,note=null;
+  if(targets.length){
+    const panel=document.createElement(config.source?'div':'details');panel.className='qg-ux-shared';
+    if(!config.source){const summary=document.createElement('summary');summary.textContent='Wspólny metraż (opcjonalnie)';panel.appendChild(summary);}
+    if(config.source){shared=byId(config.source);}
+    else{const label=document.createElement('label'); label.htmlFor='qgSharedQuantity';label.textContent='Wpisz m²';panel.appendChild(label);
+      shared=document.createElement('input');shared.id='qgSharedQuantity';shared.type='text';shared.inputMode='decimal';shared.autocomplete='off';shared.placeholder='np. 40';panel.appendChild(shared);}
+    apply=document.createElement('button');apply.type='button';apply.className='secondary';panel.appendChild(apply);
+    note=document.createElement('p');note.setAttribute('role','status');panel.appendChild(note);
+    const first=targets[0].on.closest('fieldset');first.before(panel);
+    apply.addEventListener('click',()=>{
+      const chosen=selected();if(!validQuantity(shared.value)||!chosen.length)return;
+      const value=shared.value.trim();chosen.forEach(({qty})=>{qty.value=value;qty.dispatchEvent(new Event('input',{bubbles:true}));});
+      note.textContent='Wstawiono '+value+' '+config.unit+' do '+chosen.length+' zaznaczonych pozycji. Każdą ilość możesz zmienić.';
+    });
+  }
+  // Only hide price inputs which the original glazurnik calculation already disables at zero quantity.
+  const zeroRates=config.zeroRates.map(id=>byId(id+'Cena')).filter(Boolean);
+  function update(){
+    choiceFields.forEach(({field,on})=>field.classList.toggle('qg-ux-selected',on.checked));
+    zeroRates.forEach(rate=>rate.parentElement.classList.toggle('qg-ux-hidden',rate.disabled));
+    if(apply&&shared){
+      const count=selected().length;
+      const val=shared.value.trim();
+      const label=config.source&&validQuantity(val)?'Wstaw '+val+' '+config.unit+' do zaznaczonych':(config.unit==='mb'?'Wstaw długość do zaznaczonych':'Wstaw metraż do zaznaczonych');
+      apply.textContent=label+(count?' ('+count+')':'');
+      apply.disabled=!count||!validQuantity(val);
+      if(!note.textContent.startsWith('Wstawiono'))note.textContent=config.note;
+    }
+  }
+  document.addEventListener('input',event=>{if(event.target===shared&&note)note.textContent='';update();});
+  document.addEventListener('change',()=>{if(note)note.textContent='';update();});
+  document.addEventListener('click',()=>{requestAnimationFrame(update);});
+  window.addEventListener('pageshow',update);update();
+})();
+</script>
 </body>
 </html>
